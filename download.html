@@ -25,9 +25,11 @@
       border-radius: 20px;
       padding: 40px 30px;
       text-align: center;
-      max-width: 480px;
+      max-width: 520px;
       width: 100%;
+      transition: max-width 0.25s ease;
     }
+    .card.has-video-open { max-width: 780px; }
     .icon-box {
       width: 64px;
       height: 64px;
@@ -72,10 +74,84 @@
     .status { min-height: 20px; margin-top: 16px; color: #94a3b8; font-size: 12px; }
     .error { color: #fca5a5; }
     .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+    .actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-tutorial {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 211, 238, 0.12);
+      color: #22d3ee;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-tutorial:hover {
+      background: #22d3ee;
+      color: #02111a;
+      transform: translateY(-2px);
+    }
+    .tutorial-wrap {
+      margin-top: 24px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      text-align: left;
+    }
+    .tutorial-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .tutorial-title { font-size: 13px; font-weight: 700; color: #e2e8f0; }
+    .tutorial-meta { font-size: 11px; color: #94a3b8; }
+    .tutorial-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tutorial-close:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+    @media (max-width: 560px) {
+      .card { padding: 28px 18px; }
+      .btn, .btn-tutorial { width: 100%; justify-content: center; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
+  <div class="card" id="mainCard">
     <div class="icon-box">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -83,7 +159,7 @@
         <line x1="12" y1="15" x2="12" y2="3"></line>
       </svg>
     </div>
-    <div class="eyebrow">Official member resource</div>
+    <div class="eyebrow" id="eyebrow">Official member resource</div>
     <h1 id="toolName">Loading trading tool…</h1>
     <p id="toolDescription">Checking the official Limitless PH tools registry.</p>
     <div class="meta" id="toolMeta" hidden>
@@ -91,19 +167,60 @@
       <span class="pill" id="toolSize"></span>
       <span class="pill" id="toolUpdated"></span>
     </div>
-    <a id="downloadBtn" href="#" class="btn" aria-disabled="true">
-      Download ZIP Package
-    </a>
+    <div class="actions">
+      <a id="downloadBtn" href="#" class="btn" aria-disabled="true">
+        Download ZIP Package
+      </a>
+      <button id="watchTutorialBtn" type="button" class="btn-tutorial" hidden aria-expanded="false" aria-controls="tutorialPlayerWrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4"></polygon>
+        </svg>
+        <span id="watchTutorialLabel">Watch Tutorial</span>
+      </button>
+    </div>
+    <div id="tutorialPlayerWrap" class="tutorial-wrap" hidden>
+      <div class="tutorial-head">
+        <div>
+          <div class="tutorial-title" id="tutorialTitle">Video Tutorial</div>
+          <div class="tutorial-meta" id="tutorialMeta"></div>
+        </div>
+        <button id="closeTutorialBtn" type="button" class="tutorial-close">Close Video</button>
+      </div>
+      <div class="video-frame">
+        <video id="tutorialVideo" controls playsinline preload="none">
+          Your browser does not support HTML5 MP4 video playback.
+        </video>
+      </div>
+    </div>
     <div class="status" id="status">Preparing your download page…</div>
-    <div class="footnote">This manual second click is required because the member portal runs inside a protected website frame. The current package is the complete suite and may include additional tools.</div>
+    <div class="footnote">This manual second click is required because the member portal runs inside a protected website frame. Solo indicator packages contain only the selected tool and its required dependencies; grouped libraries contain the full collection shown.</div>
   </div>
 
   <script>
     (function () {
-      var registryUrl = './tools.json';
-      var toolId = new URLSearchParams(window.location.search).get('tool');
+      var params = new URLSearchParams(window.location.search);
+      var toolId = params.get('tool');
+      var previewMode = params.get('preview');
+      var validToolId = Boolean(toolId && /^[a-z0-9-]+$/.test(toolId));
+      var registryUrl = (previewMode === 'batch')
+        ? './staging/tools.batch.preview.json'
+        : ((previewMode === 'staged' && validToolId)
+          ? ('./staging/' + toolId + '/video/tools.preview.json')
+          : './tools.json');
+
+      var card = document.getElementById('mainCard');
+      var eyebrow = document.getElementById('eyebrow');
       var btn = document.getElementById('downloadBtn');
+      var watchBtn = document.getElementById('watchTutorialBtn');
+      var watchLabel = document.getElementById('watchTutorialLabel');
+      var playerWrap = document.getElementById('tutorialPlayerWrap');
+      var videoEl = document.getElementById('tutorialVideo');
+      var closeVideoBtn = document.getElementById('closeTutorialBtn');
       var status = document.getElementById('status');
+
+      if ((previewMode === 'staged' || previewMode === 'batch') && validToolId) {
+        eyebrow.textContent = 'Staged Tutorial Preview (Not Published)';
+      }
 
       function showError(message) {
         document.getElementById('toolName').textContent = 'Download unavailable';
@@ -112,7 +229,16 @@
         status.className = 'status error';
       }
 
-      if (!toolId || !/^[a-z0-9-]+$/.test(toolId)) {
+      function closePlayer() {
+        videoEl.pause();
+        playerWrap.hidden = true;
+        card.classList.remove('has-video-open');
+        watchBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      closeVideoBtn.addEventListener('click', closePlayer);
+
+      if (!validToolId) {
         showError('This download link is missing a valid tool identifier.');
         return;
       }
@@ -133,6 +259,7 @@
           document.getElementById('toolSize').textContent = tool.fileSize || 'ZIP package';
           document.getElementById('toolUpdated').textContent = 'Updated ' + (tool.updated || 'recently');
           document.getElementById('toolMeta').hidden = false;
+
           if (tool.availability === 'coming-soon' || !tool.fileUrl) {
             btn.hidden = true;
             status.textContent = 'This platform version is being prepared and verified. No download has been published yet.';
@@ -141,6 +268,38 @@
             btn.textContent = 'Download ' + (tool.fileSize || 'ZIP Package');
             btn.removeAttribute('aria-disabled');
             status.textContent = 'Ready. Click the gold button to start the download.';
+          }
+
+          var vid = tool.tutorialVideo;
+          if (vid && vid.url) {
+            watchLabel.textContent = vid.durationFormatted
+              ? ('Watch Tutorial (' + vid.durationFormatted + ')')
+              : 'Watch Tutorial';
+            document.getElementById('tutorialTitle').textContent = vid.title || (tool.name + ' Walkthrough');
+            var metaParts = [];
+            if (vid.toolVersion) metaParts.push(vid.toolVersion);
+            if (vid.resolution) metaParts.push(vid.resolution);
+            if (vid.durationFormatted) metaParts.push(vid.durationFormatted);
+            if (vid.fileSizeLabel) metaParts.push(vid.fileSizeLabel);
+            document.getElementById('tutorialMeta').textContent = metaParts.join(' • ');
+
+            if (vid.posterUrl) videoEl.poster = vid.posterUrl;
+            videoEl.src = vid.url;
+            watchBtn.hidden = false;
+
+            watchBtn.addEventListener('click', function () {
+              var opening = playerWrap.hidden;
+              if (opening) {
+                playerWrap.hidden = false;
+                card.classList.add('has-video-open');
+                watchBtn.setAttribute('aria-expanded', 'true');
+              } else {
+                closePlayer();
+              }
+            });
+          } else {
+            watchBtn.hidden = true;
+            closePlayer();
           }
         })
         .catch(function () {

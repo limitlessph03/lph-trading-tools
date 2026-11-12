@@ -1,0 +1,17 @@
+Create a clear, beginner-friendly, institutional-style Limitless PH video tutorial explaining 'Multi-Pair Quant Radar v3.81 (MT4 & MT5)'.
+
+AUDIENCE & TONE:
+- Target viewer: Traders monitoring many instruments who only want to open charts that are currently in statistical value zones.
+- Tone: Calm, precise, mentor-style (clear English, dark institutional Limitless PH branding). No hype, no clickbait, no lamborghini promises.
+
+REQUIRED STRUCTURE & VISUAL STORYBOARD:
+1. Hook & Problem (0:00-0:30): Explain why traders struggle without objective context on Up to 24 configurable symbols (FX Majors/Crosses, XAUUSD, US30, NAS100, BTCUSD) (H4 default (configurable)), and introduce Multi-Pair Quant Radar v3.81 (MT4 & MT5) as the structured solution.
+2. Safety & Architecture Disclosure: State clearly up front that this tool is NON-TRADING DECISION SUPPORT -- it places ZERO automatic orders.
+3. On-Screen Walkthrough: Walk step-by-step through the exact panels/levels shown in the uploaded illustrated PDF and screenshots (quant_radar_and_scanners.png: Multi-Pair Quant Radar top-left table showing MONITORING, DEEP PATH, IN VALUE ZONE, SHALLOW BOUNCE, P(CLEAN), P(DEEP), and Target Zones.; quant_radar_h4_table.png: Multi-Pair Quant Radar paired with LPH MacroTechnical Multi-Scanner and LPH4 H4/D1 Multi-Scanner.). Explain in plain English how a beginner reads each number or zone.
+4. Exact Installation Guide: Show beginners cleanly where files go (`MQL4/Indicators/, MQL5/Indicators/`).
+5. Configuration & Market Examples: Highlight recommended timeframes/markets and verified key settings from the source table.
+6. Honest Caveats & Close: Summarize 2-3 common beginner mistakes (wrong folder, small sample sizes, treating context overlays as blind entry arrows) and point viewers to download the updated ZIP at Limitless PH Tools.
+
+STRICT FACTUALITY RULES:
+- Use ONLY metrics, parameter names, defaults, version labels, and capabilities verified in the attached sources.
+- Do NOT invent win rates, backtest returns, dollar profits, or guaranteed outcomes.

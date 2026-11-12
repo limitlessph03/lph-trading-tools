@@ -1,0 +1,38 @@
+{
+  "id": "lph-institutional-zones",
+  "title": "LPH Institutional Zones v1.20",
+  "platform": "MT4 / MT5",
+  "version": "v1.20 FINAL",
+  "places_orders_in_code": false,
+  "sources": [
+    {
+      "file": "01_source_lph-institutional-zones.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "01_source_lph-institutional-zones_illustrated.pdf",
+      "mime_type": "application/pdf"
+    },
+    {
+      "file": "install_quickstart.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "screenshots/xauusd_d1_liquidity_flow_terminal.jpg",
+      "caption": "Authentic XAUUSD Daily chart showing LPH Institutional Zones Volume Profile histogram, PDH/PDL levels, and Daily VWAP.",
+      "mime_type": "image/jpeg"
+    },
+    {
+      "file": "screenshots/institutional_zones_nas100_h4_banner.png",
+      "caption": "NAS100 H4 chart view with Weekly POC (W POC), Daily POC (D POC), Daily VWAP, PDH/PDL, Pivot levels, and amber/blue zone bands.",
+      "mime_type": "image/png"
+    },
+    {
+      "file": "screenshots/institutional_zones_patch_overview.png",
+      "caption": "Institutional Zones v1.20 Volume Profile Engine overview highlighting POC/HVN/LVN zones and structure-map usage rule.",
+      "mime_type": "image/png"
+    }
+  ],
+  "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+  "download_zip": "lph-institutional-zones_notebooklm_package.zip"
+}

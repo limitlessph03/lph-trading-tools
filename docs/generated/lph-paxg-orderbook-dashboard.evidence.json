@@ -1,0 +1,1201 @@
+{
+  "tool_id": "lph-paxg-orderbook-dashboard",
+  "name": "LPH PAXG Order Book Dashboard",
+  "version": "v1.05 Cluster / Fixed Walls",
+  "platform": "MT4 / MT5",
+  "category": "featured",
+  "featured": true,
+  "install_folders": [
+    "MQL4/Experts/",
+    "MQL4/Indicators/",
+    "MQL5/Experts/",
+    "MQL5/Indicators/"
+  ],
+  "places_orders_in_code": false,
+  "requires_webrequest_urls": [
+    "https://api.binance.com"
+  ],
+  "uses_file_common": true,
+  "custom_includes": [],
+  "all_includes": [],
+  "supported_timeframes": [
+    "D1",
+    "H1",
+    "H4",
+    "M1",
+    "M15",
+    "M30",
+    "M5",
+    "MN1",
+    "W1"
+  ],
+  "supported_markets": [
+    "PAXGUSDT"
+  ],
+  "platform_parity_notes": [
+    "MT4 components: LPH_PAXG_OrderBook_Dashboard_PRICE_WALLS_FIXED.mq4 (unspecified), PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE.mq4 (1.05), PAXG_Dashboard.mq4 (unspecified); MT5 components: LPH_PAXG_OrderBook_Dashboard_PRICE_WALLS_FIXED.mq5 (unspecified), PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE.mq5 (1.05), PAXG_Dashboard.mq5 (unspecified)."
+  ],
+  "extra_verified_notes": [
+    "Requires MetaTrader WebRequest URL whitelist AND 'Allow Automated Trading' / EA enabled on the chart for OnTick/WebRequest polling in Cluster Mode EA (though it places zero trades).",
+    "PAXGUSDT crypto-gold pricing can carry a small basis offset vs spot XAUUSD; use the built-in basis offset / price wall comparison context."
+  ],
+  "sources": [
+    {
+      "filename": "LPH_PAXG_OrderBook_Dashboard_PRICE_WALLS_FIXED.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": true,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "RefreshSeconds",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelWidth",
+          "default": "320",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelHeight",
+          "default": "250",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Arial\"",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "TitleSize",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "TextSize",
+          "default": "11",
+          "comment": ""
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "bool",
+          "name": "Show_Wall_Price_Levels",
+          "default": "true",
+          "comment": "Draw largest bid/ask walls on chart price levels"
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "int",
+          "name": "Wall_Line_Bars_Left",
+          "default": "35",
+          "comment": "How far left the wall line starts"
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "int",
+          "name": "Wall_Label_Bars_Right",
+          "default": "8",
+          "comment": "Label placement into right-side chart shift"
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "int",
+          "name": "Wall_Max_Line_Width",
+          "default": "4",
+          "comment": "Wall line gets thicker when wall volume is larger"
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "int",
+          "name": "Wall_Label_Font_Size",
+          "default": "9",
+          "comment": ""
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "bool",
+          "name": "Show_OffChart_Warning",
+          "default": "true",
+          "comment": "Warn if PAXG/XAU levels are outside current chart scale"
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "bool",
+          "name": "Auto_Enable_Chart_Shift",
+          "default": "true",
+          "comment": "Makes right-side price labels visible"
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "int",
+          "name": "Chart_Shift_Size_Percent",
+          "default": "25",
+          "comment": ""
+        }
+      ],
+      "line_count": 469,
+      "size_bytes": 16585,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_PAXG_OrderBook_Dashboard_PRICE_WALLS_FIXED.ex4"
+    },
+    {
+      "filename": "LPH_PAXG_OrderBook_Dashboard_PRICE_WALLS_FIXED.mq5",
+      "platform": "MT5",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL5/Indicators/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": true,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "RefreshSeconds",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelWidth",
+          "default": "320",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelHeight",
+          "default": "250",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Arial\"",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "TitleSize",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "TextSize",
+          "default": "11",
+          "comment": ""
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "bool",
+          "name": "Show_Wall_Price_Levels",
+          "default": "true",
+          "comment": "Draw largest bid/ask walls on chart price levels"
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "int",
+          "name": "Wall_Line_Bars_Left",
+          "default": "35",
+          "comment": "How far left the wall line starts"
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "int",
+          "name": "Wall_Label_Bars_Right",
+          "default": "8",
+          "comment": "Label placement into right-side chart shift"
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "int",
+          "name": "Wall_Max_Line_Width",
+          "default": "4",
+          "comment": "Wall line gets thicker when wall volume is larger"
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "int",
+          "name": "Wall_Label_Font_Size",
+          "default": "9",
+          "comment": ""
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "bool",
+          "name": "Show_OffChart_Warning",
+          "default": "true",
+          "comment": "Warn if PAXG/XAU levels are outside current chart scale"
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "bool",
+          "name": "Auto_Enable_Chart_Shift",
+          "default": "true",
+          "comment": "Makes right-side price labels visible"
+        },
+        {
+          "section": "Price Wall Display",
+          "type_name": "int",
+          "name": "Chart_Shift_Size_Percent",
+          "default": "25",
+          "comment": ""
+        }
+      ],
+      "line_count": 402,
+      "size_bytes": 13211,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_PAXG_OrderBook_Dashboard_PRICE_WALLS_FIXED.ex5"
+    },
+    {
+      "filename": "PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE.mq4",
+      "platform": "MT4",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL4/Experts/",
+      "version": "1.05",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [
+        "https://api.binance.com"
+      ],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "PAXGUSDT"
+      ],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "ApiBaseUrl",
+          "default": "\"https://api.binance.com\"",
+          "comment": "alternatives: https://data-api.binance.vision or https://api-gcp.binance.com"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "BinanceSymbol",
+          "default": "\"PAXGUSDT\"",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "DepthLimit",
+          "default": "1000",
+          "comment": "Binance supported: 5,10,20,50,100,500,1000,5000. Higher = farther walls"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "RefreshSeconds",
+          "default": "10",
+          "comment": "use slower refresh when DepthLimit is high"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "RequestTimeoutMs",
+          "default": "5000",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "ShowPanel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelWidth",
+          "default": "330",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelHeight",
+          "default": "245",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Arial\"",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "TitleSize",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "TextSize",
+          "default": "10",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "DrawPriceWalls",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "TopWallsPerSide",
+          "default": "3",
+          "comment": "draw top N bid and ask walls after filtering"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "DrawLargestOnly",
+          "default": "false",
+          "comment": "true = biggest bid + biggest ask only"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "AlwaysDrawLargestBidAsk",
+          "default": "true",
+          "comment": "force largest bid and largest ask to show even if % filter would hide one side"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "double",
+          "name": "MinimumWallQuantity",
+          "default": "0.0",
+          "comment": "0 = no absolute minimum filter"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "ShowOnlyMajorWalls",
+          "default": "true",
+          "comment": "true = hide small orders and show only the biggest walls"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "double",
+          "name": "MinWallPercentOfLargest",
+          "default": "40.0",
+          "comment": "draw only walls >= this % of the largest qty in the fetched book, except forced largest bid/ask"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLineStartBarsRight",
+          "default": "4",
+          "comment": "start farther right so candles stay clean"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLineEndBarsRight",
+          "default": "22",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLabelBarsRight",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLabelFontSize",
+          "default": "9",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "ScaleWallLineWidth",
+          "default": "false",
+          "comment": "false = all wall lines stay thin"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLineWidth",
+          "default": "1",
+          "comment": "recommended 1"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "MaxScaledWallLineWidth",
+          "default": "2",
+          "comment": "only used if ScaleWallLineWidth=true"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLabelOffsetPoints",
+          "default": "55",
+          "comment": "label below line by this many points"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLabelStackStepPoints",
+          "default": "25",
+          "comment": "extra offset for #2/#3 labels"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "UseClusterMode",
+          "default": "true",
+          "comment": "combine nearby overlapping walls into one clean label"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "double",
+          "name": "ClusterDistancePoints",
+          "default": "150.0",
+          "comment": "walls within this point distance are grouped together"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "ShowClusterTotalVolume",
+          "default": "true",
+          "comment": "show combined quantity for clustered walls"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "ShowClusterPriceRange",
+          "default": "true",
+          "comment": "show min-max price range for clustered walls"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "double",
+          "name": "ChartShiftPercent",
+          "default": "32.0",
+          "comment": ""
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "AutoEnableChartShift",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "AutoScaleToShowFarWalls",
+          "default": "false",
+          "comment": "true = force chart scale to include far order-book walls"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "double",
+          "name": "AutoScalePaddingPercent",
+          "default": "5.0",
+          "comment": "padding around current price + farthest selected walls"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "RestoreAutoScaleOnRemove",
+          "default": "true",
+          "comment": "reset chart to auto scale when EA is removed"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "DrawFullHorizontalLines",
+          "default": "false",
+          "comment": "false = right-side segments only"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "DrawWallLinesBehindPrice",
+          "default": "true",
+          "comment": "lines behind candles/text"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "PrintDebug",
+          "default": "false",
+          "comment": ""
+        }
+      ],
+      "line_count": 980,
+      "size_bytes": 34594,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE.ex4"
+    },
+    {
+      "filename": "PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL5/Experts/",
+      "version": "1.05",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [
+        "https://api.binance.com"
+      ],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "PAXGUSDT"
+      ],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "ApiBaseUrl",
+          "default": "\"https://api.binance.com\"",
+          "comment": "alternatives: https://data-api.binance.vision or https://api-gcp.binance.com"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "BinanceSymbol",
+          "default": "\"PAXGUSDT\"",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "DepthLimit",
+          "default": "1000",
+          "comment": "Binance supported: 5,10,20,50,100,500,1000,5000. Higher = farther walls"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "RefreshSeconds",
+          "default": "10",
+          "comment": "use slower refresh when DepthLimit is high"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "RequestTimeoutMs",
+          "default": "5000",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "ShowPanel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelWidth",
+          "default": "330",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelHeight",
+          "default": "245",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Arial\"",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "TitleSize",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "TextSize",
+          "default": "10",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "DrawPriceWalls",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "TopWallsPerSide",
+          "default": "3",
+          "comment": "draw top N bid and ask walls after filtering"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "DrawLargestOnly",
+          "default": "false",
+          "comment": "true = biggest bid + biggest ask only"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "AlwaysDrawLargestBidAsk",
+          "default": "true",
+          "comment": "force largest bid and largest ask to show even if % filter would hide one side"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "double",
+          "name": "MinimumWallQuantity",
+          "default": "0.0",
+          "comment": "0 = no absolute minimum filter"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "ShowOnlyMajorWalls",
+          "default": "true",
+          "comment": "true = hide small orders and show only the biggest walls"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "double",
+          "name": "MinWallPercentOfLargest",
+          "default": "40.0",
+          "comment": "draw only walls >= this % of the largest qty in the fetched book, except forced largest bid/ask"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLineStartBarsRight",
+          "default": "4",
+          "comment": "start farther right so candles stay clean"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLineEndBarsRight",
+          "default": "22",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLabelBarsRight",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLabelFontSize",
+          "default": "9",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "ScaleWallLineWidth",
+          "default": "false",
+          "comment": "false = all wall lines stay thin"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLineWidth",
+          "default": "1",
+          "comment": "recommended 1"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "MaxScaledWallLineWidth",
+          "default": "2",
+          "comment": "only used if ScaleWallLineWidth=true"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLabelOffsetPoints",
+          "default": "55",
+          "comment": "label below line by this many points"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLabelStackStepPoints",
+          "default": "25",
+          "comment": "extra offset for #2/#3 labels"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "UseClusterMode",
+          "default": "true",
+          "comment": "combine nearby overlapping walls into one clean label"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "double",
+          "name": "ClusterDistancePoints",
+          "default": "150.0",
+          "comment": "walls within this point distance are grouped together"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "ShowClusterTotalVolume",
+          "default": "true",
+          "comment": "show combined quantity for clustered walls"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "ShowClusterPriceRange",
+          "default": "true",
+          "comment": "show min-max price range for clustered walls"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "double",
+          "name": "ChartShiftPercent",
+          "default": "32.0",
+          "comment": ""
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "AutoEnableChartShift",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "AutoScaleToShowFarWalls",
+          "default": "false",
+          "comment": "true = force chart scale to include far order-book walls"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "double",
+          "name": "AutoScalePaddingPercent",
+          "default": "5.0",
+          "comment": "padding around current price + farthest selected walls"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "RestoreAutoScaleOnRemove",
+          "default": "true",
+          "comment": "reset chart to auto scale when EA is removed"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "DrawFullHorizontalLines",
+          "default": "false",
+          "comment": "false = right-side segments only"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "DrawWallLinesBehindPrice",
+          "default": "true",
+          "comment": "lines behind candles/text"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "PrintDebug",
+          "default": "false",
+          "comment": ""
+        }
+      ],
+      "line_count": 910,
+      "size_bytes": 30929,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE.ex5"
+    },
+    {
+      "filename": "PAXG_Dashboard.mq4",
+      "platform": "MT4",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Expert Advisor Utility \u2014 Places NO Orders",
+      "install_folder": "MQL4/Experts/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [
+        "https://api.binance.com"
+      ],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [
+        "PAXGUSDT"
+      ],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "LineColor",
+          "default": "clrGold",
+          "comment": "PAXG price line color"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "LineWidth",
+          "default": "1",
+          "comment": "Line thickness"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_LINE_STYLE",
+          "name": "LineStyle",
+          "default": "STYLE_SOLID",
+          "comment": "Line style"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "LabelColor",
+          "default": "clrGold",
+          "comment": "Label text color"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "LabelFontSize",
+          "default": "9",
+          "comment": "Label font size"
+        }
+      ],
+      "line_count": 120,
+      "size_bytes": 4258,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "PAXG_Dashboard.ex4"
+    },
+    {
+      "filename": "PAXG_Dashboard.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Expert Advisor Utility \u2014 Places NO Orders",
+      "install_folder": "MQL5/Experts/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [
+        "https://api.binance.com"
+      ],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [
+        "PAXGUSDT"
+      ],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "LineColor",
+          "default": "clrGold",
+          "comment": "PAXG price line color"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "LineWidth",
+          "default": "1",
+          "comment": "Line thickness"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_LINE_STYLE",
+          "name": "LineStyle",
+          "default": "STYLE_SOLID",
+          "comment": "Line style"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "LabelColor",
+          "default": "clrGold",
+          "comment": "Label text color"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "LabelFontSize",
+          "default": "9",
+          "comment": "Label font size"
+        }
+      ],
+      "line_count": 136,
+      "size_bytes": 5336,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "PAXG_Dashboard.ex5"
+    }
+  ],
+  "presets": [
+    {
+      "filename": "PAXG-Binance orderbook price walls 2.set",
+      "param_count": 42,
+      "values": {
+        "ApiBaseUrl": "https://api.binance.com",
+        "BinanceSymbol": "PAXGUSDT",
+        "DepthLimit": "2000",
+        "RefreshSeconds": "20",
+        "RequestTimeoutMs": "5000",
+        "ShowPanel": "false",
+        "PanelX": "1270",
+        "PanelY": "15",
+        "PanelWidth": "320",
+        "PanelHeight": "230",
+        "FontName": "Arial",
+        "TitleSize": "11",
+        "TextSize": "10",
+        "DrawPriceWalls": "true",
+        "TopWallsPerSide": "4",
+        "DrawLargestOnly": "false",
+        "AlwaysDrawLargestBidAsk": "true",
+        "MinimumWallQuantity": "0.0",
+        "ShowOnlyMajorWalls": "true",
+        "MinWallPercentOfLargest": "30.0",
+        "WallLineStartBarsRight": "2",
+        "WallLineEndBarsRight": "9",
+        "WallLabelBarsRight": "9",
+        "WallLabelFontSize": "9",
+        "ScaleWallLineWidth": "false",
+        "WallLineWidth": "1",
+        "MaxScaledWallLineWidth": "2",
+        "WallLabelOffsetPoints": "55",
+        "WallLabelStackStepPoints": "30",
+        "Section_Cluster_Mode": "----- CLUSTER MODE -----",
+        "UseClusterMode": "true",
+        "ClusterDistancePoints": "200.0",
+        "ShowClusterTotalVolume": "true",
+        "ShowClusterPriceRange": "true",
+        "ChartShiftPercent": "35.0",
+        "AutoEnableChartShift": "true",
+        "AutoScaleToShowFarWalls": "false",
+        "AutoScalePaddingPercent": "5.0",
+        "RestoreAutoScaleOnRemove": "true",
+        "DrawFullHorizontalLines": "false",
+        "DrawWallLinesBehindPrice": "true",
+        "PrintDebug": "false"
+      }
+    },
+    {
+      "filename": "PAXG-Binance orderbook price walls.set",
+      "param_count": 42,
+      "values": {
+        "ApiBaseUrl": "https://api.binance.com",
+        "BinanceSymbol": "PAXGUSDT",
+        "DepthLimit": "2000",
+        "RefreshSeconds": "20",
+        "RequestTimeoutMs": "5000",
+        "ShowPanel": "true",
+        "PanelX": "1270",
+        "PanelY": "15",
+        "PanelWidth": "320",
+        "PanelHeight": "230",
+        "FontName": "Arial",
+        "TitleSize": "11",
+        "TextSize": "10",
+        "DrawPriceWalls": "true",
+        "TopWallsPerSide": "4",
+        "DrawLargestOnly": "false",
+        "AlwaysDrawLargestBidAsk": "true",
+        "MinimumWallQuantity": "0.0",
+        "ShowOnlyMajorWalls": "true",
+        "MinWallPercentOfLargest": "30.0",
+        "WallLineStartBarsRight": "2",
+        "WallLineEndBarsRight": "9",
+        "WallLabelBarsRight": "9",
+        "WallLabelFontSize": "9",
+        "ScaleWallLineWidth": "false",
+        "WallLineWidth": "1",
+        "MaxScaledWallLineWidth": "2",
+        "WallLabelOffsetPoints": "55",
+        "WallLabelStackStepPoints": "30",
+        "Section_Cluster_Mode": "----- CLUSTER MODE -----",
+        "UseClusterMode": "true",
+        "ClusterDistancePoints": "200.0",
+        "ShowClusterTotalVolume": "true",
+        "ShowClusterPriceRange": "true",
+        "ChartShiftPercent": "35.0",
+        "AutoEnableChartShift": "true",
+        "AutoScaleToShowFarWalls": "false",
+        "AutoScalePaddingPercent": "5.0",
+        "RestoreAutoScaleOnRemove": "true",
+        "DrawFullHorizontalLines": "false",
+        "DrawWallLinesBehindPrice": "true",
+        "PrintDebug": "false"
+      }
+    }
+  ],
+  "templates": [],
+  "archive_path": "files/LPH_PAXG_OrderBook_Dashboard.zip",
+  "fileUrl": "https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/files/LPH_PAXG_OrderBook_Dashboard.zip",
+  "fileSize": "ZIP \u2022 241 KB",
+  "updated": "Nov 2026",
+  "screenshots": [
+    {
+      "path": "assets/screenshots/lph-paxg-orderbook-dashboard/paxg_binance_orderbook_xauusd_h1.png",
+      "caption": "PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE running on XAUUSDzero H1 displaying Bid/Ask volume delta, Liquidity Bias: BULLISH, and mapped Bid/Ask walls.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-paxg-orderbook-dashboard/paxg_orderbook_price_walls.jpg",
+      "caption": "Detailed view of BINANCE PAXG ORDER BOOK panel highlighting Largest Ask wall (4223.66) against chart structure.",
+      "kind": "chart_screenshot"
+    }
+  ]
+}

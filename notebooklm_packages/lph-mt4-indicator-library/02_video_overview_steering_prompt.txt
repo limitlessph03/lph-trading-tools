@@ -1,0 +1,17 @@
+Create a clear, beginner-friendly, institutional-style Limitless PH video tutorial explaining 'LPH MT4 Indicator Library'.
+
+AUDIENCE & TONE:
+- Target viewer: MT4 traders setting up a fresh terminal with all LPH indicators and verified `.set` presets in one install.
+- Tone: Calm, precise, mentor-style (clear English, dark institutional Limitless PH branding). No hype, no clickbait, no lamborghini promises.
+
+REQUIRED STRUCTURE & VISUAL STORYBOARD:
+1. Hook & Problem (0:00-0:30): Explain why traders struggle without objective context on FX, Metals (XAUUSD, XAGUSD), Indices (NAS100, US30), Crypto (M5 through W1 depending on indicator module), and introduce LPH MT4 Indicator Library as the structured solution.
+2. Safety & Architecture Disclosure: State clearly up front that this tool is NON-TRADING DECISION SUPPORT -- it places ZERO automatic orders.
+3. On-Screen Walkthrough: Walk step-by-step through the exact panels/levels shown in the uploaded illustrated PDF and screenshots (all_scanners_radar_tradability.png: Full MT4 analytical workspace running Multi-Pair Quant Radar, LPH4 Multi-Scanner, MacroTechnical, and Multi-Asset Tradability together.; pain_risk_dashboard_eurusd_h4.jpg: Example chart overlay combining Institutional Zones, VWAP, and Open Position Pain Risk triage on EURUSDzero H4.). Explain in plain English how a beginner reads each number or zone.
+4. Exact Installation Guide: Show beginners cleanly where files go (`MQL4/Indicators/`), remind them to copy `LPH_MacroTechnical_Core.mqh` into `Include/` first, and show adding WebRequest URLs (`http://127.0.0.1:8080, http://127.0.0.1:8787`) in Tools -> Options -> Expert Advisors.
+5. Configuration & Market Examples: Highlight recommended timeframes/markets and walk through loading `.set` presets (HIST_FX_MAJORS.set, HIST_GOLD_XAUUSD.set, HIST_GOLD_XAUUSD_WHITE_SUBTLE.set, HIST_INDICES.set).
+6. Honest Caveats & Close: Summarize 2-3 common beginner mistakes (wrong folder, small sample sizes, treating context overlays as blind entry arrows) and point viewers to download the updated ZIP at Limitless PH Tools.
+
+STRICT FACTUALITY RULES:
+- Use ONLY metrics, parameter names, defaults, version labels, and capabilities verified in the attached sources.
+- Do NOT invent win rates, backtest returns, dollar profits, or guaranteed outcomes.

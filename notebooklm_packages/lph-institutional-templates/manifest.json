@@ -1,0 +1,33 @@
+{
+  "id": "lph-institutional-templates",
+  "title": "LPH Institutional Chart Templates Pack (MT4 `.tpl`)",
+  "platform": "MT4",
+  "version": "v2.0.0 (Clean MT4)",
+  "places_orders_in_code": false,
+  "sources": [
+    {
+      "file": "01_source_lph-institutional-templates.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "01_source_lph-institutional-templates_illustrated.pdf",
+      "mime_type": "application/pdf"
+    },
+    {
+      "file": "install_quickstart.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "screenshots/xauusd_d1_liquidity_flow_terminal.jpg",
+      "caption": "Gold Daily Liquidity Flow template layout showing Volume Profile histogram, VWAP, PDH/PDL, and PAXG orderbook overlay.",
+      "mime_type": "image/jpeg"
+    },
+    {
+      "file": "screenshots/institutional_zones_nas100_h4_banner.png",
+      "caption": "Dark Institutional Zones + TDI subwindow layout matching `TGT. 1 A2 metals, index.tpl` structure.",
+      "mime_type": "image/png"
+    }
+  ],
+  "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+  "download_zip": "lph-institutional-templates_notebooklm_package.zip"
+}

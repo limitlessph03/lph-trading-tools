@@ -1,0 +1,2421 @@
+{
+  "tool_id": "lph-macro-technical-multiscanner",
+  "name": "LPH Macro-Technical MultiScanner",
+  "version": "v1.20",
+  "platform": "MT4 / MT5",
+  "category": "featured",
+  "featured": true,
+  "install_folders": [
+    "MQL4/Experts/",
+    "MQL4/Indicators/",
+    "MQL5/Experts/",
+    "MQL5/Indicators/"
+  ],
+  "places_orders_in_code": false,
+  "requires_webrequest_urls": [
+    "http://127.0.0.1:8080"
+  ],
+  "uses_file_common": true,
+  "custom_includes": [
+    "LPH_MacroTechnical_Core.mqh"
+  ],
+  "all_includes": [
+    "LPH_MacroTechnical_Core.mqh"
+  ],
+  "supported_timeframes": [
+    "D1",
+    "H1",
+    "H4",
+    "M1",
+    "M15",
+    "M30",
+    "M5",
+    "MN1",
+    "W1"
+  ],
+  "supported_markets": [
+    "AUDUSD",
+    "EURUSD",
+    "GBPUSD",
+    "NZDUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY",
+    "XAUUSD"
+  ],
+  "platform_parity_notes": [
+    "MT4 components: LPH_MacroBridge_EA.mq4 (1.00), LPH_MacroTechnical_Fade_Context_v1.20.mq4 (1.20), LPH_MacroTechnical_MultiScanner_v1.mq4 (unspecified); MT5 components: LPH_MacroBridge_EA.mq5 (1.00), LPH_MacroTechnical_Fade_Context_v1.20.mq5 (1.20), LPH_MacroTechnical_MultiScanner_v1.mq5 (1.00)."
+  ],
+  "extra_verified_notes": [
+    "CRITICAL FIX IN THIS RELEASE: Earlier MT5 zips bundled the MQL4 LPH_MacroTechnical_Core.mqh (`StringGetChar`) causing compile failures; this updated package includes the MQL5-safe LPH_MacroTechnical_Core.mqh (`36,852` B).",
+    "Inside the MT5 package, `LPH_MacroTechnical_Fade_Context_v1.20.mq5`, `LPH_MacroBridge_EA.mq5`, and the repository-fixed `LPH_MacroTechnical_MultiScanner_v1.mq5` (`src/mt5/`) all compile cleanly with 0 errors and 0 warnings against the included `LPH_MacroTechnical_Core.mqh`."
+  ],
+  "sources": [
+    {
+      "filename": "LPH_MacroBridge_EA.mq4",
+      "platform": "MT4",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Expert Advisor Utility \u2014 Places NO Orders",
+      "install_folder": "MQL4/Experts/",
+      "version": "1.00",
+      "descriptions": [
+        "Fetches the LPH Macro Heatmap and writes a shared macro cache. Decision support only."
+      ],
+      "includes": [
+        "LPH_MacroTechnical_Core.mqh"
+      ],
+      "web_urls": [],
+      "uses_file_common": true,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "|  Decision support only. It NEVER opens, modifies or closes trades.|",
+        "|  No DLLs. The read-only API token is never printed to logs.       |",
+        "#property description \"Fetches the LPH Macro Heatmap and writes a shared macro cache. Decision support only.",
+        "input string  ReadOnlyAPIToken          = \"\";        // Optional read-only token (never logged)"
+      ],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "MacroAPIUrl",
+          "default": "\"\"",
+          "comment": "Full URL, e.g. https://host/api/mt4/macro-heatmap"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "ReadOnlyAPIToken",
+          "default": "\"\"",
+          "comment": "Optional read-only token (never logged)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "FetchIntervalSeconds",
+          "default": "120",
+          "comment": "Normal poll interval"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "RequestTimeoutMilliseconds",
+          "default": "5000",
+          "comment": "WebRequest timeout"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "StaleWarningHours",
+          "default": "12",
+          "comment": "AGING threshold (panel)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "DisableSignalsAfterHours",
+          "default": "36",
+          "comment": "STALE threshold (panel)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "MaxResponseBytes",
+          "default": "262144",
+          "comment": "Reject oversized responses"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "MaxBackoffSeconds",
+          "default": "900",
+          "comment": "Cap for retry backoff"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "EnableBridgeLogging",
+          "default": "true",
+          "comment": "Print status transitions to Experts log"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "ShowBridgePanel",
+          "default": "true",
+          "comment": "Draw a small status panel / Comment"
+        }
+      ],
+      "line_count": 663,
+      "size_bytes": 23269,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_MacroBridge_EA.ex4"
+    },
+    {
+      "filename": "LPH_MacroBridge_EA.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Expert Advisor Utility \u2014 Places NO Orders",
+      "install_folder": "MQL5/Experts/",
+      "version": "1.00",
+      "descriptions": [
+        "Fetches the LPH Macro Heatmap and writes a shared macro cache. Decision support only."
+      ],
+      "includes": [
+        "LPH_MacroTechnical_Core.mqh"
+      ],
+      "web_urls": [],
+      "uses_file_common": true,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "|  Decision support only. It NEVER opens, modifies or closes trades.|",
+        "|  No DLLs. The read-only API token is never printed to logs.       |",
+        "#property description \"Fetches the LPH Macro Heatmap and writes a shared macro cache. Decision support only.",
+        "input string  ReadOnlyAPIToken          = \"\";        // Optional read-only token (never logged)"
+      ],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "MacroAPIUrl",
+          "default": "\"\"",
+          "comment": "Full URL, e.g. https://host/api/mt5/macro-heatmap"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "ReadOnlyAPIToken",
+          "default": "\"\"",
+          "comment": "Optional read-only token (never logged)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "FetchIntervalSeconds",
+          "default": "120",
+          "comment": "Normal poll interval"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "RequestTimeoutMilliseconds",
+          "default": "5000",
+          "comment": "WebRequest timeout"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "StaleWarningHours",
+          "default": "12",
+          "comment": "AGING threshold (panel)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "DisableSignalsAfterHours",
+          "default": "36",
+          "comment": "STALE threshold (panel)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "MaxResponseBytes",
+          "default": "262144",
+          "comment": "Reject oversized responses"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "MaxBackoffSeconds",
+          "default": "900",
+          "comment": "Cap for retry backoff"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "EnableBridgeLogging",
+          "default": "true",
+          "comment": "Print status transitions to Experts log"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "ShowBridgePanel",
+          "default": "true",
+          "comment": "Draw a small status panel / Comment"
+        }
+      ],
+      "line_count": 663,
+      "size_bytes": 23523,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_MacroBridge_EA.ex5"
+    },
+    {
+      "filename": "LPH_MacroTechnical_Fade_Context_v1.20.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "1.20",
+      "descriptions": [
+        "LPH Macro-Technical + NY Fade Context. Closed-candle decision support only."
+      ],
+      "includes": [
+        "LPH_MacroTechnical_Core.mqh"
+      ],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "|  Decision support only. NEVER opens, modifies or closes trades.   |",
+        "#property description \"LPH Macro-Technical + NY Fade Context. Closed-candle decision support only.",
+        "SetLine(line++, \"Decision support only | Closed candles\", NeutralColor, false);"
+      ],
+      "supported_timeframes_mentioned": [
+        "M15",
+        "H1",
+        "H4",
+        "D1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Macro",
+          "type_name": "double",
+          "name": "MinMacroDifferential",
+          "default": "20.0",
+          "comment": "Provisional: min |differential| for a regime"
+        },
+        {
+          "section": "Macro",
+          "type_name": "double",
+          "name": "MacroConflictTolerance",
+          "default": "10.0",
+          "comment": "Provisional: 7D tolerance vs 30D regime"
+        },
+        {
+          "section": "Macro",
+          "type_name": "string",
+          "name": "OverrideBaseCode",
+          "default": "\"\"",
+          "comment": "Force base currency (blank = auto)"
+        },
+        {
+          "section": "Macro",
+          "type_name": "string",
+          "name": "OverrideQuoteCode",
+          "default": "\"\"",
+          "comment": "Force quote currency (blank = auto)"
+        },
+        {
+          "section": "Macro",
+          "type_name": "int",
+          "name": "StaleWarningHours",
+          "default": "12",
+          "comment": "AGING threshold"
+        },
+        {
+          "section": "Macro",
+          "type_name": "int",
+          "name": "DisableSignalsAfterHours",
+          "default": "36",
+          "comment": "STALE threshold (disables directional labels)"
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "EMAPeriod",
+          "default": "50",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "ENUM_APPLIED_PRICE",
+          "name": "EMAAppliedPrice",
+          "default": "PRICE_CLOSE",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "double",
+          "name": "EMANeutralToleranceATR",
+          "default": "0.05",
+          "comment": "ATR-scaled neutral band around the EMA"
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "TDIRSIPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "TDIPriceLinePeriod",
+          "default": "2",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "TDISignalLinePeriod",
+          "default": "7",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "TDIMarketBaseLinePeriod",
+          "default": "40",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "ENUM_APPLIED_PRICE",
+          "name": "TDIPrice",
+          "default": "PRICE_CLOSE",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "ExtensionATRPeriod",
+          "default": "14",
+          "comment": "Provisional research setting"
+        },
+        {
+          "section": "Technical",
+          "type_name": "double",
+          "name": "H4PullbackZoneATR",
+          "default": "0.50",
+          "comment": "Provisional research setting"
+        },
+        {
+          "section": "Technical",
+          "type_name": "double",
+          "name": "H4MaxWatchExtensionATR",
+          "default": "1.25",
+          "comment": "Provisional research setting"
+        },
+        {
+          "section": "Technical",
+          "type_name": "double",
+          "name": "H4ExtendedThresholdATR",
+          "default": "1.50",
+          "comment": "Provisional research setting"
+        },
+        {
+          "section": "Technical",
+          "type_name": "double",
+          "name": "H4InvalidationToleranceATR",
+          "default": "0.25",
+          "comment": "Provisional research setting"
+        },
+        {
+          "section": "Technical",
+          "type_name": "bool",
+          "name": "EnableExtensionFilter",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "bool",
+          "name": "EnableM15TriggerModule",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "M15TriggerLookbackBars",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "EnableFadeModule",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "DailySlopeLookback",
+          "default": "5",
+          "comment": "Closed D1 EMA slope lookback"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "DailySlopeATRPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "DailySlopeThresholdATR",
+          "default": "0.15",
+          "comment": "|EMA slope|/D1 ATR per bar"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "LondonOpenHour",
+          "default": "7",
+          "comment": "Broker server time"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "LondonOpenMinute",
+          "default": "0",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "NyOpenHour",
+          "default": "13",
+          "comment": "Broker server time"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "NyOpenMinute",
+          "default": "0",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "NyCloseHour",
+          "default": "22",
+          "comment": "Broker server time"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "NyCloseMinute",
+          "default": "0",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "PreNyLeadMinutes",
+          "default": "120",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "FadeTriggerLookbackM15",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "FadeATRPeriodM15",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "FadeLevelToleranceATR",
+          "default": "0.15",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "FadeMaxCloseDistanceATR",
+          "default": "0.35",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "FadeMinWickATR",
+          "default": "0.10",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "FadeH1OversoldRSI",
+          "default": "32.0",
+          "comment": "Avoid late fresh shorts below this"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "FadeH1OverboughtRSI",
+          "default": "68.0",
+          "comment": "Avoid late fresh buys above this"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "UseLondonHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "UsePreviousDayHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "UseDailyVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "UseWeeklyVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "ManualDailyPOC",
+          "default": "0.0",
+          "comment": "0 = disabled"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "ManualWeeklyPOC",
+          "default": "0.0",
+          "comment": "0 = disabled"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "InflationOilShockRegime",
+          "default": "false",
+          "comment": "Manual override: blocks metals/oil fade-short"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "MacroFlagMetalsOilOnly",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "RequireMacroNotOpposed",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "RequireM15MomentumTurn",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "ShowFadeDetails",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "bool",
+          "name": "EnablePositionRiskGuard",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "int",
+          "name": "PositionMagicFilter",
+          "default": "0",
+          "comment": "0 = all magic numbers"
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "int",
+          "name": "StackWarnAt",
+          "default": "2",
+          "comment": ""
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "int",
+          "name": "StackBlockAt",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "double",
+          "name": "TradeWarnHours",
+          "default": "12.0",
+          "comment": ""
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "double",
+          "name": "TradeStaleHours",
+          "default": "24.0",
+          "comment": ""
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "bool",
+          "name": "BlockWhenHedgeLocked",
+          "default": "true",
+          "comment": "Both buy and sell open on chart symbol"
+        },
+        {
+          "section": "Panel",
+          "type_name": "ENUM_BASE_CORNER",
+          "name": "PanelCorner",
+          "default": "CORNER_LEFT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "25",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "int",
+          "name": "PanelWidth",
+          "default": "455",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "int",
+          "name": "PanelFontSize",
+          "default": "9",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "string",
+          "name": "PanelFont",
+          "default": "\"Consolas\"",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "BackgroundColor",
+          "default": "C'28",
+          "comment": "dark charcoal"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "BorderColor",
+          "default": "C'70",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "TextColor",
+          "default": "clrGainsboro",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "StrongBullColor",
+          "default": "C'0",
+          "comment": "dark green"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "BullColor",
+          "default": "C'60",
+          "comment": "medium green"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "WatchColor",
+          "default": "C'230",
+          "comment": "amber"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "NeutralColor",
+          "default": "C'150",
+          "comment": "grey"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "ConflictColor",
+          "default": "C'235",
+          "comment": "orange"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "BearColor",
+          "default": "C'220",
+          "comment": "red"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "StaleColor",
+          "default": "C'150",
+          "comment": "muted red"
+        },
+        {
+          "section": "Panel",
+          "type_name": "bool",
+          "name": "CompactMode",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "bool",
+          "name": "ShowRawMacroValues",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "bool",
+          "name": "ShowConfidence",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "bool",
+          "name": "ShowUpdateTime",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "bool",
+          "name": "ShowDebugInfo",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableAlerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "AlertAPlusOnly",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnablePopupAlert",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnablePushNotification",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableEmailAlert",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableSoundAlert",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "string",
+          "name": "AlertSoundFile",
+          "default": "\"alert.wav\"",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableH1WatchAlerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableM15TriggerAlerts",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableAPlusAlerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableExtensionWarnings",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableInvalidationAlerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableFreshnessAlerts",
+          "default": "false",
+          "comment": "Optional cache stale/recovery notifications"
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableFadeReadyAlerts",
+          "default": "true",
+          "comment": ""
+        }
+      ],
+      "line_count": 1915,
+      "size_bytes": 81329,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_MacroTechnical_Fade_Context_v1.20.ex4"
+    },
+    {
+      "filename": "LPH_MacroTechnical_Fade_Context_v1.20.mq5",
+      "platform": "MT5",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL5/Indicators/",
+      "version": "1.20",
+      "descriptions": [
+        "LPH Macro-Technical + NY Fade Context. Closed-candle decision support only."
+      ],
+      "includes": [
+        "LPH_MacroTechnical_Core.mqh"
+      ],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "|  Decision support only. NEVER opens, modifies or closes trades.   |",
+        "#property description \"LPH Macro-Technical + NY Fade Context. Closed-candle decision support only.",
+        "SetLine(line++, \"Decision support only | Closed candles\", NeutralColor, false);"
+      ],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Macro",
+          "type_name": "double",
+          "name": "MinMacroDifferential",
+          "default": "20.0",
+          "comment": "Provisional: min |differential| for a regime"
+        },
+        {
+          "section": "Macro",
+          "type_name": "double",
+          "name": "MacroConflictTolerance",
+          "default": "10.0",
+          "comment": "Provisional: 7D tolerance vs 30D regime"
+        },
+        {
+          "section": "Macro",
+          "type_name": "string",
+          "name": "OverrideBaseCode",
+          "default": "\"\"",
+          "comment": "Force base currency (blank = auto)"
+        },
+        {
+          "section": "Macro",
+          "type_name": "string",
+          "name": "OverrideQuoteCode",
+          "default": "\"\"",
+          "comment": "Force quote currency (blank = auto)"
+        },
+        {
+          "section": "Macro",
+          "type_name": "int",
+          "name": "StaleWarningHours",
+          "default": "12",
+          "comment": "AGING threshold"
+        },
+        {
+          "section": "Macro",
+          "type_name": "int",
+          "name": "DisableSignalsAfterHours",
+          "default": "36",
+          "comment": "STALE threshold (disables directional labels)"
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "EMAPeriod",
+          "default": "50",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "ENUM_APPLIED_PRICE",
+          "name": "EMAAppliedPrice",
+          "default": "PRICE_CLOSE",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "double",
+          "name": "EMANeutralToleranceATR",
+          "default": "0.05",
+          "comment": "ATR-scaled neutral band around the EMA"
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "TDIRSIPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "TDIPriceLinePeriod",
+          "default": "2",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "TDISignalLinePeriod",
+          "default": "7",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "TDIMarketBaseLinePeriod",
+          "default": "40",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "ENUM_APPLIED_PRICE",
+          "name": "TDIPrice",
+          "default": "PRICE_CLOSE",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "ExtensionATRPeriod",
+          "default": "14",
+          "comment": "Provisional research setting"
+        },
+        {
+          "section": "Technical",
+          "type_name": "double",
+          "name": "H4PullbackZoneATR",
+          "default": "0.50",
+          "comment": "Provisional research setting"
+        },
+        {
+          "section": "Technical",
+          "type_name": "double",
+          "name": "H4MaxWatchExtensionATR",
+          "default": "1.25",
+          "comment": "Provisional research setting"
+        },
+        {
+          "section": "Technical",
+          "type_name": "double",
+          "name": "H4ExtendedThresholdATR",
+          "default": "1.50",
+          "comment": "Provisional research setting"
+        },
+        {
+          "section": "Technical",
+          "type_name": "double",
+          "name": "H4InvalidationToleranceATR",
+          "default": "0.25",
+          "comment": "Provisional research setting"
+        },
+        {
+          "section": "Technical",
+          "type_name": "bool",
+          "name": "EnableExtensionFilter",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "bool",
+          "name": "EnableM15TriggerModule",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Technical",
+          "type_name": "int",
+          "name": "M15TriggerLookbackBars",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Adx Realtrend (H4 Evidence Gate)",
+          "type_name": "int",
+          "name": "RealTrendADXPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Adx Realtrend (H4 Evidence Gate)",
+          "type_name": "double",
+          "name": "RealTrendADXMin",
+          "default": "20.0",
+          "comment": ""
+        },
+        {
+          "section": "Adx Realtrend (H4 Evidence Gate)",
+          "type_name": "int",
+          "name": "RealTrendERPeriod",
+          "default": "10",
+          "comment": ""
+        },
+        {
+          "section": "Adx Realtrend (H4 Evidence Gate)",
+          "type_name": "double",
+          "name": "RealTrendERMin",
+          "default": "0.30",
+          "comment": ""
+        },
+        {
+          "section": "Adx Realtrend (H4 Evidence Gate)",
+          "type_name": "int",
+          "name": "RealTrendChopPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Adx Realtrend (H4 Evidence Gate)",
+          "type_name": "double",
+          "name": "RealTrendChopMax",
+          "default": "61.8",
+          "comment": ""
+        },
+        {
+          "section": "Adx Realtrend (H4 Evidence Gate)",
+          "type_name": "int",
+          "name": "RealTrendEMAFast",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "Adx Realtrend (H4 Evidence Gate)",
+          "type_name": "int",
+          "name": "RealTrendEMASlow",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Adx Realtrend (H4 Evidence Gate)",
+          "type_name": "int",
+          "name": "RealTrendEMAFilter",
+          "default": "50",
+          "comment": ""
+        },
+        {
+          "section": "Adx Realtrend (H4 Evidence Gate)",
+          "type_name": "bool",
+          "name": "RealTrendBlockMondayGap",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Adx Realtrend (H4 Evidence Gate)",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "RealTrendTimeframe",
+          "default": "PERIOD_CURRENT",
+          "comment": "PERIOD_CURRENT = follow the chart TF"
+        },
+        {
+          "section": "Adx Realtrend (H4 Evidence Gate)",
+          "type_name": "bool",
+          "name": "ShowRealTrendMetrics",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "EnableFadeModule",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "DailySlopeLookback",
+          "default": "5",
+          "comment": "Closed D1 EMA slope lookback"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "DailySlopeATRPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "DailySlopeThresholdATR",
+          "default": "0.15",
+          "comment": "|EMA slope|/D1 ATR per bar"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "LondonOpenHour",
+          "default": "7",
+          "comment": "Broker server time"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "LondonOpenMinute",
+          "default": "0",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "NyOpenHour",
+          "default": "13",
+          "comment": "Broker server time"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "NyOpenMinute",
+          "default": "0",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "NyCloseHour",
+          "default": "22",
+          "comment": "Broker server time"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "NyCloseMinute",
+          "default": "0",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "PreNyLeadMinutes",
+          "default": "120",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "FadeTriggerLookbackM15",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "int",
+          "name": "FadeATRPeriodM15",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "FadeLevelToleranceATR",
+          "default": "0.15",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "FadeMaxCloseDistanceATR",
+          "default": "0.35",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "FadeMinWickATR",
+          "default": "0.10",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "FadeH1OversoldRSI",
+          "default": "32.0",
+          "comment": "Avoid late fresh shorts below this"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "FadeH1OverboughtRSI",
+          "default": "68.0",
+          "comment": "Avoid late fresh buys above this"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "UseLondonHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "UsePreviousDayHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "UseDailyVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "UseWeeklyVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "ManualDailyPOC",
+          "default": "0.0",
+          "comment": "0 = disabled"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "double",
+          "name": "ManualWeeklyPOC",
+          "default": "0.0",
+          "comment": "0 = disabled"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "InflationOilShockRegime",
+          "default": "false",
+          "comment": "Manual override: blocks metals/oil fade-short"
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "MacroFlagMetalsOilOnly",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "RequireMacroNotOpposed",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "RequireM15MomentumTurn",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Ny Fade Context",
+          "type_name": "bool",
+          "name": "ShowFadeDetails",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "bool",
+          "name": "EnablePositionRiskGuard",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "int",
+          "name": "PositionMagicFilter",
+          "default": "0",
+          "comment": "0 = all magic numbers"
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "int",
+          "name": "StackWarnAt",
+          "default": "2",
+          "comment": ""
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "int",
+          "name": "StackBlockAt",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "double",
+          "name": "TradeWarnHours",
+          "default": "12.0",
+          "comment": ""
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "double",
+          "name": "TradeStaleHours",
+          "default": "24.0",
+          "comment": ""
+        },
+        {
+          "section": "Position Risk Guard",
+          "type_name": "bool",
+          "name": "BlockWhenHedgeLocked",
+          "default": "true",
+          "comment": "Both buy and sell open on chart symbol"
+        },
+        {
+          "section": "Panel",
+          "type_name": "ENUM_BASE_CORNER",
+          "name": "PanelCorner",
+          "default": "CORNER_LEFT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "25",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "int",
+          "name": "PanelWidth",
+          "default": "455",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "int",
+          "name": "PanelFontSize",
+          "default": "9",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "string",
+          "name": "PanelFont",
+          "default": "\"Consolas\"",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "BackgroundColor",
+          "default": "C'28",
+          "comment": "dark charcoal"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "BorderColor",
+          "default": "C'70",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "TextColor",
+          "default": "clrGainsboro",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "StrongBullColor",
+          "default": "C'0",
+          "comment": "dark green"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "BullColor",
+          "default": "C'60",
+          "comment": "medium green"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "WatchColor",
+          "default": "C'230",
+          "comment": "amber"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "NeutralColor",
+          "default": "C'150",
+          "comment": "grey"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "ConflictColor",
+          "default": "C'235",
+          "comment": "orange"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "BearColor",
+          "default": "C'220",
+          "comment": "red"
+        },
+        {
+          "section": "Panel",
+          "type_name": "color",
+          "name": "StaleColor",
+          "default": "C'150",
+          "comment": "muted red"
+        },
+        {
+          "section": "Panel",
+          "type_name": "bool",
+          "name": "CompactMode",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "bool",
+          "name": "ShowRawMacroValues",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "bool",
+          "name": "ShowConfidence",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "bool",
+          "name": "ShowUpdateTime",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Panel",
+          "type_name": "bool",
+          "name": "ShowDebugInfo",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableAlerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "AlertAPlusOnly",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnablePopupAlert",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnablePushNotification",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableEmailAlert",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableSoundAlert",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "string",
+          "name": "AlertSoundFile",
+          "default": "\"alert.wav\"",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableH1WatchAlerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableM15TriggerAlerts",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableAPlusAlerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableExtensionWarnings",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableInvalidationAlerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableFreshnessAlerts",
+          "default": "false",
+          "comment": "Optional cache stale/recovery notifications"
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableFadeReadyAlerts",
+          "default": "true",
+          "comment": ""
+        }
+      ],
+      "line_count": 2008,
+      "size_bytes": 84684,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_MacroTechnical_Fade_Context_v1.20.ex5"
+    },
+    {
+      "filename": "LPH_MacroTechnical_MultiScanner_v1.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [
+        "LPH_MacroTechnical_Core.mqh"
+      ],
+      "web_urls": [
+        "http://127.0.0.1:8080"
+      ],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M15",
+        "H1",
+        "H4",
+        "D1"
+      ],
+      "supported_markets_mentioned": [
+        "XAUUSD",
+        "EURUSD",
+        "GBPUSD",
+        "USDJPY",
+        "USDCHF",
+        "USDCAD",
+        "AUDUSD",
+        "NZDUSD"
+      ],
+      "inputs": [
+        {
+          "section": "USER INPUTS",
+          "type_name": "string",
+          "name": "Section_Scanner_Config",
+          "default": "\"===== MULTI-PAIR SCANNER CONFIG =====\"",
+          "comment": ""
+        },
+        {
+          "section": "USER INPUTS",
+          "type_name": "string",
+          "name": "Symbol_List",
+          "default": "\"EURUSD,GBPUSD,AUDUSD,NZDUSD,USDCAD,USDCHF,USDJPY,XAUUSD\"",
+          "comment": ""
+        },
+        {
+          "section": "USER INPUTS",
+          "type_name": "int",
+          "name": "Scan_Interval_Seconds",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Tdi Parameters",
+          "type_name": "int",
+          "name": "RSI_Period",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Tdi Parameters",
+          "type_name": "int",
+          "name": "RSI_Price_Line_MA",
+          "default": "2",
+          "comment": "Green line"
+        },
+        {
+          "section": "Tdi Parameters",
+          "type_name": "int",
+          "name": "Trade_Signal_Line_MA",
+          "default": "7",
+          "comment": "Red line"
+        },
+        {
+          "section": "Tdi Parameters",
+          "type_name": "int",
+          "name": "Market_Base_Line_MA",
+          "default": "40",
+          "comment": "Canonical TDI market base line"
+        },
+        {
+          "section": "Tdi Parameters",
+          "type_name": "double",
+          "name": "Band_Deviation",
+          "default": "1.6185",
+          "comment": ""
+        },
+        {
+          "section": "Macro Cache Parameters",
+          "type_name": "double",
+          "name": "Min_Macro_Differential",
+          "default": "20.0",
+          "comment": ""
+        },
+        {
+          "section": "Macro Cache Parameters",
+          "type_name": "double",
+          "name": "Macro_Conflict_Tolerance",
+          "default": "10.0",
+          "comment": ""
+        },
+        {
+          "section": "Macro Cache Parameters",
+          "type_name": "int",
+          "name": "Stale_Warning_Hours",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "Macro Cache Parameters",
+          "type_name": "int",
+          "name": "Disable_Signals_After_Hours",
+          "default": "36",
+          "comment": ""
+        },
+        {
+          "section": "Ema Trend Parameters",
+          "type_name": "int",
+          "name": "Fast_EMA_Period",
+          "default": "50",
+          "comment": ""
+        },
+        {
+          "section": "Ema Trend Parameters",
+          "type_name": "int",
+          "name": "Slow_EMA_Period",
+          "default": "200",
+          "comment": ""
+        },
+        {
+          "section": "Notifications",
+          "type_name": "bool",
+          "name": "Enable_All_Green_Alerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Notifications",
+          "type_name": "bool",
+          "name": "Enable_All_Red_Alerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Notifications",
+          "type_name": "bool",
+          "name": "Popup_Alert",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Notifications",
+          "type_name": "bool",
+          "name": "Push_Notification",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Notifications",
+          "type_name": "bool",
+          "name": "Email_Alert",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Notifications",
+          "type_name": "int",
+          "name": "Alert_Cooldown_Seconds",
+          "default": "300",
+          "comment": "Cooldown per symbol (seconds)"
+        },
+        {
+          "section": "Dashboard Webhook",
+          "type_name": "bool",
+          "name": "Enable_Website_Webhook",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Dashboard Webhook",
+          "type_name": "string",
+          "name": "Webhook_URL",
+          "default": "\"http://127.0.0.1:8080/api/v1/macrotechnical/scan-update\"",
+          "comment": ""
+        },
+        {
+          "section": "Dashboard Webhook",
+          "type_name": "int",
+          "name": "Webhook_Timeout_MS",
+          "default": "3000",
+          "comment": ""
+        }
+      ],
+      "line_count": 494,
+      "size_bytes": 20792,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_MacroTechnical_MultiScanner_v1.ex4"
+    },
+    {
+      "filename": "LPH_MacroTechnical_MultiScanner_v1.mq5",
+      "platform": "MT5",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL5/Indicators/",
+      "version": "1.00",
+      "descriptions": [
+        "LPH Multi-Pair Macro-Technical + Fade Context Background Scanner. Direct Duplicate of Canonical Engine."
+      ],
+      "includes": [
+        "LPH_MacroTechnical_Core.mqh"
+      ],
+      "web_urls": [
+        "http://127.0.0.1:8080"
+      ],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M15",
+        "H1",
+        "H4",
+        "D1"
+      ],
+      "supported_markets_mentioned": [
+        "XAUUSD",
+        "EURUSD",
+        "GBPUSD",
+        "USDJPY",
+        "USDCHF",
+        "USDCAD",
+        "AUDUSD",
+        "NZDUSD"
+      ],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "Inp_Scanner_Config",
+          "default": "\"===== MULTI-PAIR SCANNER CONFIG =====\"",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "Symbol_List",
+          "default": "\"EURUSD,GBPUSD,AUDUSD,NZDUSD,USDCAD,USDCHF,USDJPY,XAUUSD\"",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "Scan_Interval_Seconds",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Macro Settings",
+          "type_name": "double",
+          "name": "MinMacroDifferential",
+          "default": "20.0",
+          "comment": ""
+        },
+        {
+          "section": "Macro Settings",
+          "type_name": "double",
+          "name": "MacroConflictTolerance",
+          "default": "10.0",
+          "comment": ""
+        },
+        {
+          "section": "Macro Settings",
+          "type_name": "int",
+          "name": "StaleWarningHours",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "Macro Settings",
+          "type_name": "int",
+          "name": "DisableSignalsAfterHours",
+          "default": "36",
+          "comment": ""
+        },
+        {
+          "section": "Technical Settings",
+          "type_name": "int",
+          "name": "EMAPeriod",
+          "default": "50",
+          "comment": ""
+        },
+        {
+          "section": "Technical Settings",
+          "type_name": "int",
+          "name": "TDIRSIPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Technical Settings",
+          "type_name": "int",
+          "name": "TDIPriceLinePeriod",
+          "default": "2",
+          "comment": ""
+        },
+        {
+          "section": "Technical Settings",
+          "type_name": "int",
+          "name": "TDISignalLinePeriod",
+          "default": "7",
+          "comment": ""
+        },
+        {
+          "section": "Technical Settings",
+          "type_name": "int",
+          "name": "TDIMarketBaseLinePeriod",
+          "default": "40",
+          "comment": ""
+        },
+        {
+          "section": "Notifications",
+          "type_name": "bool",
+          "name": "Enable_All_Green_Alerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Notifications",
+          "type_name": "bool",
+          "name": "Enable_All_Red_Alerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Notifications",
+          "type_name": "bool",
+          "name": "Popup_Alert",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Notifications",
+          "type_name": "bool",
+          "name": "Push_Notification",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Notifications",
+          "type_name": "int",
+          "name": "Alert_Cooldown_Seconds",
+          "default": "300",
+          "comment": ""
+        },
+        {
+          "section": "Dashboard Webhook",
+          "type_name": "bool",
+          "name": "Enable_Website_Webhook",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Dashboard Webhook",
+          "type_name": "string",
+          "name": "Webhook_URL",
+          "default": "\"http://127.0.0.1:8080/api/v1/macrotechnical/scan-update\"",
+          "comment": ""
+        },
+        {
+          "section": "Dashboard Webhook",
+          "type_name": "int",
+          "name": "Webhook_Timeout_MS",
+          "default": "3000",
+          "comment": ""
+        }
+      ],
+      "line_count": 460,
+      "size_bytes": 17360,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_MacroTechnical_MultiScanner_v1.ex5"
+    }
+  ],
+  "presets": [
+    {
+      "filename": "LPH_MacroBridge_Default.set",
+      "param_count": 10,
+      "values": {
+        "MacroAPIUrl": "https://limitless-ph-heatmap.onrender.com/api/mt4/macro-heatmap",
+        "ReadOnlyAPIToken": "",
+        "FetchIntervalSeconds": "120",
+        "RequestTimeoutMilliseconds": "5000",
+        "StaleWarningHours": "12",
+        "DisableSignalsAfterHours": "36",
+        "MaxResponseBytes": "262144",
+        "MaxBackoffSeconds": "900",
+        "EnableBridgeLogging": "true",
+        "ShowBridgePanel": "true"
+      }
+    },
+    {
+      "filename": "LPH_MacroTechnical_ActiveTrader.set",
+      "param_count": 59,
+      "values": {
+        "Inp_Macro": "----- Macro -----",
+        "MinMacroDifferential": "20.0",
+        "MacroConflictTolerance": "10.0",
+        "OverrideBaseCode": "",
+        "OverrideQuoteCode": "",
+        "StaleWarningHours": "12",
+        "DisableSignalsAfterHours": "36",
+        "Inp_Tech": "----- Technical -----",
+        "EMAPeriod": "50",
+        "EMAAppliedPrice": "0",
+        "EMANeutralToleranceATR": "0.05",
+        "TDIRSIPeriod": "14",
+        "TDIPriceLinePeriod": "2",
+        "TDISignalLinePeriod": "7",
+        "TDIMarketBaseLinePeriod": "40",
+        "TDIPrice": "0",
+        "ExtensionATRPeriod": "14",
+        "H4PullbackZoneATR": "0.5",
+        "H4MaxWatchExtensionATR": "1.25",
+        "H4ExtendedThresholdATR": "1.5",
+        "H4InvalidationToleranceATR": "0.25",
+        "EnableExtensionFilter": "true",
+        "EnableM15TriggerModule": "true",
+        "M15TriggerLookbackBars": "4",
+        "Inp_Panel": "----- Panel -----",
+        "PanelCorner": "0",
+        "PanelX": "8",
+        "PanelY": "8",
+        "PanelWidth": "400",
+        "PanelFontSize": "10",
+        "PanelFont": "Consolas",
+        "BackgroundColor": "2104348",
+        "BorderColor": "5129798",
+        "TextColor": "14474460",
+        "StrongBullColor": "4623360",
+        "BullColor": "7257660",
+        "WatchColor": "2665190",
+        "NeutralColor": "10196630",
+        "ConflictColor": "2654955",
+        "BearColor": "4605660",
+        "StaleColor": "5263510",
+        "CompactMode": "false",
+        "ShowRawMacroValues": "true",
+        "ShowConfidence": "true",
+        "ShowUpdateTime": "true",
+        "ShowDebugInfo": "false",
+        "Inp_Alerts": "----- Alerts -----",
+        "EnableAlerts": "true",
+        "AlertAPlusOnly": "true",
+        "EnablePopupAlert": "false",
+        "EnablePushNotification": "true",
+        "EnableEmailAlert": "false",
+        "EnableSoundAlert": "true",
+        "AlertSoundFile": "alert.wav",
+        "EnableH1WatchAlerts": "true",
+        "EnableM15TriggerAlerts": "true",
+        "EnableAPlusAlerts": "true",
+        "EnableExtensionWarnings": "true",
+        "EnableInvalidationAlerts": "true"
+      }
+    },
+    {
+      "filename": "LPH_MacroTechnical_Default.set",
+      "param_count": 59,
+      "values": {
+        "Inp_Macro": "----- Macro -----",
+        "MinMacroDifferential": "20.0",
+        "MacroConflictTolerance": "10.0",
+        "OverrideBaseCode": "",
+        "OverrideQuoteCode": "",
+        "StaleWarningHours": "12",
+        "DisableSignalsAfterHours": "36",
+        "Inp_Tech": "----- Technical -----",
+        "EMAPeriod": "50",
+        "EMAAppliedPrice": "0",
+        "EMANeutralToleranceATR": "0.05",
+        "TDIRSIPeriod": "14",
+        "TDIPriceLinePeriod": "2",
+        "TDISignalLinePeriod": "7",
+        "TDIMarketBaseLinePeriod": "40",
+        "TDIPrice": "0",
+        "ExtensionATRPeriod": "14",
+        "H4PullbackZoneATR": "0.50",
+        "H4MaxWatchExtensionATR": "1.25",
+        "H4ExtendedThresholdATR": "1.50",
+        "H4InvalidationToleranceATR": "0.25",
+        "EnableExtensionFilter": "true",
+        "EnableM15TriggerModule": "false",
+        "M15TriggerLookbackBars": "4",
+        "Inp_Panel": "----- Panel -----",
+        "PanelCorner": "0",
+        "PanelX": "12",
+        "PanelY": "25",
+        "PanelWidth": "330",
+        "PanelFontSize": "9",
+        "PanelFont": "Consolas",
+        "BackgroundColor": "2104348",
+        "BorderColor": "5129798",
+        "TextColor": "14474460",
+        "StrongBullColor": "4623360",
+        "BullColor": "7257660",
+        "WatchColor": "2665190",
+        "NeutralColor": "10196630",
+        "ConflictColor": "2654955",
+        "BearColor": "4605660",
+        "StaleColor": "5263510",
+        "CompactMode": "false",
+        "ShowRawMacroValues": "true",
+        "ShowConfidence": "true",
+        "ShowUpdateTime": "true",
+        "ShowDebugInfo": "false",
+        "Inp_Alerts": "----- Alerts -----",
+        "EnableAlerts": "true",
+        "AlertAPlusOnly": "false",
+        "EnablePopupAlert": "true",
+        "EnablePushNotification": "true",
+        "EnableEmailAlert": "false",
+        "EnableSoundAlert": "true",
+        "AlertSoundFile": "alert.wav",
+        "EnableH1WatchAlerts": "true",
+        "EnableM15TriggerAlerts": "false",
+        "EnableAPlusAlerts": "true",
+        "EnableExtensionWarnings": "true",
+        "EnableInvalidationAlerts": "true"
+      }
+    },
+    {
+      "filename": "LPH_MacroTechnical_Fade_Context_Default.set",
+      "param_count": 99,
+      "values": {
+        "Inp_Macro": "----- Macro -----",
+        "MinMacroDifferential": "20.0",
+        "MacroConflictTolerance": "10.0",
+        "OverrideBaseCode": "",
+        "OverrideQuoteCode": "",
+        "StaleWarningHours": "12",
+        "DisableSignalsAfterHours": "36",
+        "Inp_Tech": "----- Technical -----",
+        "EMAPeriod": "50",
+        "EMAAppliedPrice": "0",
+        "EMANeutralToleranceATR": "0.05",
+        "TDIRSIPeriod": "14",
+        "TDIPriceLinePeriod": "2",
+        "TDISignalLinePeriod": "7",
+        "TDIMarketBaseLinePeriod": "40",
+        "TDIPrice": "0",
+        "ExtensionATRPeriod": "14",
+        "H4PullbackZoneATR": "0.50",
+        "H4MaxWatchExtensionATR": "1.25",
+        "H4ExtendedThresholdATR": "1.50",
+        "H4InvalidationToleranceATR": "0.25",
+        "EnableExtensionFilter": "true",
+        "EnableM15TriggerModule": "true",
+        "M15TriggerLookbackBars": "4",
+        "Inp_Fade": "----- NY Fade Context -----",
+        "EnableFadeModule": "true",
+        "DailySlopeLookback": "5",
+        "DailySlopeATRPeriod": "14",
+        "DailySlopeThresholdATR": "0.15",
+        "LondonOpenHour": "7",
+        "LondonOpenMinute": "0",
+        "NyOpenHour": "13",
+        "NyOpenMinute": "0",
+        "NyCloseHour": "22",
+        "NyCloseMinute": "0",
+        "PreNyLeadMinutes": "120",
+        "FadeTriggerLookbackM15": "4",
+        "FadeATRPeriodM15": "14",
+        "FadeLevelToleranceATR": "0.15",
+        "FadeMaxCloseDistanceATR": "0.35",
+        "FadeMinWickATR": "0.10",
+        "FadeH1OversoldRSI": "32.0",
+        "FadeH1OverboughtRSI": "68.0",
+        "UseLondonHighLow": "true",
+        "UsePreviousDayHighLow": "true",
+        "UseDailyVWAP": "true",
+        "UseWeeklyVWAP": "true",
+        "ManualDailyPOC": "0.0",
+        "ManualWeeklyPOC": "0.0",
+        "InflationOilShockRegime": "false",
+        "MacroFlagMetalsOilOnly": "true",
+        "RequireMacroNotOpposed": "true",
+        "RequireM15MomentumTurn": "true",
+        "ShowFadeDetails": "true",
+        "Inp_Risk": "----- Position Risk Guard -----",
+        "EnablePositionRiskGuard": "true",
+        "PositionMagicFilter": "0",
+        "StackWarnAt": "2",
+        "StackBlockAt": "4",
+        "TradeWarnHours": "12.0",
+        "TradeStaleHours": "24.0",
+        "BlockWhenHedgeLocked": "true",
+        "Inp_Panel": "----- Panel -----",
+        "PanelCorner": "0",
+        "PanelX": "12",
+        "PanelY": "25",
+        "PanelWidth": "455",
+        "PanelFontSize": "9",
+        "PanelFont": "Consolas",
+        "BackgroundColor": "2104348",
+        "BorderColor": "5129798",
+        "TextColor": "14474460",
+        "StrongBullColor": "4623360",
+        "BullColor": "7257660",
+        "WatchColor": "2665190",
+        "NeutralColor": "10196630",
+        "ConflictColor": "2654955",
+        "BearColor": "4605660",
+        "StaleColor": "5263510",
+        "CompactMode": "false",
+        "ShowRawMacroValues": "true",
+        "ShowConfidence": "true",
+        "ShowUpdateTime": "true",
+        "ShowDebugInfo": "false",
+        "Inp_Alerts": "----- Alerts -----",
+        "EnableAlerts": "true",
+        "AlertAPlusOnly": "false",
+        "EnablePopupAlert": "true",
+        "EnablePushNotification": "false",
+        "EnableEmailAlert": "false",
+        "EnableSoundAlert": "false",
+        "AlertSoundFile": "alert.wav",
+        "EnableH1WatchAlerts": "true",
+        "EnableM15TriggerAlerts": "false",
+        "EnableAPlusAlerts": "true",
+        "EnableExtensionWarnings": "true",
+        "EnableInvalidationAlerts": "true",
+        "EnableFreshnessAlerts": "false",
+        "EnableFadeReadyAlerts": "true"
+      }
+    },
+    {
+      "filename": "Macrotechnical_Multiscanner.set",
+      "param_count": 28,
+      "values": {
+        "Section_Scanner_Config": "===== MULTI-PAIR SCANNER CONFIG =====",
+        "Symbol_List": "EURUSD,GBPUSD,AUDUSD,NZDUSD,USDCAD,USDCHF,USDJPY,XAUUSD,AUDCHF,AUDNZD,GBPNZD,NZDCAD,NAS100,CADJPY,CHFJPY,NZDCHF,AUDCAD,AUDJPY,EURNZD,EURAUD,EURCHF,GBPJPY,GBPCAD,NZDJPY,CADCHF,EURGBP,EURCAD,EURJPY",
+        "Scan_Interval_Seconds": "60",
+        "Section_TDI_Settings": "===== TDI PARAMETERS =====",
+        "RSI_Period": "14",
+        "RSI_Price_Line_MA": "2",
+        "Trade_Signal_Line_MA": "7",
+        "Market_Base_Line_MA": "40",
+        "Band_Deviation": "1.6185",
+        "Section_Macro_Settings": "===== MACRO CACHE PARAMETERS =====",
+        "Min_Macro_Differential": "20.0",
+        "Macro_Conflict_Tolerance": "10.0",
+        "Stale_Warning_Hours": "12",
+        "Disable_Signals_After_Hours": "36",
+        "Section_EMA_Settings": "===== EMA TREND PARAMETERS =====",
+        "Fast_EMA_Period": "50",
+        "Slow_EMA_Period": "200",
+        "Section_Alerts": "===== NOTIFICATIONS =====",
+        "Enable_All_Green_Alerts": "true",
+        "Enable_All_Red_Alerts": "true",
+        "Popup_Alert": "true",
+        "Push_Notification": "true",
+        "Email_Alert": "false",
+        "Alert_Cooldown_Seconds": "300",
+        "Section_Webhook": "===== DASHBOARD WEBHOOK =====",
+        "Enable_Website_Webhook": "true",
+        "Webhook_URL": "http://127.0.0.1:8080/api/v1/macrotechnical/scan-update",
+        "Webhook_Timeout_MS": "3000"
+      }
+    }
+  ],
+  "templates": [],
+  "archive_path": "files/LPH_MacroTechnical_MultiScanner.zip",
+  "fileUrl": "https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/files/LPH_MacroTechnical_MultiScanner.zip",
+  "fileSize": "ZIP \u2022 659 KB",
+  "updated": "2026-11-12",
+  "screenshots": [
+    {
+      "path": "assets/screenshots/lph-macro-technical-multiscanner/macro_technical_fade_context_nzdjpy_h4.png",
+      "caption": "LPH Macro-Technical + Fade Context panel on NZDJPYzero H4 showing Macro Base/Quote differentials, D1/H4/H1/M15 gates, NY Fade Context, and BUY READY - FAILED BREAKDOWN.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-macro-technical-multiscanner/multiscanner_quant_radar_lph4.png",
+      "caption": "Multi-panel workspace combining Multi-Pair Quant Radar, LPH4 H4/D1 Multi-Scanner (BUY READY / SELL READY), and LPH MacroTechnical Multi-Scanner.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-macro-technical-multiscanner/macro_technical_alerts_cadjpy.png",
+      "caption": "Live MT4 Alert popup log alongside Fade Context panel showing 'DO NOT CHASE - H4 EXTENDED (3.90 ATR)' and ALL GREEN / ALL RED multi-pair gate alerts.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-macro-technical-multiscanner/lph4_scanner_sell_ready_eurjpy.jpg",
+      "caption": "Close-up of LPH4 H4/D1 Multi-Scanner highlighting an active SELL READY row on EURJPYzero with entry and TP1/TP2 projection levels.",
+      "kind": "chart_screenshot"
+    }
+  ]
+}

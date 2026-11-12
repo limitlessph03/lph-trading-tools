@@ -1,0 +1,33 @@
+{
+  "id": "lph-mt4-complete-suite",
+  "title": "LPH MT4 Complete Suite (Indicators, EAs, Presets & Templates)",
+  "platform": "MT4",
+  "version": "v2.0.0 (Clean MT4)",
+  "places_orders_in_code": true,
+  "sources": [
+    {
+      "file": "01_source_lph-mt4-complete-suite.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "01_source_lph-mt4-complete-suite_illustrated.pdf",
+      "mime_type": "application/pdf"
+    },
+    {
+      "file": "install_quickstart.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "screenshots/all_scanners_radar_tradability.png",
+      "caption": "Multi-panel MT4 institutional workspace running Quant Radar, LPH4 Scanner, MacroTechnical, and Multi-Asset Tradability.",
+      "mime_type": "image/png"
+    },
+    {
+      "file": "screenshots/xauusd_d1_liquidity_flow_terminal.jpg",
+      "caption": "XAUUSD Daily Liquidity Flow Terminal template combining Volume Profile, PDH/PDL, Daily VWAP, and Binance PAXG OrderBook.",
+      "mime_type": "image/jpeg"
+    }
+  ],
+  "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+  "download_zip": "lph-mt4-complete-suite_notebooklm_package.zip"
+}

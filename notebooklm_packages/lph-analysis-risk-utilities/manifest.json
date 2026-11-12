@@ -1,0 +1,38 @@
+{
+  "id": "lph-analysis-risk-utilities",
+  "title": "LPH Analysis & Risk Utilities Suite (MT4)",
+  "platform": "MT4",
+  "version": "v2.0.0 (Clean MT4)",
+  "places_orders_in_code": true,
+  "sources": [
+    {
+      "file": "01_source_lph-analysis-risk-utilities.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "01_source_lph-analysis-risk-utilities_illustrated.pdf",
+      "mime_type": "application/pdf"
+    },
+    {
+      "file": "install_quickstart.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "screenshots/pain_risk_dashboard_fullscreen.jpg",
+      "caption": "LPH Open Positions Pain Dashboard fullscreen triage view ranking worst tickets by Pain Score, symbol exposure summary, and action guide.",
+      "mime_type": "image/jpeg"
+    },
+    {
+      "file": "screenshots/pain_risk_dashboard_eurusd_h4.jpg",
+      "caption": "In-chart compact view of LPH Open Position Pain / Risk Dashboard overlaid cleanly in the upper right of EURUSDzero H4.",
+      "mime_type": "image/jpeg"
+    },
+    {
+      "file": "screenshots/manual_tradability_usdchf.png",
+      "caption": "LPH Manual Tradability Advisor showing ORDERLY regime (Score 90/100, ER20 0.37, Cross16 0, Spread/ATR 2.8%) on USDCHF.",
+      "mime_type": "image/png"
+    }
+  ],
+  "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+  "download_zip": "lph-analysis-risk-utilities_notebooklm_package.zip"
+}

@@ -1,0 +1,2708 @@
+{
+  "tool_id": "lph-analysis-risk-utilities",
+  "name": "LPH Analysis & Risk Utilities",
+  "version": "v2.0.0 (Clean MT4)",
+  "platform": "MT4",
+  "category": "utilities",
+  "featured": false,
+  "install_folders": [
+    "MQL4/Experts/",
+    "MQL4/Indicators/"
+  ],
+  "places_orders_in_code": true,
+  "requires_webrequest_urls": [],
+  "uses_file_common": false,
+  "custom_includes": [],
+  "all_includes": [],
+  "supported_timeframes": [
+    "D1",
+    "H1",
+    "H4",
+    "M1",
+    "M15",
+    "M30",
+    "M5",
+    "MN1",
+    "W1"
+  ],
+  "supported_markets": [
+    "BTCUSD",
+    "EURUSD",
+    "NZDUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY",
+    "XAUUSD"
+  ],
+  "platform_parity_notes": [],
+  "extra_verified_notes": [
+    "Collection contains BOTH read-only triage dashboards (`Open_Position_Pain_Risk_Dashboard`, `Hedge_Recovery_Planner`, `Manual_Tradability`) AND optional manual execution utilities (`TradeManager_Panel`).",
+    "Cleaned in this update to remove all duplicate `- Copy` artifacts and compile missing `.ex4` binaries."
+  ],
+  "sources": [
+    {
+      "filename": "LPH_Dynamic_PL_Audit_Patch 1.2.mq4",
+      "platform": "MT4",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL4/Experts/",
+      "version": "2.11",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [
+        "USDJPY",
+        "NZDUSD"
+      ],
+      "inputs": [
+        {
+          "section": "Input Parameters",
+          "type_name": "int",
+          "name": "AtrPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "double",
+          "name": "AtrMultiplier",
+          "default": "0.15",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "AuditTimeframe",
+          "default": "PERIOD_CURRENT",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "double",
+          "name": "MinimumCashTolerance",
+          "default": "0.02",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "double",
+          "name": "SystemToleranceFactor",
+          "default": "1.00",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "bool",
+          "name": "IncludeSwapCommission",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "int",
+          "name": "MaxRowsOnChart",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "bool",
+          "name": "EnableTimerRefresh",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "int",
+          "name": "TimerRefreshSeconds",
+          "default": "2",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "bool",
+          "name": "ClearCommentOnRemove",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "bool",
+          "name": "UseAtrTolerance",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "double",
+          "name": "RateDriftPercent",
+          "default": "0.20",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "double",
+          "name": "MaxCommissionPerLot",
+          "default": "8.0",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "double",
+          "name": "MaxSwapPerLotPerDay",
+          "default": "25.0",
+          "comment": ""
+        }
+      ],
+      "line_count": 639,
+      "size_bytes": 19432,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Dynamic_PL_Audit_Patch 1.2.ex4"
+    },
+    {
+      "filename": "LPH_Hedge_Recovery_Planner_v1_8_ADAPTIVE.mq4",
+      "platform": "MT4",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL4/Experts/",
+      "version": "1.80",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "H1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Scan Settings",
+          "type_name": "bool",
+          "name": "UseOnlyLosingTrades",
+          "default": "true",
+          "comment": "true = average losing trades only"
+        },
+        {
+          "section": "Scan Settings",
+          "type_name": "bool",
+          "name": "CloseAllUsesAllSymbolTrades",
+          "default": "true",
+          "comment": "true = close-all projection includes winning/open trades too"
+        },
+        {
+          "section": "Scan Settings",
+          "type_name": "int",
+          "name": "MagicNumberFilter",
+          "default": "-1",
+          "comment": "-1 = all magic numbers"
+        },
+        {
+          "section": "Scan Settings",
+          "type_name": "bool",
+          "name": "IncludeManualTrades",
+          "default": "true",
+          "comment": "include magic number 0"
+        },
+        {
+          "section": "Scan Settings",
+          "type_name": "int",
+          "name": "RefreshSeconds",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "ProfitBufferMoney",
+          "default": "5.0",
+          "comment": "target close-all profit after recovery"
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "bool",
+          "name": "UseBasketBasedTPSL",
+          "default": "true",
+          "comment": "true = TP/SL based on close-all basket P/L, not pure ATR"
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "HedgeSL_CloseAllLossMoney",
+          "default": "-100.0",
+          "comment": "close-all loss target if hedge fails at SL"
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "MaxBasketTargetATR",
+          "default": "4.00",
+          "comment": "flag target as too far if BE/profit target is beyond this ATR distance"
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "int",
+          "name": "ATRTimeframe",
+          "default": "PERIOD_H1",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "int",
+          "name": "ATRPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "ConservativeTargetATR",
+          "default": "0.50",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "BalancedTargetATR",
+          "default": "1.00",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "ExtendedTargetATR",
+          "default": "1.50",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "HedgeSL_ATR_Multiple",
+          "default": "0.75",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "WorstGuardSL_ATR_Multiple",
+          "default": "0.50",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "ReduceFirstPercent",
+          "default": "50.0",
+          "comment": "DEPRECATED v1.8: no longer used for the fallback message. Kept only so existing saved input sets don't break. See Section_DynamicReduce below."
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "MaxHedgeToNetMultiplier",
+          "default": "1.50",
+          "comment": ""
+        },
+        {
+          "section": "Lot Control",
+          "type_name": "double",
+          "name": "MinManualHedgeLot",
+          "default": "0.01",
+          "comment": ""
+        },
+        {
+          "section": "Lot Control",
+          "type_name": "double",
+          "name": "MaxRecommendedHedgeLot",
+          "default": "5.00",
+          "comment": ""
+        },
+        {
+          "section": "Lot Control",
+          "type_name": "bool",
+          "name": "RoundLotUp",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "ShowDashboard",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "DrawRecoveryLines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "AlertsEnabled",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "double",
+          "name": "AlertLossMoney",
+          "default": "-100.0",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "10",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelWidth",
+          "default": "860",
+          "comment": "widened in v1.8 for the new deposit/survive lines"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelHeight",
+          "default": "520",
+          "comment": "heightened in v1.8 for the new deposit/survive lines"
+        },
+        {
+          "section": "Display",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Consolas\"",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "TitleSize",
+          "default": "13",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "TextSize",
+          "default": "10",
+          "comment": ""
+        },
+        {
+          "section": "Account / Deposit Guard (New In V1.8)",
+          "type_name": "double",
+          "name": "MarginSafetyBufferPercent",
+          "default": "20.0",
+          "comment": "extra cushion on top of bare hedge margin requirement"
+        },
+        {
+          "section": "Account / Deposit Guard (New In V1.8)",
+          "type_name": "double",
+          "name": "StopOutLevelPercent",
+          "default": "20.0",
+          "comment": "YOUR broker's stop-out level %. Confirm with ACY Securities, do not assume."
+        },
+        {
+          "section": "Account / Deposit Guard (New In V1.8)",
+          "type_name": "double",
+          "name": "SurviveTargetATR",
+          "default": "2.00",
+          "comment": "how many extra ATR of adverse move you want to be able to survive"
+        },
+        {
+          "section": "Dynamic Reduce Scaling (New In V1.8, Replaces Fixed %)",
+          "type_name": "double",
+          "name": "MinReducePercent",
+          "default": "15.0",
+          "comment": "smallest reduction ever suggested"
+        },
+        {
+          "section": "Dynamic Reduce Scaling (New In V1.8, Replaces Fixed %)",
+          "type_name": "double",
+          "name": "MaxReducePercent",
+          "default": "90.0",
+          "comment": "largest reduction ever suggested"
+        },
+        {
+          "section": "Dynamic Reduce Scaling (New In V1.8, Replaces Fixed %)",
+          "type_name": "double",
+          "name": "ReduceOverCapWeight",
+          "default": "20.0",
+          "comment": "% added per full multiple the hedge lot is over the safe cap"
+        },
+        {
+          "section": "Dynamic Reduce Scaling (New In V1.8, Replaces Fixed %)",
+          "type_name": "double",
+          "name": "ReduceLossToEquityWeight",
+          "default": "2.0",
+          "comment": "% added per 1% of equity lost on this basket"
+        },
+        {
+          "section": "Execution Safety",
+          "type_name": "bool",
+          "name": "AllowAutoTrading",
+          "default": "false",
+          "comment": "intentionally unused; no execution in this EA"
+        }
+      ],
+      "line_count": 1481,
+      "size_bytes": 55371,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Hedge_Recovery_Planner_v1_8_ADAPTIVE.ex4"
+    },
+    {
+      "filename": "LPH_Hedge_Recovery_Planner_v2_0_DUAL_OUTCOME.mq4",
+      "platform": "MT4",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL4/Experts/",
+      "version": "2.00",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Scan Settings",
+          "type_name": "bool",
+          "name": "UseOnlyLosingTrades",
+          "default": "true",
+          "comment": "true = average losing trades only"
+        },
+        {
+          "section": "Scan Settings",
+          "type_name": "bool",
+          "name": "CloseAllUsesAllSymbolTrades",
+          "default": "true",
+          "comment": "true = close-all projection includes winning/open trades too"
+        },
+        {
+          "section": "Scan Settings",
+          "type_name": "int",
+          "name": "MagicNumberFilter",
+          "default": "-1",
+          "comment": "-1 = all magic numbers"
+        },
+        {
+          "section": "Scan Settings",
+          "type_name": "bool",
+          "name": "IncludeManualTrades",
+          "default": "true",
+          "comment": "include magic number 0"
+        },
+        {
+          "section": "Scan Settings",
+          "type_name": "int",
+          "name": "RefreshSeconds",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Plan Stability (New In V2.0)",
+          "type_name": "int",
+          "name": "FreezeMode",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Plan Stability (New In V2.0)",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "FreezeTimeframe",
+          "default": "PERIOD_H1",
+          "comment": "bar cadence for new-bar freeze"
+        },
+        {
+          "section": "Plan Stability (New In V2.0)",
+          "type_name": "bool",
+          "name": "ManualRecompute",
+          "default": "false",
+          "comment": "flip true to force a one-shot snapshot in manual mode"
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "ProfitBufferMoney",
+          "default": "5.0",
+          "comment": "target close-all profit after recovery"
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "bool",
+          "name": "UseBasketBasedTPSL",
+          "default": "true",
+          "comment": "true = TP/SL based on close-all basket P/L, not pure ATR"
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "HedgeSL_CloseAllLossMoney",
+          "default": "-100.0",
+          "comment": "close-all loss target if hedge fails at SL"
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "MaxBasketTargetATR",
+          "default": "4.00",
+          "comment": "flag target as too far if BE/profit target is beyond this ATR distance"
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "int",
+          "name": "ATRTimeframe",
+          "default": "PERIOD_H1",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "int",
+          "name": "ATRPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "ConservativeTargetATR",
+          "default": "0.50",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "BalancedTargetATR",
+          "default": "1.00",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "ExtendedTargetATR",
+          "default": "1.50",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "HedgeSL_ATR_Multiple",
+          "default": "0.75",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "WorstGuardSL_ATR_Multiple",
+          "default": "0.50",
+          "comment": ""
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "ReduceFirstPercent",
+          "default": "50.0",
+          "comment": "DEPRECATED v1.8: no longer used for the fallback message. Kept only so existing saved input sets don't break. See Section_DynamicReduce below."
+        },
+        {
+          "section": "Recovery / Hedge Settings",
+          "type_name": "double",
+          "name": "MaxHedgeToNetMultiplier",
+          "default": "1.50",
+          "comment": ""
+        },
+        {
+          "section": "Lot Control",
+          "type_name": "double",
+          "name": "MinManualHedgeLot",
+          "default": "0.01",
+          "comment": ""
+        },
+        {
+          "section": "Lot Control",
+          "type_name": "double",
+          "name": "MaxRecommendedHedgeLot",
+          "default": "5.00",
+          "comment": ""
+        },
+        {
+          "section": "Lot Control",
+          "type_name": "bool",
+          "name": "RoundLotUp",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "ShowDashboard",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "DrawRecoveryLines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "AlertsEnabled",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "double",
+          "name": "AlertLossMoney",
+          "default": "-100.0",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "10",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelWidth",
+          "default": "860",
+          "comment": "widened in v1.8 for the new deposit/survive lines"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelHeight",
+          "default": "640",
+          "comment": "heightened in v2.0 for the dual-outcome scenario block"
+        },
+        {
+          "section": "Display",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Consolas\"",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "TitleSize",
+          "default": "13",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "TextSize",
+          "default": "10",
+          "comment": ""
+        },
+        {
+          "section": "Account / Deposit Guard (New In V1.8)",
+          "type_name": "double",
+          "name": "MarginSafetyBufferPercent",
+          "default": "20.0",
+          "comment": "extra cushion on top of bare hedge margin requirement"
+        },
+        {
+          "section": "Account / Deposit Guard (New In V1.8)",
+          "type_name": "double",
+          "name": "StopOutLevelPercent",
+          "default": "20.0",
+          "comment": "YOUR broker's stop-out level %. Confirm with ACY Securities, do not assume."
+        },
+        {
+          "section": "Account / Deposit Guard (New In V1.8)",
+          "type_name": "double",
+          "name": "SurviveTargetATR",
+          "default": "2.00",
+          "comment": "how many extra ATR of adverse move you want to be able to survive"
+        },
+        {
+          "section": "Dynamic Reduce Scaling (New In V1.8, Replaces Fixed %)",
+          "type_name": "double",
+          "name": "MinReducePercent",
+          "default": "15.0",
+          "comment": "smallest reduction ever suggested"
+        },
+        {
+          "section": "Dynamic Reduce Scaling (New In V1.8, Replaces Fixed %)",
+          "type_name": "double",
+          "name": "MaxReducePercent",
+          "default": "90.0",
+          "comment": "largest reduction ever suggested"
+        },
+        {
+          "section": "Dynamic Reduce Scaling (New In V1.8, Replaces Fixed %)",
+          "type_name": "double",
+          "name": "ReduceOverCapWeight",
+          "default": "20.0",
+          "comment": "% added per full multiple the hedge lot is over the safe cap"
+        },
+        {
+          "section": "Dynamic Reduce Scaling (New In V1.8, Replaces Fixed %)",
+          "type_name": "double",
+          "name": "ReduceLossToEquityWeight",
+          "default": "2.0",
+          "comment": "% added per 1% of equity lost on this basket"
+        },
+        {
+          "section": "Execution Safety",
+          "type_name": "bool",
+          "name": "AllowAutoTrading",
+          "default": "false",
+          "comment": "intentionally unused; no execution in this EA"
+        }
+      ],
+      "line_count": 1702,
+      "size_bytes": 67408,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Hedge_Recovery_Planner_v2_0_DUAL_OUTCOME.ex4"
+    },
+    {
+      "filename": "LPH_Hedge_Risk_Manager_MT4_v1.00.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Scope",
+          "type_name": "int",
+          "name": "MagicNumberFilter",
+          "default": "-1",
+          "comment": "-1 = all magic numbers on current chart symbol"
+        },
+        {
+          "section": "Scope",
+          "type_name": "bool",
+          "name": "IncludeSwapCommission",
+          "default": "true",
+          "comment": "include current swap/commission in basket P/L estimates"
+        },
+        {
+          "section": "Recovery plan",
+          "type_name": "double",
+          "name": "RecoveryTargetPL",
+          "default": "0.0",
+          "comment": "desired TOTAL basket P/L at recovery exit; 0 = break-even"
+        },
+        {
+          "section": "Recovery plan",
+          "type_name": "bool",
+          "name": "UseRiskFloor",
+          "default": "false",
+          "comment": "optional single-price basket risk reference"
+        },
+        {
+          "section": "Recovery plan",
+          "type_name": "double",
+          "name": "RiskFloorPL",
+          "default": "-100.0",
+          "comment": "total basket P/L at risk exit when enabled"
+        },
+        {
+          "section": "Recovery plan",
+          "type_name": "double",
+          "name": "FlatLotTolerance",
+          "default": "0.000001",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "ShowRecoveryLines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelCorner",
+          "default": "3",
+          "comment": "0 TL, 1 TR, 2 BL, 3 BR"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "35",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelWidth",
+          "default": "420",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelHeight",
+          "default": "235",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "FontSize",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Arial\"",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "PanelBgColor",
+          "default": "C'8",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "PanelBorderColor",
+          "default": "C'55",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "HeaderColor",
+          "default": "C'70",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "TextColor",
+          "default": "C'210",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "NeutralColor",
+          "default": "C'170",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "LongColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "ShortColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "WarningColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "BEColor",
+          "default": "C'70",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "TargetColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "RiskColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "RefreshSeconds",
+          "default": "1",
+          "comment": ""
+        }
+      ],
+      "line_count": 545,
+      "size_bytes": 18003,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Hedge_Risk_Manager_MT4_v1.00.ex4"
+    },
+    {
+      "filename": "LPH_Manual_Tradability_Advisor_v0_10_MT4.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "0.10",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "Line(7,\"ADVISORY ONLY. NOT A TRADE SIGNAL.\",clrSilver);"
+      ],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpEvaluationTF",
+          "default": "PERIOD_H1",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpHistoryBars",
+          "default": "240",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpStaleQuoteSeconds",
+          "default": "180",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_BASE_CORNER",
+          "name": "InpPanelCorner",
+          "default": "CORNER_RIGHT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "35",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpWriteResearchLog",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpPriorSpreadFallback",
+          "default": "true",
+          "comment": ""
+        }
+      ],
+      "line_count": 332,
+      "size_bytes": 11115,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Manual_Tradability_Advisor_v0_10_MT4.ex4"
+    },
+    {
+      "filename": "LPH_Manual_Tradability_MultiAsset_MT4_v0_20.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "0.20",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "| Independent, read-only MULTI-SYMBOL MT4 dashboard.              |",
+        "Line(next+3,\"READ-ONLY. NOT AN ENTRY OR DIRECTION SIGNAL.\",clrSilver);"
+      ],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "XAUUSD",
+        "EURUSD",
+        "USDCHF",
+        "USDCAD",
+        "BTCUSD"
+      ],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "InpSymbolsCSV",
+          "default": "\"XAUUSD,EURUSD,EURCHF,USDCAD,USDCHF,BTCUSD\"",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpScanMarketWatch",
+          "default": "false",
+          "comment": "false = list above; true = first symbols in Market Watch"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpMaxAssets",
+          "default": "12",
+          "comment": "hard-capped at MAX_ASSETS"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpEvaluationTF",
+          "default": "PERIOD_H1",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpHistoryBars",
+          "default": "240",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpStaleQuoteSeconds",
+          "default": "180",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpRequireNewQuoteSinceAttach",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpPriorSpreadFallback",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_BASE_CORNER",
+          "name": "InpPanelCorner",
+          "default": "CORNER_RIGHT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "15",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpFontSize",
+          "default": "9",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpWriteResearchLog",
+          "default": "false",
+          "comment": ""
+        }
+      ],
+      "line_count": 506,
+      "size_bytes": 16982,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Manual_Tradability_MultiAsset_MT4_v0_20.ex4"
+    },
+    {
+      "filename": "LPH_Open_Position_Pain_Risk_Dashboard_v4_3_RECOVERY.mq4",
+      "platform": "MT4",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL4/Experts/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "Show_Dashboard",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "RefreshSeconds",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "FullscreenDashboard",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "CleanBlankChartMode",
+          "default": "true",
+          "comment": "dark blank chart style for dashboard-only use"
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "AutoScaleInterface",
+          "default": "true",
+          "comment": "auto font/spacing based on chart size"
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "TwoColumnLayout",
+          "default": "true",
+          "comment": "left = positions, right = exposure summary"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "DashboardMargin",
+          "default": "18",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelPadding",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelCorner",
+          "default": "0",
+          "comment": "fallback only. 0 TL, 1 TR, 2 BL, 3 BR"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "15",
+          "comment": "fallback only"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "20",
+          "comment": "fallback only"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "LineSpacing",
+          "default": "16",
+          "comment": "fallback only"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "FontSize",
+          "default": "9",
+          "comment": "fallback only"
+        },
+        {
+          "section": "Display",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Consolas\"",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "HeaderColor",
+          "default": "clrGold",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "NormalColor",
+          "default": "clrSilver",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "ProfitColor",
+          "default": "clrLimeGreen",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "LossColor",
+          "default": "clrTomato",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "WarningColor",
+          "default": "clrOrange",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "DangerColor",
+          "default": "clrRed",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "PanelBGColor",
+          "default": "C'8",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "PanelBorderColor",
+          "default": "C'45",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "CardBGColor",
+          "default": "C'14",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "AccentColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "TopPositionsToShow",
+          "default": "10",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "TopSymbolsToShow",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "Filters",
+          "type_name": "bool",
+          "name": "IncludeOnlyCurrentSymbol",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Filters",
+          "type_name": "int",
+          "name": "MagicNumberFilter",
+          "default": "-1",
+          "comment": "-1 = all magic numbers"
+        },
+        {
+          "section": "Filters",
+          "type_name": "bool",
+          "name": "IncludeBuyPositions",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Filters",
+          "type_name": "bool",
+          "name": "IncludeSellPositions",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volatility / Atr",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "ATR_Timeframe",
+          "default": "PERIOD_H1",
+          "comment": ""
+        },
+        {
+          "section": "Volatility / Atr",
+          "type_name": "int",
+          "name": "ATR_Period",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Volatility / Atr",
+          "type_name": "bool",
+          "name": "GoldPipIsTenPoints",
+          "default": "false",
+          "comment": "false: XAU 0.01 pip on 2-digit quotes. true: XAU 0.10 pip."
+        },
+        {
+          "section": "Volatility / Atr",
+          "type_name": "bool",
+          "name": "UseATRDistanceInPainScore",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "Weight_LossPct",
+          "default": "45.0",
+          "comment": "floating loss as % of equity"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "Weight_ATRDistance",
+          "default": "25.0",
+          "comment": "adverse move versus ATR"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "Weight_Volatility",
+          "default": "15.0",
+          "comment": "ATR % of price"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "Weight_LotExposure",
+          "default": "15.0",
+          "comment": "lots exposure"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "LossPctMultiplier",
+          "default": "25.0",
+          "comment": "4% floating loss = 100 loss score"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "ATRDistanceMultiplier",
+          "default": "50.0",
+          "comment": "2 ATR adverse move = 100 ATR score"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "VolatilityPctMultiplier",
+          "default": "80.0",
+          "comment": "1.25% ATR/price = 100 vol score"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "MaxLotsForScore",
+          "default": "5.0",
+          "comment": "lots >= this = 100 lot score"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "bool",
+          "name": "Show_Action_Column",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "CloseWorstPainLevel",
+          "default": "90.0",
+          "comment": "very high pain + loss"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "ReducePainLevel",
+          "default": "75.0",
+          "comment": "high pain + loss"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "HedgeWatchPainLevel",
+          "default": "65.0",
+          "comment": "risk rising, do not add blindly"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "HighATRDistance",
+          "default": "1.50",
+          "comment": "trade has moved 1.5 ATR or more"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "HighVolatilityPercent",
+          "default": "1.20",
+          "comment": "ATR/price percent considered volatile"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "MainDDSymbolPainLevel",
+          "default": "75.0",
+          "comment": "symbol-level DD driver threshold"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "HedgedExposureRatio",
+          "default": "0.30",
+          "comment": "net lots <= 30% gross lots = hedged/mixed"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "bool",
+          "name": "Show_Recovery_Guide",
+          "default": "true",
+          "comment": "shows hedge, SL/TP, and breakeven plan"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "HedgeTriggerPainLevel",
+          "default": "65.0",
+          "comment": "start hedge planning at/above this pain score"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "HedgeLotMultiplier",
+          "default": "1.00",
+          "comment": "1.00 = hedge full net/worst exposure, 0.50 = half hedge"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "ReducePercentSuggestion",
+          "default": "50.0",
+          "comment": "suggested partial reduction when pain is high"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "HedgeSL_ATR_Multiple",
+          "default": "0.75",
+          "comment": "ATR-based hedge stop guide"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "HedgeTP_ATR_Multiple",
+          "default": "1.00",
+          "comment": "ATR-based hedge target guide"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "CurrentGuardSL_ATR_Multiple",
+          "default": "0.50",
+          "comment": "emergency guard level for worst open trade"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "bool",
+          "name": "PreferSameSymbolHedge",
+          "default": "true",
+          "comment": "same-symbol hedge is usually the cleanest MT4 hedge"
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableAlerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "double",
+          "name": "PainAlertLevel",
+          "default": "75.0",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "double",
+          "name": "PositionLossAlertMoney",
+          "default": "0.0",
+          "comment": "0 = disabled. Example: 300 alerts if one trade loss <= -300"
+        },
+        {
+          "section": "Alerts",
+          "type_name": "double",
+          "name": "SymbolLossAlertMoney",
+          "default": "0.0",
+          "comment": "0 = disabled. Example: 500 alerts if symbol total loss <= -500"
+        },
+        {
+          "section": "Alerts",
+          "type_name": "int",
+          "name": "AlertCooldownMinutes",
+          "default": "15",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "PopupAlert",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "PushNotification",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EmailAlert",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "PrintToExperts",
+          "default": "true",
+          "comment": ""
+        }
+      ],
+      "line_count": 1281,
+      "size_bytes": 42397,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Open_Position_Pain_Risk_Dashboard_v4_3_RECOVERY.ex4"
+    },
+    {
+      "filename": "LPH_Open_Position_Pain_Risk_Dashboard_v4_4_ADAPTIVE.mq4",
+      "platform": "MT4",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL4/Experts/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "Show_Dashboard",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "RefreshSeconds",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "FullscreenDashboard",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "CleanBlankChartMode",
+          "default": "true",
+          "comment": "dark blank chart style for dashboard-only use"
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "AutoScaleInterface",
+          "default": "true",
+          "comment": "auto font/spacing based on chart size"
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "TwoColumnLayout",
+          "default": "true",
+          "comment": "left = positions, right = exposure summary"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "DashboardMargin",
+          "default": "18",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelPadding",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelCorner",
+          "default": "0",
+          "comment": "fallback only. 0 TL, 1 TR, 2 BL, 3 BR"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "15",
+          "comment": "fallback only"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "20",
+          "comment": "fallback only"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "LineSpacing",
+          "default": "16",
+          "comment": "fallback only"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "FontSize",
+          "default": "9",
+          "comment": "fallback only"
+        },
+        {
+          "section": "Display",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Consolas\"",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "HeaderColor",
+          "default": "clrGold",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "NormalColor",
+          "default": "clrSilver",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "ProfitColor",
+          "default": "clrLimeGreen",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "LossColor",
+          "default": "clrTomato",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "WarningColor",
+          "default": "clrOrange",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "DangerColor",
+          "default": "clrRed",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "PanelBGColor",
+          "default": "C'8",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "PanelBorderColor",
+          "default": "C'45",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "CardBGColor",
+          "default": "C'14",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "AccentColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "TopPositionsToShow",
+          "default": "10",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "TopSymbolsToShow",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "Filters",
+          "type_name": "bool",
+          "name": "IncludeOnlyCurrentSymbol",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Filters",
+          "type_name": "int",
+          "name": "MagicNumberFilter",
+          "default": "-1",
+          "comment": "-1 = all magic numbers"
+        },
+        {
+          "section": "Filters",
+          "type_name": "bool",
+          "name": "IncludeBuyPositions",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Filters",
+          "type_name": "bool",
+          "name": "IncludeSellPositions",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volatility / Atr",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "ATR_Timeframe",
+          "default": "PERIOD_H1",
+          "comment": ""
+        },
+        {
+          "section": "Volatility / Atr",
+          "type_name": "int",
+          "name": "ATR_Period",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Volatility / Atr",
+          "type_name": "bool",
+          "name": "GoldPipIsTenPoints",
+          "default": "false",
+          "comment": "false: auto-detect XAU/metals from digits. true: force pip = 10 points."
+        },
+        {
+          "section": "Volatility / Atr",
+          "type_name": "bool",
+          "name": "UseATRDistanceInPainScore",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "Weight_LossPct",
+          "default": "45.0",
+          "comment": "floating loss as % of equity"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "Weight_ATRDistance",
+          "default": "25.0",
+          "comment": "adverse move versus ATR"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "Weight_Volatility",
+          "default": "15.0",
+          "comment": "ATR % of price"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "Weight_LotExposure",
+          "default": "15.0",
+          "comment": "lots exposure"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "LossPctMultiplier",
+          "default": "25.0",
+          "comment": "4% floating loss = 100 loss score"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "ATRDistanceMultiplier",
+          "default": "50.0",
+          "comment": "2 ATR adverse move = 100 ATR score"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "VolatilityPctMultiplier",
+          "default": "80.0",
+          "comment": "1.25% ATR/price = 100 vol score"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "MaxLotsForScore",
+          "default": "5.0",
+          "comment": "lots >= this = 100 lot score"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "FavorableMoveDiscount",
+          "default": "0.15",
+          "comment": "v4.4: multiplier on ATR/vol/lot components when price P/L >= 0 (a trade moving IN your favor isn't \"pain\"). 0 = ignore those components entirely on winners, 1 = no discount (old behavior)."
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "bool",
+          "name": "Show_Action_Column",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "CloseWorstPainLevel",
+          "default": "90.0",
+          "comment": "very high pain + loss"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "ReducePainLevel",
+          "default": "75.0",
+          "comment": "high pain + loss"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "HedgeWatchPainLevel",
+          "default": "65.0",
+          "comment": "risk rising, do not add blindly"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "HighATRDistance",
+          "default": "1.50",
+          "comment": "trade has moved 1.5 ATR or more"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "HighVolatilityPercent",
+          "default": "1.20",
+          "comment": "ATR/price percent considered volatile"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "MainDDSymbolPainLevel",
+          "default": "75.0",
+          "comment": "symbol-level DD driver threshold"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "HedgedExposureRatio",
+          "default": "0.30",
+          "comment": "net lots <= 30% gross lots = hedged/mixed"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "SpreadSpikeMultiplier",
+          "default": "2.50",
+          "comment": "annotate action guidance if spread exceeds adaptive baseline by this multiple"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "int",
+          "name": "SpreadSpikeMinExtraPoints",
+          "default": "20",
+          "comment": "minimum extra points above baseline before spread-spike annotation"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "bool",
+          "name": "Show_Recovery_Guide",
+          "default": "true",
+          "comment": "shows hedge, SL/TP, and breakeven plan"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "HedgeTriggerPainLevel",
+          "default": "65.0",
+          "comment": "start hedge planning at/above this pain score"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "HedgeLotMultiplier",
+          "default": "1.00",
+          "comment": "1.00 = hedge full net/worst exposure, 0.50 = half hedge"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "ReducePercentSuggestion",
+          "default": "50.0",
+          "comment": "DEPRECATED v4.4: no longer used directly, kept for saved input sets. See MinReducePercent/MaxReducePercent below."
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "MinReducePercent",
+          "default": "15.0",
+          "comment": "v4.4: smallest reduction ever suggested"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "MaxReducePercent",
+          "default": "75.0",
+          "comment": "v4.4: largest reduction ever suggested"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "ReduceScalePerPainPoint",
+          "default": "1.50",
+          "comment": "v4.4: % added per pain point above ReducePainLevel"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "ReduceDepositMarginBuffer",
+          "default": "20.0",
+          "comment": "v4.4: safety cushion (%) added on top of bare hedge margin requirement"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "HedgeSL_ATR_Multiple",
+          "default": "0.75",
+          "comment": "ATR-based hedge stop guide"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "HedgeTP_ATR_Multiple",
+          "default": "1.00",
+          "comment": "ATR-based hedge target guide"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "CurrentGuardSL_ATR_Multiple",
+          "default": "0.50",
+          "comment": "emergency guard level for worst open trade"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "bool",
+          "name": "PreferSameSymbolHedge",
+          "default": "true",
+          "comment": "same-symbol hedge is usually the cleanest MT4 hedge"
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableAlerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "double",
+          "name": "PainAlertLevel",
+          "default": "75.0",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "double",
+          "name": "PositionLossAlertMoney",
+          "default": "0.0",
+          "comment": "0 = disabled. Example: 300 alerts if one trade loss <= -300"
+        },
+        {
+          "section": "Alerts",
+          "type_name": "double",
+          "name": "SymbolLossAlertMoney",
+          "default": "0.0",
+          "comment": "0 = disabled. Example: 500 alerts if symbol total loss <= -500"
+        },
+        {
+          "section": "Alerts",
+          "type_name": "int",
+          "name": "AlertCooldownMinutes",
+          "default": "15",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "PopupAlert",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "PushNotification",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EmailAlert",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "PrintToExperts",
+          "default": "true",
+          "comment": ""
+        }
+      ],
+      "line_count": 1601,
+      "size_bytes": 56048,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Open_Position_Pain_Risk_Dashboard_v4_4_ADAPTIVE.ex4"
+    },
+    {
+      "filename": "LPH_Portfolio_Pain_Hedge_Planner_v1_0.mq4",
+      "platform": "MT4",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL4/Experts/",
+      "version": "1.00",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "H1"
+      ],
+      "supported_markets_mentioned": [
+        "EURUSD"
+      ],
+      "inputs": [
+        {
+          "section": "Scan Settings",
+          "type_name": "int",
+          "name": "MagicNumberFilter",
+          "default": "-1",
+          "comment": "-1 = all magic numbers"
+        },
+        {
+          "section": "Scan Settings",
+          "type_name": "bool",
+          "name": "IncludeManualTrades",
+          "default": "true",
+          "comment": "include magic number 0"
+        },
+        {
+          "section": "Scan Settings",
+          "type_name": "int",
+          "name": "RefreshSeconds",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Risk Model",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "ATRTimeframe",
+          "default": "PERIOD_H1",
+          "comment": ""
+        },
+        {
+          "section": "Risk Model",
+          "type_name": "int",
+          "name": "ATRPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Risk Model",
+          "type_name": "double",
+          "name": "MarginCallLevelPercent",
+          "default": "100.0",
+          "comment": ""
+        },
+        {
+          "section": "Risk Model",
+          "type_name": "double",
+          "name": "StopOutLevelPercent",
+          "default": "50.0",
+          "comment": ""
+        },
+        {
+          "section": "Risk Model",
+          "type_name": "double",
+          "name": "MarginSafetyBufferPercent",
+          "default": "20.0",
+          "comment": "cushion added on top of bare lock-margin cost"
+        },
+        {
+          "section": "Triage / Ranking",
+          "type_name": "double",
+          "name": "PainWeightForwardRisk",
+          "default": "1.00",
+          "comment": ""
+        },
+        {
+          "section": "Triage / Ranking",
+          "type_name": "double",
+          "name": "PainWeightFloatingLoss",
+          "default": "0.25",
+          "comment": ""
+        },
+        {
+          "section": "Triage / Ranking",
+          "type_name": "double",
+          "name": "FlatHarvestThresholdMoney",
+          "default": "8.0",
+          "comment": "|basket P/L| <= this => \"HARVEST\" (free margin, ~zero realized loss)"
+        },
+        {
+          "section": "Triage / Ranking",
+          "type_name": "double",
+          "name": "LockedTolLots",
+          "default": "0.005",
+          "comment": "|net| below this counts as fully locked"
+        },
+        {
+          "section": "Currency Concentration",
+          "type_name": "double",
+          "name": "ConcentrationWarnNotionalX",
+          "default": "25.0",
+          "comment": "warn if one currency's |net USD notional| > this multiple of equity"
+        },
+        {
+          "section": "Currency Concentration",
+          "type_name": "int",
+          "name": "MaxCurrencyRows",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "AlertsEnabled",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "double",
+          "name": "MarginLevelWarnPercent",
+          "default": "200.0",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "double",
+          "name": "MarginLevelCriticalPercent",
+          "default": "150.0",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "int",
+          "name": "AlertCooldownSeconds",
+          "default": "300",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "ShowDashboard",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "MaxSymbolRows",
+          "default": "16",
+          "comment": "worst-first; remainder summarized on one line"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "10",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelWidth",
+          "default": "980",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Consolas\"",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "TitleSize",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "TextSize",
+          "default": "9",
+          "comment": ""
+        },
+        {
+          "section": "Execution Safety",
+          "type_name": "bool",
+          "name": "AllowAutoTrading",
+          "default": "false",
+          "comment": "intentionally unused; no execution in this EA"
+        }
+      ],
+      "line_count": 807,
+      "size_bytes": 33166,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Portfolio_Pain_Hedge_Planner_v1_0.ex4"
+    },
+    {
+      "filename": "LPH_TradeManager_Panel.mq4",
+      "platform": "MT4",
+      "component_role": "Expert Advisor",
+      "classification": "Expert Advisor (Active Order / Trade Protection Utility)",
+      "install_folder": "MQL4/Experts/",
+      "version": "1.10",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": true,
+      "trade_functions_found": [
+        "OrderClose",
+        "OrderModify",
+        "OrderDelete"
+      ],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "bool",
+          "name": "InpAllowTrading",
+          "default": "true",
+          "comment": "Master switch for modify/close actions"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "bool",
+          "name": "InpCurrentSymbolOnly",
+          "default": "true",
+          "comment": "Restrict actions to chart symbol"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "int",
+          "name": "InpMagicFilter",
+          "default": "-1",
+          "comment": "-1 = all magics, else only this magic"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "int",
+          "name": "InpSlippagePoints",
+          "default": "30",
+          "comment": "Slippage for close ops (points)"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "double",
+          "name": "InpMaxSpreadPoints",
+          "default": "50",
+          "comment": "Reject close/modify if spread wider (0=off)"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "int",
+          "name": "InpDefaultSLPips",
+          "default": "200",
+          "comment": "Default SL pips in input box"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "int",
+          "name": "InpDefaultTPPips",
+          "default": "400",
+          "comment": "Default TP pips in input box"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "double",
+          "name": "InpPartialPercent",
+          "default": "50.0",
+          "comment": "Default partial close percent"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "double",
+          "name": "InpBEOffsetPips",
+          "default": "0.0",
+          "comment": "BE offset: + = lock profit, - = tighter SL"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "bool",
+          "name": "InpBECoverCosts",
+          "default": "true",
+          "comment": "Auto-add spread+commission to BE offset"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "10",
+          "comment": "Panel X offset"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "20",
+          "comment": "Panel Y offset"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "color",
+          "name": "InpPanelBg",
+          "default": "C'25",
+          "comment": ""
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "color",
+          "name": "InpTextColor",
+          "default": "clrWhite",
+          "comment": ""
+        }
+      ],
+      "line_count": 623,
+      "size_bytes": 26317,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_TradeManager_Panel.ex4"
+    }
+  ],
+  "presets": [
+    {
+      "filename": "lph multiasset tradability 2.set",
+      "param_count": 14,
+      "values": {
+        "InpSymbolsCSV": "XAUUSDzero,EURUSDzero,EURCHFzero,USDCADzero,USDCHFzero,BTCUSD,GBPUSDzero,XAGUSDzero,NAS100,SP500,AUDUSDzero,NZDUSDzero",
+        "InpScanMarketWatch": "false",
+        "InpMaxAssets": "12",
+        "InpEvaluationTF": "60",
+        "InpHistoryBars": "240",
+        "InpRefreshSeconds": "60",
+        "InpStaleQuoteSeconds": "180",
+        "InpRequireNewQuoteSinceAttach": "true",
+        "InpPriorSpreadFallback": "true",
+        "InpPanelCorner": "1",
+        "InpPanelX": "30",
+        "InpPanelY": "30",
+        "InpFontSize": "10",
+        "InpWriteResearchLog": "false"
+      }
+    },
+    {
+      "filename": "lph multiasset tradability.set",
+      "param_count": 14,
+      "values": {
+        "InpSymbolsCSV": "EURUSDzero,GBPUSDzero,AUDUSDzero,USDCADzero,USDCHFzero,USDJPYzero,XAUUSD,BTCUSD,NAS100,SP500,CADJPYzero,USWTIzero",
+        "InpScanMarketWatch": "false",
+        "InpMaxAssets": "23",
+        "InpEvaluationTF": "60",
+        "InpHistoryBars": "240",
+        "InpRefreshSeconds": "60",
+        "InpStaleQuoteSeconds": "180",
+        "InpRequireNewQuoteSinceAttach": "true",
+        "InpPriorSpreadFallback": "true",
+        "InpPanelCorner": "1",
+        "InpPanelX": "15",
+        "InpPanelY": "30",
+        "InpFontSize": "9",
+        "InpWriteResearchLog": "false"
+      }
+    }
+  ],
+  "templates": [],
+  "archive_path": "files/MT4_LPH_Institutional_Indicators_and_EAs.zip",
+  "fileUrl": "https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/files/MT4_LPH_Institutional_Indicators_and_EAs.zip",
+  "fileSize": "ZIP \u2022 5.1 MB",
+  "updated": "Nov 2026",
+  "screenshots": [
+    {
+      "path": "assets/screenshots/lph-analysis-risk-utilities/pain_risk_dashboard_fullscreen.jpg",
+      "caption": "LPH Open Positions Pain Dashboard fullscreen triage view ranking worst tickets by Pain Score, symbol exposure summary, and action guide.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-analysis-risk-utilities/pain_risk_dashboard_eurusd_h4.jpg",
+      "caption": "In-chart compact view of LPH Open Position Pain / Risk Dashboard overlaid cleanly in the upper right of EURUSDzero H4.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-analysis-risk-utilities/manual_tradability_usdchf.png",
+      "caption": "LPH Manual Tradability Advisor showing ORDERLY regime (Score 90/100, ER20 0.37, Cross16 0, Spread/ATR 2.8%) on USDCHF.",
+      "kind": "chart_screenshot"
+    }
+  ]
+}

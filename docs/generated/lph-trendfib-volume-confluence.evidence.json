@@ -1,0 +1,1001 @@
+{
+  "tool_id": "lph-trendfib-volume-confluence",
+  "name": "LPH Auto TrendFib Volume Confluence",
+  "version": "MT4 v1.00 (Fixed) / MT5",
+  "platform": "MT4 / MT5",
+  "category": "featured",
+  "featured": true,
+  "install_folders": [
+    "MQL4/Indicators/",
+    "MQL5/Indicators/"
+  ],
+  "places_orders_in_code": false,
+  "requires_webrequest_urls": [],
+  "uses_file_common": false,
+  "custom_includes": [],
+  "all_includes": [],
+  "supported_timeframes": [
+    "D1",
+    "H1",
+    "H4",
+    "M1",
+    "M15",
+    "M30",
+    "M5",
+    "MN1",
+    "W1"
+  ],
+  "supported_markets": [],
+  "platform_parity_notes": [
+    "Implementation / parity difference: MT4 `LPH_Auto_TrendFib_Volume_Confluence_v1.mq4` (898 lines, 47 inputs) vs MT5 `LPH_Auto_TrendFib_Volume_Confluence_v1.mq5` (52 lines, 46 inputs).",
+    "Simplified MT5 port detected: MT5 `LPH_Auto_TrendFib_Volume_Confluence_v1.mq5` omits MT4 input(s): ShowMinorFibLevels."
+  ],
+  "extra_verified_notes": [
+    "PLATFORM PARITY NOTE: The MT4 build (29,905 B) contains the full multi-pivot touch counter, ShowMinorFibLevels toggle, conditional UseVolumeConfirmation scoring, and DrawZone startTime logic. The native MT5 build (5,958 B) is a simplified lightweight visual port omitting minor Fib toggles and multi-pivot scoring.",
+    "Pure chart indicator \u2014 places zero orders."
+  ],
+  "sources": [
+    {
+      "filename": "LPH_Auto_TrendFib_Volume_Confluence_v1.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "1.00",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Analysis Settings",
+          "type_name": "int",
+          "name": "AnalysisTimeframe",
+          "default": "0",
+          "comment": "0 = current chart timeframe"
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "int",
+          "name": "LookbackBars",
+          "default": "650",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "int",
+          "name": "PivotStrength",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "int",
+          "name": "MaxPivotsToScan",
+          "default": "35",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "int",
+          "name": "ATRPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "double",
+          "name": "TouchToleranceATR",
+          "default": "0.18",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "int",
+          "name": "MinTrendlineSpanBars",
+          "default": "35",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "int",
+          "name": "MaxTrendlineBreaks",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "bool",
+          "name": "RequireSlopeDirection",
+          "default": "true",
+          "comment": "rising support / falling resistance"
+        },
+        {
+          "section": "Volume Support",
+          "type_name": "bool",
+          "name": "UseVolumeConfirmation",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Support",
+          "type_name": "int",
+          "name": "VolumeAvgPeriod",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "Volume Support",
+          "type_name": "double",
+          "name": "VolumeConfirmMultiplier",
+          "default": "1.20",
+          "comment": ""
+        },
+        {
+          "section": "Volume Support",
+          "type_name": "double",
+          "name": "VolumeScoreWeight",
+          "default": "2.50",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "bool",
+          "name": "DrawAutoFibonacci",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "bool",
+          "name": "UseEMAForFibBias",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "int",
+          "name": "BiasEMAPeriod",
+          "default": "50",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "int",
+          "name": "BiasEMASlopeBars",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "double",
+          "name": "MinFibRangeATR",
+          "default": "1.50",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "bool",
+          "name": "DrawGoldenPocket",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "double",
+          "name": "GoldenPocketA",
+          "default": "0.618",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "double",
+          "name": "GoldenPocketB",
+          "default": "0.650",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "bool",
+          "name": "ShowMinorFibLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Trendline Settings",
+          "type_name": "bool",
+          "name": "DrawAutoTrendlines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Trendline Settings",
+          "type_name": "bool",
+          "name": "DrawSupportTrendline",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Trendline Settings",
+          "type_name": "bool",
+          "name": "DrawResistanceTrendline",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Trendline Settings",
+          "type_name": "bool",
+          "name": "ExtendTrendlinesRight",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Trendline Settings",
+          "type_name": "bool",
+          "name": "DrawTrendlineTouchLabels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "AlertsEnabled",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "PushNotifications",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "AlertOncePerBar",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "double",
+          "name": "ConfluenceAlertATR",
+          "default": "0.25",
+          "comment": "price near fib + trendline within ATR distance"
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "ShowDashboard",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelCorner",
+          "default": "0",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "FontSize",
+          "default": "9",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Consolas\"",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "FutureBarsForZones",
+          "default": "60",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "CleanOldObjectsEachRefresh",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "SupportColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "ResistanceColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "FibColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "GoldenPocketColor",
+          "default": "C'120",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "VolumeConfirmedColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "WeakColor",
+          "default": "C'150",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "TextColor",
+          "default": "C'230",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "WarningColor",
+          "default": "C'255",
+          "comment": ""
+        }
+      ],
+      "line_count": 898,
+      "size_bytes": 29905,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Auto_TrendFib_Volume_Confluence_v1.ex4"
+    },
+    {
+      "filename": "LPH_Auto_TrendFib_Volume_Confluence_v1.mq5",
+      "platform": "MT5",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL5/Indicators/",
+      "version": "1.00",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Analysis Settings",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "AnalysisTimeframe",
+          "default": "PERIOD_CURRENT",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "int",
+          "name": "LookbackBars",
+          "default": "650",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "int",
+          "name": "PivotStrength",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "int",
+          "name": "MaxPivotsToScan",
+          "default": "35",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "int",
+          "name": "ATRPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "double",
+          "name": "TouchToleranceATR",
+          "default": "0.18",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "int",
+          "name": "MinTrendlineSpanBars",
+          "default": "35",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "int",
+          "name": "MaxTrendlineBreaks",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Analysis Settings",
+          "type_name": "bool",
+          "name": "RequireSlopeDirection",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Support",
+          "type_name": "bool",
+          "name": "UseVolumeConfirmation",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Support",
+          "type_name": "int",
+          "name": "VolumeAvgPeriod",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "Volume Support",
+          "type_name": "double",
+          "name": "VolumeConfirmMultiplier",
+          "default": "1.20",
+          "comment": ""
+        },
+        {
+          "section": "Volume Support",
+          "type_name": "double",
+          "name": "VolumeScoreWeight",
+          "default": "2.50",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "bool",
+          "name": "DrawAutoFibonacci",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "bool",
+          "name": "UseEMAForFibBias",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "int",
+          "name": "BiasEMAPeriod",
+          "default": "50",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "int",
+          "name": "BiasEMASlopeBars",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "double",
+          "name": "MinFibRangeATR",
+          "default": "1.50",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "bool",
+          "name": "DrawGoldenPocket",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "double",
+          "name": "GoldenPocketA",
+          "default": "0.618",
+          "comment": ""
+        },
+        {
+          "section": "Fib Settings",
+          "type_name": "double",
+          "name": "GoldenPocketB",
+          "default": "0.650",
+          "comment": ""
+        },
+        {
+          "section": "Trendline Settings",
+          "type_name": "bool",
+          "name": "DrawAutoTrendlines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Trendline Settings",
+          "type_name": "bool",
+          "name": "DrawSupportTrendline",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Trendline Settings",
+          "type_name": "bool",
+          "name": "DrawResistanceTrendline",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Trendline Settings",
+          "type_name": "bool",
+          "name": "ExtendTrendlinesRight",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Trendline Settings",
+          "type_name": "bool",
+          "name": "DrawTrendlineTouchLabels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "AlertsEnabled",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "PushNotifications",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "AlertOncePerBar",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "double",
+          "name": "ConfluenceAlertATR",
+          "default": "0.25",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "ShowDashboard",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelCorner",
+          "default": "0",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "FontSize",
+          "default": "9",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "FutureBarsForZones",
+          "default": "60",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Consolas\"",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "CleanOldObjectsEachRefresh",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "SupportColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "ResistanceColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "FibColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "GoldenPocketColor",
+          "default": "C'120",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "VolumeConfirmedColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "WeakColor",
+          "default": "C'150",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "TextColor",
+          "default": "C'230",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "WarningColor",
+          "default": "C'255",
+          "comment": ""
+        }
+      ],
+      "line_count": 52,
+      "size_bytes": 5958,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Auto_TrendFib_Volume_Confluence_v1.ex5"
+    }
+  ],
+  "presets": [
+    {
+      "filename": "auto trendfib_volume fx.set",
+      "param_count": 53,
+      "values": {
+        "Section_Analysis": "----- ANALYSIS SETTINGS -----",
+        "AnalysisTimeframe": "0",
+        "LookbackBars": "500",
+        "PivotStrength": "7",
+        "MaxPivotsToScan": "20",
+        "ATRPeriod": "14",
+        "TouchToleranceATR": "0.16",
+        "MinTrendlineSpanBars": "60",
+        "MaxTrendlineBreaks": "1",
+        "RequireSlopeDirection": "true",
+        "Section_Volume": "----- VOLUME SUPPORT -----",
+        "UseVolumeConfirmation": "true",
+        "VolumeAvgPeriod": "30",
+        "VolumeConfirmMultiplier": "1.25",
+        "VolumeScoreWeight": "3.0",
+        "Section_Fib": "----- FIB SETTINGS -----",
+        "DrawAutoFibonacci": "true",
+        "UseEMAForFibBias": "true",
+        "BiasEMAPeriod": "50",
+        "BiasEMASlopeBars": "5",
+        "MinFibRangeATR": "2.2",
+        "DrawGoldenPocket": "true",
+        "GoldenPocketA": "0.618",
+        "GoldenPocketB": "0.65",
+        "Section_Trendlines": "----- TRENDLINE SETTINGS -----",
+        "DrawAutoTrendlines": "true",
+        "DrawSupportTrendline": "true",
+        "DrawResistanceTrendline": "true",
+        "ExtendTrendlinesRight": "true",
+        "DrawTrendlineTouchLabels": "false",
+        "Section_Alerts": "----- ALERTS -----",
+        "AlertsEnabled": "false",
+        "PushNotifications": "false",
+        "AlertOncePerBar": "true",
+        "ConfluenceAlertATR": "0.22",
+        "Section_Display": "----- DISPLAY -----",
+        "ShowDashboard": "false",
+        "PanelCorner": "0",
+        "PanelX": "12",
+        "PanelY": "24",
+        "FontSize": "9",
+        "FontName": "Consolas",
+        "FutureBarsForZones": "25",
+        "CleanOldObjectsEachRefresh": "true",
+        "Section_Colors": "----- COLORS -----",
+        "SupportColor": "10524280",
+        "ResistanceColor": "5592455",
+        "FibColor": "7760974",
+        "GoldenPocketColor": "4289415",
+        "VolumeConfirmedColor": "9233920",
+        "WeakColor": "7235940",
+        "TextColor": "14473170",
+        "WarningColor": "5261055"
+      }
+    },
+    {
+      "filename": "auto trendfib_volume gold silver.set",
+      "param_count": 53,
+      "values": {
+        "Section_Analysis": "----- ANALYSIS SETTINGS -----",
+        "AnalysisTimeframe": "0",
+        "LookbackBars": "600",
+        "PivotStrength": "9",
+        "MaxPivotsToScan": "16",
+        "ATRPeriod": "14",
+        "TouchToleranceATR": "0.28",
+        "MinTrendlineSpanBars": "75",
+        "MaxTrendlineBreaks": "1",
+        "RequireSlopeDirection": "true",
+        "Section_Volume": "----- VOLUME SUPPORT -----",
+        "UseVolumeConfirmation": "true",
+        "VolumeAvgPeriod": "40",
+        "VolumeConfirmMultiplier": "1.45",
+        "VolumeScoreWeight": "4.0",
+        "Section_Fib": "----- FIB SETTINGS -----",
+        "DrawAutoFibonacci": "true",
+        "UseEMAForFibBias": "true",
+        "BiasEMAPeriod": "50",
+        "BiasEMASlopeBars": "5",
+        "MinFibRangeATR": "3.0",
+        "DrawGoldenPocket": "true",
+        "GoldenPocketA": "0.618",
+        "GoldenPocketB": "0.65",
+        "Section_Trendlines": "----- TRENDLINE SETTINGS -----",
+        "DrawAutoTrendlines": "true",
+        "DrawSupportTrendline": "true",
+        "DrawResistanceTrendline": "true",
+        "ExtendTrendlinesRight": "true",
+        "DrawTrendlineTouchLabels": "true",
+        "Section_Alerts": "----- ALERTS -----",
+        "AlertsEnabled": "false",
+        "PushNotifications": "false",
+        "AlertOncePerBar": "true",
+        "ConfluenceAlertATR": "0.32",
+        "Section_Display": "----- DISPLAY -----",
+        "ShowDashboard": "false",
+        "PanelCorner": "0",
+        "PanelX": "12",
+        "PanelY": "24",
+        "FontSize": "9",
+        "FontName": "Consolas",
+        "FutureBarsForZones": "25",
+        "CleanOldObjectsEachRefresh": "true",
+        "Section_Colors": "----- COLORS -----",
+        "SupportColor": "10524280",
+        "ResistanceColor": "5592455",
+        "FibColor": "7760974",
+        "GoldenPocketColor": "4289415",
+        "VolumeConfirmedColor": "9233920",
+        "WeakColor": "7235940",
+        "TextColor": "14473170",
+        "WarningColor": "5261055"
+      }
+    },
+    {
+      "filename": "auto trendfib_volume gold.set",
+      "param_count": 53,
+      "values": {
+        "Section_Analysis": "----- ANALYSIS SETTINGS -----",
+        "AnalysisTimeframe": "0",
+        "LookbackBars": "600",
+        "PivotStrength": "9",
+        "MaxPivotsToScan": "16",
+        "ATRPeriod": "14",
+        "TouchToleranceATR": "0.28",
+        "MinTrendlineSpanBars": "75",
+        "MaxTrendlineBreaks": "1",
+        "RequireSlopeDirection": "true",
+        "Section_Volume": "----- VOLUME SUPPORT -----",
+        "UseVolumeConfirmation": "true",
+        "VolumeAvgPeriod": "40",
+        "VolumeConfirmMultiplier": "1.45",
+        "VolumeScoreWeight": "4.0",
+        "Section_Fib": "----- FIB SETTINGS -----",
+        "DrawAutoFibonacci": "true",
+        "UseEMAForFibBias": "true",
+        "BiasEMAPeriod": "50",
+        "BiasEMASlopeBars": "5",
+        "MinFibRangeATR": "3.0",
+        "DrawGoldenPocket": "true",
+        "GoldenPocketA": "0.618",
+        "GoldenPocketB": "0.65",
+        "Section_Trendlines": "----- TRENDLINE SETTINGS -----",
+        "DrawAutoTrendlines": "true",
+        "DrawSupportTrendline": "true",
+        "DrawResistanceTrendline": "true",
+        "ExtendTrendlinesRight": "true",
+        "DrawTrendlineTouchLabels": "true",
+        "Section_Alerts": "----- ALERTS -----",
+        "AlertsEnabled": "false",
+        "PushNotifications": "false",
+        "AlertOncePerBar": "true",
+        "ConfluenceAlertATR": "0.32",
+        "Section_Display": "----- DISPLAY -----",
+        "ShowDashboard": "false",
+        "PanelCorner": "0",
+        "PanelX": "12",
+        "PanelY": "24",
+        "FontSize": "9",
+        "FontName": "Consolas",
+        "FutureBarsForZones": "25",
+        "CleanOldObjectsEachRefresh": "true",
+        "Section_Colors": "----- COLORS -----",
+        "SupportColor": "10524280",
+        "ResistanceColor": "5592455",
+        "FibColor": "7760974",
+        "GoldenPocketColor": "4289415",
+        "VolumeConfirmedColor": "9233920",
+        "WeakColor": "7235940",
+        "TextColor": "14473170",
+        "WarningColor": "5261055"
+      }
+    },
+    {
+      "filename": "auto trendfib_volume index.set",
+      "param_count": 53,
+      "values": {
+        "Section_Analysis": "----- ANALYSIS SETTINGS -----",
+        "AnalysisTimeframe": "0",
+        "LookbackBars": "450",
+        "PivotStrength": "9",
+        "MaxPivotsToScan": "16",
+        "ATRPeriod": "14",
+        "TouchToleranceATR": "0.26",
+        "MinTrendlineSpanBars": "55",
+        "MaxTrendlineBreaks": "1",
+        "RequireSlopeDirection": "true",
+        "Section_Volume": "----- VOLUME SUPPORT -----",
+        "UseVolumeConfirmation": "true",
+        "VolumeAvgPeriod": "30",
+        "VolumeConfirmMultiplier": "1.45",
+        "VolumeScoreWeight": "3.5",
+        "Section_Fib": "----- FIB SETTINGS -----",
+        "DrawAutoFibonacci": "true",
+        "UseEMAForFibBias": "true",
+        "BiasEMAPeriod": "50",
+        "BiasEMASlopeBars": "5",
+        "MinFibRangeATR": "2.8",
+        "DrawGoldenPocket": "true",
+        "GoldenPocketA": "0.618",
+        "GoldenPocketB": "0.65",
+        "Section_Trendlines": "----- TRENDLINE SETTINGS -----",
+        "DrawAutoTrendlines": "true",
+        "DrawSupportTrendline": "true",
+        "DrawResistanceTrendline": "true",
+        "ExtendTrendlinesRight": "true",
+        "DrawTrendlineTouchLabels": "true",
+        "Section_Alerts": "----- ALERTS -----",
+        "AlertsEnabled": "false",
+        "PushNotifications": "false",
+        "AlertOncePerBar": "true",
+        "ConfluenceAlertATR": "0.32",
+        "Section_Display": "----- DISPLAY -----",
+        "ShowDashboard": "false",
+        "PanelCorner": "0",
+        "PanelX": "12",
+        "PanelY": "24",
+        "FontSize": "9",
+        "FontName": "Consolas",
+        "FutureBarsForZones": "25",
+        "CleanOldObjectsEachRefresh": "true",
+        "Section_Colors": "----- COLORS -----",
+        "SupportColor": "10524280",
+        "ResistanceColor": "5592455",
+        "FibColor": "7760974",
+        "GoldenPocketColor": "4289415",
+        "VolumeConfirmedColor": "9233920",
+        "WeakColor": "7235940",
+        "TextColor": "14473170",
+        "WarningColor": "5261055"
+      }
+    }
+  ],
+  "templates": [],
+  "archive_path": "files/LPH_Auto_TrendFib_Volume_Confluence.zip",
+  "fileUrl": "https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/files/LPH_Auto_TrendFib_Volume_Confluence.zip",
+  "fileSize": "ZIP \u2022 136 KB",
+  "updated": "Nov 2026",
+  "screenshots": [
+    {
+      "path": "assets/screenshots/lph-trendfib-volume-confluence/trendfib_volume_confluence_chart.jpg",
+      "caption": "LPH Auto TrendFib Volume Confluence plotted on a chart showing automatic trendline, Fibonacci levels (23.6%\u201378.6%), and zone confluence.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-trendfib-volume-confluence/recommended_settings_matrix.png",
+      "caption": "Verified asset-class parameter tuning matrix across FX Majors, Metals (XAU/XAG), and Indices.",
+      "kind": "settings_table"
+    }
+  ]
+}

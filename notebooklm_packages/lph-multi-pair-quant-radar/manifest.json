@@ -1,0 +1,33 @@
+{
+  "id": "lph-multi-pair-quant-radar",
+  "title": "Multi-Pair Quant Radar v3.81 (MT4 & MT5)",
+  "platform": "MT4 / MT5",
+  "version": "v3.81",
+  "places_orders_in_code": false,
+  "sources": [
+    {
+      "file": "01_source_lph-multi-pair-quant-radar.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "01_source_lph-multi-pair-quant-radar_illustrated.pdf",
+      "mime_type": "application/pdf"
+    },
+    {
+      "file": "install_quickstart.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "screenshots/quant_radar_and_scanners.png",
+      "caption": "Multi-Pair Quant Radar top-left table showing MONITORING, DEEP PATH, IN VALUE ZONE, SHALLOW BOUNCE, P(CLEAN), P(DEEP), and Target Zones.",
+      "mime_type": "image/png"
+    },
+    {
+      "file": "screenshots/quant_radar_h4_table.png",
+      "caption": "Multi-Pair Quant Radar paired with LPH MacroTechnical Multi-Scanner and LPH4 H4/D1 Multi-Scanner.",
+      "mime_type": "image/png"
+    }
+  ],
+  "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+  "download_zip": "lph-multi-pair-quant-radar_notebooklm_package.zip"
+}

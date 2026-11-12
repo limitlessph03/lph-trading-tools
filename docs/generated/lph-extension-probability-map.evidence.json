@@ -1,0 +1,476 @@
+{
+  "tool_id": "lph-extension-probability-map",
+  "name": "LPH Probability Suite",
+  "version": "v4.31",
+  "platform": "MT4 / MT5",
+  "category": "featured",
+  "featured": true,
+  "install_folders": [
+    "MQL4/Indicators/",
+    "MQL5/Indicators/"
+  ],
+  "places_orders_in_code": false,
+  "requires_webrequest_urls": [],
+  "uses_file_common": false,
+  "custom_includes": [],
+  "all_includes": [],
+  "supported_timeframes": [
+    "D1",
+    "H1",
+    "H4",
+    "M1",
+    "M15",
+    "M30",
+    "M5",
+    "MN1",
+    "W1"
+  ],
+  "supported_markets": [],
+  "platform_parity_notes": [],
+  "extra_verified_notes": [
+    "MT4 and MT5 production releases ship verified `v4.31` (`.ex4`/`.mq4` and `.ex5`/`.mq5`). Unverified `MT5 v4.32 UI Candidate` stays quarantined under `candidates/lph-extension-probability-map/MT5/` until live chart visual layout verification completes.",
+    "Optional separate tools (`Multi-Pair Quant Radar v3.81` and legacy `LPH_ExtensionProbabilityMap_EA`) are separated into their own standalone ZIPs and grouped suites.",
+    "All statistical probabilities describe historical sample frequencies, not guaranteed future outcomes."
+  ],
+  "sources": [
+    {
+      "filename": "LPH_Canonical_ProbabilitySuite_MT4_v4_31.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "4.31",
+      "descriptions": [
+        "MT4 port of canonical probability suite v4.31. Same statistics as the MT5 build."
+      ],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpShowPanel",
+          "default": "true",
+          "comment": "1. Panel / UI"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelCorner",
+          "default": "CORNER_LEFT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "15",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpRayLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpShowExtTargets",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "InpTriggerColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "InpZoneColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "InpBandColor",
+          "default": "C'15",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "InpSLColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "InpTPColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpShowTradePlan",
+          "default": "true",
+          "comment": "2. Trade plan (display only)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "double",
+          "name": "InpSL_BufferATR",
+          "default": "0.25",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "double",
+          "name": "InpTP2_FibRatio",
+          "default": "1.618",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpSwingLookback",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpAlertPopup",
+          "default": "true",
+          "comment": "3. Alerts"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpAlertPush",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpAlertSound",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpAlertOnEvent",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpAlertOnDeep",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpAlertOnRebound",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpWriteReport",
+          "default": "false",
+          "comment": "4. Research report"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "InpReportFile",
+          "default": "\"LPH_Canonical_Report\"",
+          "comment": "written to MQL4\\Files"
+        }
+      ],
+      "line_count": 1571,
+      "size_bytes": 62703,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Canonical_ProbabilitySuite_MT4_v4_31.ex4"
+    },
+    {
+      "filename": "LPH_Canonical_ProbabilitySuite_MT5_v4_31.mq5",
+      "platform": "MT5",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL5/Indicators/",
+      "version": "4.31",
+      "descriptions": [
+        "Canonical probability suite v4.31: completed D1/H4 regime, latched events, closed-D1 probability context, historical-only extension reads, baseline/lift display, map-held (non-entry) labelling.",
+        "Hardcoded baseline: 24-bar survival, 0.50 ATR deep, Slope+ADX filters ON, D1 ext >=1.0/1.5 ATR."
+      ],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "H4",
+        "D1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpShowPanel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_BASE_CORNER",
+          "name": "InpPanelCorner",
+          "default": "CORNER_LEFT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "15",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpRayLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpShowExtTargets",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "InpTriggerColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "InpZoneColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "InpBandColor",
+          "default": "C'15",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "InpSLColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "InpTPColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpShowTradePlan",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "double",
+          "name": "InpSL_BufferATR",
+          "default": "0.25",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "double",
+          "name": "InpTP2_FibRatio",
+          "default": "1.618",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpSwingLookback",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpAlertPopup",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpAlertPush",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpAlertSound",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpAlertOnEvent",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpAlertOnDeep",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpAlertOnRebound",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpWriteReport",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "InpReportFolder",
+          "default": "\"Research\"",
+          "comment": ""
+        }
+      ],
+      "line_count": 1581,
+      "size_bytes": 65365,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Canonical_ProbabilitySuite_MT5_v4_31.ex5"
+    }
+  ],
+  "presets": [
+    {
+      "filename": "prob suite lower right.set",
+      "param_count": 23,
+      "values": {
+        "InpShowPanel": "true",
+        "InpPanelCorner": "2",
+        "InpPanelX": "400",
+        "InpPanelY": "20",
+        "InpRayLevels": "true",
+        "InpShowExtTargets": "true",
+        "InpTriggerColor": "4934655",
+        "InpZoneColor": "52735",
+        "InpBandColor": "5911055",
+        "InpSLColor": "5255935",
+        "InpTPColor": "8578560",
+        "InpShowTradePlan": "true",
+        "InpSL_BufferATR": "0.25",
+        "InpTP2_FibRatio": "1.618",
+        "InpSwingLookback": "30",
+        "InpAlertPopup": "true",
+        "InpAlertPush": "false",
+        "InpAlertSound": "true",
+        "InpAlertOnEvent": "true",
+        "InpAlertOnDeep": "true",
+        "InpAlertOnRebound": "true",
+        "InpWriteReport": "true",
+        "InpReportFolder": "Research"
+      }
+    }
+  ],
+  "templates": [],
+  "archive_path": "files/LPH_ProbabilitySuite.zip",
+  "fileUrl": "https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/files/LPH_ProbabilitySuite.zip",
+  "fileSize": "ZIP \u2022 595 KB",
+  "updated": "Nov 2026",
+  "screenshots": [
+    {
+      "path": "assets/screenshots/lph-extension-probability-map/canonical_probability_suite_xauusd_d1.png",
+      "caption": "LPH Canonical Probability Suite on XAUUSD D1 showing EXT VERDICT, Volume Pace 1.06x, Pullback Map (Clean Revert vs Base Deep), and plotted EXT ATR target levels.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-extension-probability-map/pullback_zone_xauusd_m30.jpg",
+      "caption": "XAUUSDzero M30 reaction inside Zone 1 (1.5x ATR) after Trigger (0.5x ATR), with historical Zone 2 Avg Deep and Stop Loss context.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-extension-probability-map/probability_suite_nas100_h4.png",
+      "caption": "NAS100 H4 Quant & Probability Suite overlay displaying DEEP PATH zone boundaries and risk-to-reward reference levels.",
+      "kind": "chart_screenshot"
+    }
+  ]
+}

@@ -1,0 +1,565 @@
+{
+  "tool_id": "lph-manual-tradability-advisor",
+  "name": "LPH Manual Tradability Advisor & Multi-Asset Filter (v0.10 / v0.20)",
+  "version": "v0.10 / v0.20",
+  "platform": "MT4 / MT5",
+  "category": "standalone-guide",
+  "featured": false,
+  "install_folders": [
+    "MQL4/Indicators/",
+    "MQL5/Indicators/"
+  ],
+  "places_orders_in_code": false,
+  "requires_webrequest_urls": [],
+  "uses_file_common": false,
+  "custom_includes": [],
+  "all_includes": [],
+  "supported_timeframes": [
+    "D1",
+    "H1",
+    "H4",
+    "M1",
+    "M15",
+    "M30",
+    "M5",
+    "MN1",
+    "W1"
+  ],
+  "supported_markets": [
+    "BTCUSD",
+    "EURUSD",
+    "USDCAD",
+    "USDCHF",
+    "XAUUSD"
+  ],
+  "platform_parity_notes": [
+    "MT4 components: LPH_Manual_Tradability_Advisor_v0_10_MT4.mq4 (0.10), LPH_Manual_Tradability_MultiAsset_MT4_v0_20.mq4 (0.20); MT5 components: LPH_Manual_Tradability_Advisor_v0_10.mq5 (0.10), LPH_Manual_Tradability_MultiAsset_MT5_v0_20.mq5 (0.20)."
+  ],
+  "extra_verified_notes": [
+    "Does NOT automatically check economic news calendar or prop-firm daily loss floor \u2014 always verify those manually as reminded on-screen.",
+    "Installed under `MQL4/Indicators` or `MQL5/Indicators` (non-trading indicator)."
+  ],
+  "sources": [
+    {
+      "filename": "LPH_Manual_Tradability_Advisor_v0_10.mq5",
+      "platform": "MT5",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL5/Indicators/",
+      "version": "0.10",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "| Research-only, read-only indicator prototype; NOT compiled/tested.|",
+        "Line(6,\"ADVISORY ONLY. NOT A TRADE SIGNAL.\",clrSilver);"
+      ],
+      "supported_timeframes_mentioned": [
+        "H1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpEvaluationTF",
+          "default": "PERIOD_H1",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpHistoryBars",
+          "default": "240",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpStaleQuoteSeconds",
+          "default": "180",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_BASE_CORNER",
+          "name": "InpPanelCorner",
+          "default": "CORNER_RIGHT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "35",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpWriteResearchLog",
+          "default": "false",
+          "comment": ""
+        }
+      ],
+      "line_count": 274,
+      "size_bytes": 8994,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Manual_Tradability_Advisor_v0_10.ex5"
+    },
+    {
+      "filename": "LPH_Manual_Tradability_Advisor_v0_10_MT4.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "0.10",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "Line(7,\"ADVISORY ONLY. NOT A TRADE SIGNAL.\",clrSilver);"
+      ],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpEvaluationTF",
+          "default": "PERIOD_H1",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpHistoryBars",
+          "default": "240",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpStaleQuoteSeconds",
+          "default": "180",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_BASE_CORNER",
+          "name": "InpPanelCorner",
+          "default": "CORNER_RIGHT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "35",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpWriteResearchLog",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpPriorSpreadFallback",
+          "default": "true",
+          "comment": ""
+        }
+      ],
+      "line_count": 332,
+      "size_bytes": 11115,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Manual_Tradability_Advisor_v0_10_MT4.ex4"
+    },
+    {
+      "filename": "LPH_Manual_Tradability_MultiAsset_MT4_v0_20.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "0.20",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "| Independent, read-only MULTI-SYMBOL MT4 dashboard.              |",
+        "Line(next+3,\"READ-ONLY. NOT AN ENTRY OR DIRECTION SIGNAL.\",clrSilver);"
+      ],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "XAUUSD",
+        "EURUSD",
+        "USDCHF",
+        "USDCAD",
+        "BTCUSD"
+      ],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "InpSymbolsCSV",
+          "default": "\"XAUUSD,EURUSD,EURCHF,USDCAD,USDCHF,BTCUSD\"",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpScanMarketWatch",
+          "default": "false",
+          "comment": "false = list above; true = first symbols in Market Watch"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpMaxAssets",
+          "default": "12",
+          "comment": "hard-capped at MAX_ASSETS"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpEvaluationTF",
+          "default": "PERIOD_H1",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpHistoryBars",
+          "default": "240",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpStaleQuoteSeconds",
+          "default": "180",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpRequireNewQuoteSinceAttach",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpPriorSpreadFallback",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_BASE_CORNER",
+          "name": "InpPanelCorner",
+          "default": "CORNER_RIGHT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "15",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpFontSize",
+          "default": "9",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpWriteResearchLog",
+          "default": "false",
+          "comment": ""
+        }
+      ],
+      "line_count": 506,
+      "size_bytes": 16982,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Manual_Tradability_MultiAsset_MT4_v0_20.ex4"
+    },
+    {
+      "filename": "LPH_Manual_Tradability_MultiAsset_MT5_v0_20.mq5",
+      "platform": "MT5",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL5/Indicators/",
+      "version": "0.20",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "| Independent, read-only MULTI-SYMBOL MT5 dashboard.              |",
+        "Line(next+3,\"ADVISORY ONLY. NOT AN ENTRY OR DIRECTION SIGNAL.\",clrSilver);"
+      ],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "XAUUSD",
+        "EURUSD",
+        "USDCHF",
+        "USDCAD",
+        "BTCUSD"
+      ],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "InpSymbolsCSV",
+          "default": "\"XAUUSD,EURUSD,EURCHF,USDCAD,USDCHF,BTCUSD\"",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpScanMarketWatch",
+          "default": "false",
+          "comment": "false = list above; true = first symbols in Market Watch"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpMaxAssets",
+          "default": "12",
+          "comment": "hard-capped at MAX_ASSETS"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpEvaluationTF",
+          "default": "PERIOD_H1",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpHistoryBars",
+          "default": "240",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpStaleQuoteSeconds",
+          "default": "180",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpRequireNewQuoteSinceAttach",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpPriorSpreadFallback",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_BASE_CORNER",
+          "name": "InpPanelCorner",
+          "default": "CORNER_RIGHT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "15",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpFontSize",
+          "default": "9",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpWriteResearchLog",
+          "default": "false",
+          "comment": ""
+        }
+      ],
+      "line_count": 508,
+      "size_bytes": 17119,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Manual_Tradability_MultiAsset_MT5_v0_20.ex5"
+    }
+  ],
+  "presets": [
+    {
+      "filename": "lph multiasset tradability 2.set",
+      "param_count": 14,
+      "values": {
+        "InpSymbolsCSV": "XAUUSDzero,EURUSDzero,EURCHFzero,USDCADzero,USDCHFzero,BTCUSD,GBPUSDzero,XAGUSDzero,NAS100,SP500,AUDUSDzero,NZDUSDzero",
+        "InpScanMarketWatch": "false",
+        "InpMaxAssets": "12",
+        "InpEvaluationTF": "60",
+        "InpHistoryBars": "240",
+        "InpRefreshSeconds": "60",
+        "InpStaleQuoteSeconds": "180",
+        "InpRequireNewQuoteSinceAttach": "true",
+        "InpPriorSpreadFallback": "true",
+        "InpPanelCorner": "1",
+        "InpPanelX": "30",
+        "InpPanelY": "30",
+        "InpFontSize": "10",
+        "InpWriteResearchLog": "false"
+      }
+    },
+    {
+      "filename": "lph multiasset tradability.set",
+      "param_count": 14,
+      "values": {
+        "InpSymbolsCSV": "EURUSDzero,GBPUSDzero,AUDUSDzero,USDCADzero,USDCHFzero,USDJPYzero,XAUUSD,BTCUSD,NAS100,SP500,CADJPYzero,USWTIzero",
+        "InpScanMarketWatch": "false",
+        "InpMaxAssets": "23",
+        "InpEvaluationTF": "60",
+        "InpHistoryBars": "240",
+        "InpRefreshSeconds": "60",
+        "InpStaleQuoteSeconds": "180",
+        "InpRequireNewQuoteSinceAttach": "true",
+        "InpPriorSpreadFallback": "true",
+        "InpPanelCorner": "1",
+        "InpPanelX": "15",
+        "InpPanelY": "30",
+        "InpFontSize": "9",
+        "InpWriteResearchLog": "false"
+      }
+    }
+  ],
+  "templates": [],
+  "archive_path": "files/MT4_LPH_Institutional_Indicators_and_EAs.zip",
+  "fileUrl": "https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/files/MT4_LPH_Institutional_Indicators_and_EAs.zip",
+  "fileSize": "ZIP \u2022 5.1 MB",
+  "updated": "Nov 2026",
+  "screenshots": [
+    {
+      "path": "assets/screenshots/lph-manual-tradability-advisor/manual_tradability_usdchf.png",
+      "caption": "LPH Manual Tradability single-chart panel showing ORDERLY Score 90/100, ER20 0.37, Cross16 0, ATR ratio 1.44x, Spread/ATR 2.8%.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-manual-tradability-advisor/multi_asset_tradability_table.png",
+      "caption": "Bottom-right Multi-Asset Tradability table ranking 20 pairs (ORDERLY 7, CAUTION 13, CHAOTIC 0) alongside LPH scanners.",
+      "kind": "chart_screenshot"
+    }
+  ]
+}

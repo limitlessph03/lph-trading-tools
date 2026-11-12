@@ -1,0 +1,77 @@
+name: Verify Tools & Generate Docs / NotebookLM Packages
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'files/**'
+      - 'tools.json'
+      - 'assets/**'
+      - 'pipeline/**'
+      - 'tests/**'
+      - 'src/**'
+      - 'godaddy-embed.html'
+      - 'download.html'
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      run_windows_stage:
+        description: 'Run optional self-hosted Windows MetaEditor incoming/ stage check'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+
+jobs:
+  verify-and-generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pipeline dependencies
+        run: python -m pip install --upgrade pip pillow pypdf
+
+      - name: Verify production separation and full pipeline suite
+        run: python -m unittest -v tests/test_pipeline.py
+
+      - name: Regenerate evidence, docs, and NotebookLM packages
+        run: python -m pipeline.build_all
+
+      - name: Upload NotebookLM tutorial packages as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: notebooklm-packages
+          path: notebooklm_packages/**/*_notebooklm_package.zip
+          retention-days: 30
+
+  # Optional job requiring an enrolled self-hosted Windows machine with MetaEditor installed.
+  # Note: local drops on your workstation do NOT trigger GitHub Actions until pushed/dispatched.
+  windows-incoming-stage:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.run_windows_stage == 'true'
+    runs-on: [ self-hosted, Windows ]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stage any incoming/ indicator drops via local Windows MetaEditor
+        shell: pwsh
+        run: ./scripts/run_incoming_release.ps1
+
+      - name: Upload staged release reports & artifacts (never auto-promotes to main)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: staged-release-report
+          path: staging/**
+          retention-days: 14
+
+

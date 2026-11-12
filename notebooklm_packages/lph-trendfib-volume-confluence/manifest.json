@@ -1,0 +1,33 @@
+{
+  "id": "lph-trendfib-volume-confluence",
+  "title": "LPH Auto TrendFib + Volume Confluence",
+  "platform": "MT4 / MT5",
+  "version": "MT4 v1.00 (Fixed) / MT5",
+  "places_orders_in_code": false,
+  "sources": [
+    {
+      "file": "01_source_lph-trendfib-volume-confluence.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "01_source_lph-trendfib-volume-confluence_illustrated.pdf",
+      "mime_type": "application/pdf"
+    },
+    {
+      "file": "install_quickstart.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "screenshots/trendfib_volume_confluence_chart.jpg",
+      "caption": "LPH Auto TrendFib Volume Confluence plotted on a chart showing automatic trendline, Fibonacci levels (23.6%\u201378.6%), and zone confluence.",
+      "mime_type": "image/jpeg"
+    },
+    {
+      "file": "screenshots/recommended_settings_matrix.png",
+      "caption": "Verified asset-class parameter tuning matrix across FX Majors, Metals (XAU/XAG), and Indices.",
+      "mime_type": "image/png"
+    }
+  ],
+  "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+  "download_zip": "lph-trendfib-volume-confluence_notebooklm_package.zip"
+}

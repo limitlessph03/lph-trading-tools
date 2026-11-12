@@ -1,0 +1,18 @@
+Create a clear, beginner-friendly, institutional-style Limitless PH video tutorial explaining 'LPH PAXG OrderBook & Price Walls Dashboard'.
+
+AUDIENCE & TONE:
+- Target viewer: XAUUSD traders seeking real exchange orderbook bid/ask walls and weekend liquidity visibility.
+- Tone: Calm, precise, mentor-style (clear English, dark institutional Limitless PH branding). No hype, no clickbait, no lamborghini promises.
+
+REQUIRED STRUCTURE & VISUAL STORYBOARD:
+1. Hook & Problem (0:00-0:30): Explain why traders struggle without objective context on XAUUSD (Gold CFDs), PAXGUSDT (Binance spot orderbook proxy) (M15, H1, H4, D1 (real-time depth updates independent of chart timeframe)), and introduce LPH PAXG OrderBook & Price Walls Dashboard as the structured solution.
+2. Safety & Architecture Disclosure: State clearly up front that this tool is NON-TRADING DECISION SUPPORT -- it places ZERO automatic orders.
+3. On-Screen Walkthrough: Walk step-by-step through the exact panels/levels shown in the uploaded illustrated PDF and screenshots (paxg_binance_orderbook_xauusd_h1.png: PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE running on XAUUSDzero H1 displaying Bid/Ask volume delta, Liquidity Bias: BULLISH, and mapped Bid/Ask walls.; paxg_orderbook_price_walls.jpg: Detailed view of BINANCE PAXG ORDER BOOK panel highlighting Largest Ask wall (4223.66) against chart structure.). Explain in plain English how a beginner reads each number or zone.
+4. Exact Installation Guide: Show beginners cleanly where files go (`MQL4/Experts/, MQL4/Indicators/, MQL5/Experts/, MQL5/Indicators/`), and show adding WebRequest URLs (`https://api.binance.com`) in Tools -> Options -> Expert Advisors.
+5. Configuration & Market Examples: Highlight recommended timeframes/markets and walk through loading `.set` presets (PAXG-Binance orderbook price walls 2.set, PAXG-Binance orderbook price walls.set).
+6. Honest Caveats & Close: Summarize 2-3 common beginner mistakes (wrong folder, small sample sizes, treating context overlays as blind entry arrows) and point viewers to download the updated ZIP at Limitless PH Tools.
+
+STRICT FACTUALITY RULES:
+- Use ONLY metrics, parameter names, defaults, version labels, and capabilities verified in the attached sources.
+- Do NOT invent win rates, backtest returns, dollar profits, or guaranteed outcomes.
+- Explicitly mention MT4 vs MT5 differences: MT4 components: LPH_PAXG_OrderBook_Dashboard_PRICE_WALLS_FIXED.mq4 (unspecified), PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE.mq4 (1.05), PAXG_Dashboard.mq4 (unspecified); MT5 components: LPH_PAXG_OrderBook_Dashboard_PRICE_WALLS_FIXED.mq5 (unspecified), PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE.mq5 (1.05), PAXG_Dashboard.mq5 (unspecified).

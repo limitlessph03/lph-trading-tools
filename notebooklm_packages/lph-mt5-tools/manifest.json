@@ -1,0 +1,33 @@
+{
+  "id": "lph-mt5-tools",
+  "title": "LPH MT5 Analysis & Risk Utilities (EAs)",
+  "platform": "MT5",
+  "version": "v2.0.0 (Clean MT5)",
+  "places_orders_in_code": true,
+  "sources": [
+    {
+      "file": "01_source_lph-mt5-tools.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "01_source_lph-mt5-tools_illustrated.pdf",
+      "mime_type": "application/pdf"
+    },
+    {
+      "file": "install_quickstart.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "screenshots/pain_risk_dashboard_fullscreen.jpg",
+      "caption": "LPH Open Positions Pain Risk Dashboard fullscreen layout showing per-ticket pain scores and symbol exposure triage.",
+      "mime_type": "image/jpeg"
+    },
+    {
+      "file": "screenshots/manual_tradability_usdchf.png",
+      "caption": "Tradability state filter companion output (`ORDERLY / CAUTION / CHAOTIC`) paired with MT5 account risk workflow.",
+      "mime_type": "image/png"
+    }
+  ],
+  "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+  "download_zip": "lph-mt5-tools_notebooklm_package.zip"
+}

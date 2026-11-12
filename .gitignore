@@ -1,0 +1,29 @@
+# Keep unverified candidates, staging caches, local drops, backups, and secrets out of Git main
+video_incoming/**/*.mp4
+video_incoming/**/*.mov
+video_incoming/**/*.mkv
+video_incoming/**/*.avi
+video_incoming/_processed/
+
+incoming/MT4/
+incoming/MT5/
+incoming/_processed/
+staging/
+candidates/
+backups/
+
+# Never commit credentials, service accounts, or token caches
+*service-account*.json
+*serviceAccount*.json
+*.sa.json
+*credentials*.json
+.firebase/
+.env
+.env.*
+firebase-debug*.log
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+

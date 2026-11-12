@@ -1,0 +1,2248 @@
+{
+  "tool_id": "lph-mt5-tools",
+  "name": "LPH MT5 Analysis & Risk Utilities",
+  "version": "v2.0.0 (Clean MT5)",
+  "platform": "MT5",
+  "category": "mt5",
+  "featured": false,
+  "install_folders": [
+    "MQL5/Experts/"
+  ],
+  "places_orders_in_code": true,
+  "requires_webrequest_urls": [
+    "https://api.binance.com"
+  ],
+  "uses_file_common": true,
+  "custom_includes": [
+    "LPH_MacroTechnical_Core.mqh"
+  ],
+  "all_includes": [
+    "LPH_MacroTechnical_Core.mqh",
+    "Trade\\Trade.mqh"
+  ],
+  "supported_timeframes": [
+    "D1",
+    "H1",
+    "H4",
+    "M1",
+    "M15",
+    "M30",
+    "M5",
+    "MN1",
+    "W1"
+  ],
+  "supported_markets": [
+    "NZDUSD",
+    "PAXGUSDT",
+    "USDJPY",
+    "XAUUSD"
+  ],
+  "platform_parity_notes": [],
+  "extra_verified_notes": [
+    "Clean `.ex5` compilation verified across every shipped `.mq5` file in this bundle.",
+    "Distinguish read-only dashboards from optional active execution tools (`LPH_TradeManager_Panel`, `LPH_Weekend_Open_Pending`) before clicking Algo Trading."
+  ],
+  "sources": [
+    {
+      "filename": "LPH_Dynamic_PL_Audit_Patch 1.2.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL5/Experts/",
+      "version": "2.11",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [
+        "USDJPY",
+        "NZDUSD"
+      ],
+      "inputs": [
+        {
+          "section": "Input Parameters",
+          "type_name": "int",
+          "name": "AtrPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "double",
+          "name": "AtrMultiplier",
+          "default": "0.15",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "AuditTimeframe",
+          "default": "PERIOD_CURRENT",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "double",
+          "name": "MinimumCashTolerance",
+          "default": "0.02",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "double",
+          "name": "SystemToleranceFactor",
+          "default": "1.00",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "bool",
+          "name": "IncludeSwapCommission",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "int",
+          "name": "MaxRowsOnChart",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "bool",
+          "name": "EnableTimerRefresh",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "int",
+          "name": "TimerRefreshSeconds",
+          "default": "2",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "bool",
+          "name": "ClearCommentOnRemove",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "bool",
+          "name": "UseAtrTolerance",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "double",
+          "name": "RateDriftPercent",
+          "default": "0.20",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "double",
+          "name": "MaxCommissionPerLot",
+          "default": "8.0",
+          "comment": ""
+        },
+        {
+          "section": "Input Parameters",
+          "type_name": "double",
+          "name": "MaxSwapPerLotPerDay",
+          "default": "25.0",
+          "comment": ""
+        }
+      ],
+      "line_count": 660,
+      "size_bytes": 20466,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Dynamic_PL_Audit_Patch 1.2.ex5"
+    },
+    {
+      "filename": "LPH_ExtensionProbabilityMap_EA.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL5/Experts/",
+      "version": "1.20",
+      "descriptions": [
+        "Big daily candle -> extension probability map (D1 statistics).",
+        "Features multi-bar lookback context and historical volume expansion engine."
+      ],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "D1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpATRPeriod",
+          "default": "14",
+          "comment": "D1 ATR period"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "double",
+          "name": "InpMinMoveATR",
+          "default": "1.00",
+          "comment": "event: |close-close[prev]| >= this * ATR"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "double",
+          "name": "InpMinRangeATR",
+          "default": "1.50",
+          "comment": "event: daily range >= this * ATR (big candle)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpMaxFwdDays",
+          "default": "5",
+          "comment": "forward window (days) for extension stats"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpMinEvents",
+          "default": "20",
+          "comment": "minimum events per bucket for a valid % (else '--')"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpVolMA_Period",
+          "default": "20",
+          "comment": "D1 Volume MA Period"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "double",
+          "name": "InpHighVolRatio",
+          "default": "1.25",
+          "comment": "High Volume Threshold (e.g. 1.25x of 20-day Avg)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpShowPanel",
+          "default": "true",
+          "comment": "show HUD panel on chart"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpSimpleMode",
+          "default": "true",
+          "comment": "trader view: big verdict + key numbers (false = full grid)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_EVAL_BAR",
+          "name": "InpEvalBar",
+          "default": "EVAL_AUTO_SWITCH",
+          "comment": "Evaluation Context (Today / Yesterday / Auto)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_BASE_CORNER",
+          "name": "InpPanelCorner",
+          "default": "CORNER_LEFT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "15",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpWriteReport",
+          "default": "true",
+          "comment": "write the Markdown report"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "InpReportFolder",
+          "default": "\"Research\"",
+          "comment": "subfolder under MQL5\\Files"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "InpWriteEventLog",
+          "default": "true",
+          "comment": "include per-event log in the report"
+        }
+      ],
+      "line_count": 967,
+      "size_bytes": 41559,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_ExtensionProbabilityMap_EA.ex5"
+    },
+    {
+      "filename": "LPH_GoldRetrace_Context_MT5.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL5/Experts/",
+      "version": "2.50",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "| - Places NO orders. Analysis / comparison only.                  |"
+      ],
+      "supported_timeframes_mentioned": [
+        "H4",
+        "D1"
+      ],
+      "supported_markets_mentioned": [
+        "XAUUSD"
+      ],
+      "inputs": [
+        {
+          "section": "Inputs",
+          "type_name": "string",
+          "name": "InpSymbol",
+          "default": "\"\"",
+          "comment": "blank = chart symbol"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpATRPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPriorRunBars",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpMinRunUpPct",
+          "default": "5.0",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpMinBodyATR",
+          "default": "0.40",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpModerateMaxATR",
+          "default": "1.00",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpMediumMaxATR",
+          "default": "2.00",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpForward3Days",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpForward5Days",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpMaxHistoryBars",
+          "default": "20000",
+          "comment": "scan cap; 0 = all available"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpMinBucketEvents",
+          "default": "30",
+          "comment": "fallback to ALL below this N"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpModernStartYear",
+          "default": "2020",
+          "comment": "modern Gold era"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpRecentStartYear",
+          "default": "2022",
+          "comment": "recent Gold era"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpRegimeEMAPeriod",
+          "default": "50",
+          "comment": "D1 structural trend classifier"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpRegimeSlopeBars",
+          "default": "20",
+          "comment": "EMA slope lookback in D1 bars"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpRegimeHalfLifeYears",
+          "default": "4.0",
+          "comment": "recency half-life for event weighting"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpSameRegimeBoost",
+          "default": "1.50",
+          "comment": "extra weight for same structural regime"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpMinWeightedEffectiveN",
+          "default": "20.0",
+          "comment": "weighted historical read falls back below this N"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpUseRegimeWeightedAction",
+          "default": "true",
+          "comment": "retain legacy input; selects historical P5 display"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpRecoveryUsesClose",
+          "default": "true",
+          "comment": "closed reclaim, not intraday high"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpUseVolumeContext",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpVolMAPeriod",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpHighVolRatio",
+          "default": "1.25",
+          "comment": "initial estimate from canonical suite"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpMinVolumeEvents",
+          "default": "30",
+          "comment": "fallback to body bucket below this N"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpUseDecay",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDecayStepATR",
+          "default": "0.25",
+          "comment": "P(next +0.25 ATR | already reached X)"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDecayMaxATR",
+          "default": "2.00",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDecayStrongPct",
+          "default": "60.0",
+          "comment": "legacy input retained; no action classification"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDecayWeakPct",
+          "default": "45.0",
+          "comment": "legacy input retained; no action classification"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpActiveWindowDays",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDeepRunnerATR",
+          "default": "1.00",
+          "comment": "below trigger low"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpInvalidateOnH4Close",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpInvalidateOnD1Close",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpDrawLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpShowPanel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpExportCSV",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpAlerts",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPanelCorner",
+          "default": "CORNER_LEFT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "28",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpPanelStartMinimized",
+          "default": "false",
+          "comment": "start with compact panel"
+        }
+      ],
+      "line_count": 1595,
+      "size_bytes": 59461,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_GoldRetrace_Context_MT5.ex5"
+    },
+    {
+      "filename": "LPH_MacroBridge_EA.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Expert Advisor Utility \u2014 Places NO Orders",
+      "install_folder": "MQL5/Experts/",
+      "version": "1.00",
+      "descriptions": [
+        "Fetches the LPH Macro Heatmap and writes a shared macro cache. Decision support only."
+      ],
+      "includes": [
+        "LPH_MacroTechnical_Core.mqh"
+      ],
+      "web_urls": [],
+      "uses_file_common": true,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "|  Decision support only. It NEVER opens, modifies or closes trades.|",
+        "|  No DLLs. The read-only API token is never printed to logs.       |",
+        "#property description \"Fetches the LPH Macro Heatmap and writes a shared macro cache. Decision support only.",
+        "input string  ReadOnlyAPIToken          = \"\";        // Optional read-only token (never logged)"
+      ],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "MacroAPIUrl",
+          "default": "\"\"",
+          "comment": "Full URL, e.g. https://host/api/mt5/macro-heatmap"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "ReadOnlyAPIToken",
+          "default": "\"\"",
+          "comment": "Optional read-only token (never logged)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "FetchIntervalSeconds",
+          "default": "120",
+          "comment": "Normal poll interval"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "RequestTimeoutMilliseconds",
+          "default": "5000",
+          "comment": "WebRequest timeout"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "StaleWarningHours",
+          "default": "12",
+          "comment": "AGING threshold (panel)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "DisableSignalsAfterHours",
+          "default": "36",
+          "comment": "STALE threshold (panel)"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "MaxResponseBytes",
+          "default": "262144",
+          "comment": "Reject oversized responses"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "MaxBackoffSeconds",
+          "default": "900",
+          "comment": "Cap for retry backoff"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "EnableBridgeLogging",
+          "default": "true",
+          "comment": "Print status transitions to Experts log"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "ShowBridgePanel",
+          "default": "true",
+          "comment": "Draw a small status panel / Comment"
+        }
+      ],
+      "line_count": 663,
+      "size_bytes": 23523,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_MacroBridge_EA.ex5"
+    },
+    {
+      "filename": "LPH_Open_Position_Pain_Risk_Dashboard_v4_4_ADAPTIVE.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL5/Experts/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "Show_Dashboard",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "RefreshSeconds",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "FullscreenDashboard",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "CleanBlankChartMode",
+          "default": "true",
+          "comment": "dark blank chart style for dashboard-only use"
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "AutoScaleInterface",
+          "default": "true",
+          "comment": "auto font/spacing based on chart size"
+        },
+        {
+          "section": "Display",
+          "type_name": "bool",
+          "name": "TwoColumnLayout",
+          "default": "true",
+          "comment": "left = positions, right = exposure summary"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "DashboardMargin",
+          "default": "18",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelPadding",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelCorner",
+          "default": "0",
+          "comment": "fallback only. 0 TL, 1 TR, 2 BL, 3 BR"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "15",
+          "comment": "fallback only"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "20",
+          "comment": "fallback only"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "LineSpacing",
+          "default": "16",
+          "comment": "fallback only"
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "FontSize",
+          "default": "9",
+          "comment": "fallback only"
+        },
+        {
+          "section": "Display",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Consolas\"",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "HeaderColor",
+          "default": "clrGold",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "NormalColor",
+          "default": "clrSilver",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "ProfitColor",
+          "default": "clrLimeGreen",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "LossColor",
+          "default": "clrTomato",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "WarningColor",
+          "default": "clrOrange",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "DangerColor",
+          "default": "clrRed",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "PanelBGColor",
+          "default": "C'8",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "PanelBorderColor",
+          "default": "C'45",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "CardBGColor",
+          "default": "C'14",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "color",
+          "name": "AccentColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "TopPositionsToShow",
+          "default": "10",
+          "comment": ""
+        },
+        {
+          "section": "Display",
+          "type_name": "int",
+          "name": "TopSymbolsToShow",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "Filters",
+          "type_name": "bool",
+          "name": "IncludeOnlyCurrentSymbol",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Filters",
+          "type_name": "int",
+          "name": "MagicNumberFilter",
+          "default": "-1",
+          "comment": "-1 = all magic numbers"
+        },
+        {
+          "section": "Filters",
+          "type_name": "bool",
+          "name": "IncludeBuyPositions",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Filters",
+          "type_name": "bool",
+          "name": "IncludeSellPositions",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volatility / Atr",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "ATR_Timeframe",
+          "default": "PERIOD_H1",
+          "comment": ""
+        },
+        {
+          "section": "Volatility / Atr",
+          "type_name": "int",
+          "name": "ATR_Period",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Volatility / Atr",
+          "type_name": "bool",
+          "name": "GoldPipIsTenPoints",
+          "default": "false",
+          "comment": "false: auto-detect XAU/metals from digits. true: force pip = 10 points."
+        },
+        {
+          "section": "Volatility / Atr",
+          "type_name": "bool",
+          "name": "UseATRDistanceInPainScore",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "Weight_LossPct",
+          "default": "45.0",
+          "comment": "floating loss as % of equity"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "Weight_ATRDistance",
+          "default": "25.0",
+          "comment": "adverse move versus ATR"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "Weight_Volatility",
+          "default": "15.0",
+          "comment": "ATR % of price"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "Weight_LotExposure",
+          "default": "15.0",
+          "comment": "lots exposure"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "LossPctMultiplier",
+          "default": "25.0",
+          "comment": "4% floating loss = 100 loss score"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "ATRDistanceMultiplier",
+          "default": "50.0",
+          "comment": "2 ATR adverse move = 100 ATR score"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "VolatilityPctMultiplier",
+          "default": "80.0",
+          "comment": "1.25% ATR/price = 100 vol score"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "MaxLotsForScore",
+          "default": "5.0",
+          "comment": "lots >= this = 100 lot score"
+        },
+        {
+          "section": "Pain Score Settings",
+          "type_name": "double",
+          "name": "FavorableMoveDiscount",
+          "default": "0.15",
+          "comment": "v4.4: multiplier on ATR/vol/lot components when price P/L >= 0"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "bool",
+          "name": "Show_Action_Column",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "CloseWorstPainLevel",
+          "default": "90.0",
+          "comment": "very high pain + loss"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "ReducePainLevel",
+          "default": "75.0",
+          "comment": "high pain + loss"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "HedgeWatchPainLevel",
+          "default": "65.0",
+          "comment": "risk rising, do not add blindly"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "HighATRDistance",
+          "default": "1.50",
+          "comment": "trade has moved 1.5 ATR or more"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "HighVolatilityPercent",
+          "default": "1.20",
+          "comment": "ATR/price percent considered volatile"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "MainDDSymbolPainLevel",
+          "default": "75.0",
+          "comment": "symbol-level DD driver threshold"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "HedgedExposureRatio",
+          "default": "0.30",
+          "comment": "net lots <= 30% gross lots = hedged/mixed"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "double",
+          "name": "SpreadSpikeMultiplier",
+          "default": "2.50",
+          "comment": "annotate action guidance if spread exceeds adaptive baseline by this multiple"
+        },
+        {
+          "section": "Recommended Action Guide",
+          "type_name": "int",
+          "name": "SpreadSpikeMinExtraPoints",
+          "default": "20",
+          "comment": "minimum extra points above baseline before spread-spike annotation"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "bool",
+          "name": "Show_Recovery_Guide",
+          "default": "true",
+          "comment": "shows hedge, SL/TP, and breakeven plan"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "HedgeTriggerPainLevel",
+          "default": "65.0",
+          "comment": "start hedge planning at/above this pain score"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "HedgeLotMultiplier",
+          "default": "1.00",
+          "comment": "1.00 = hedge full net/worst exposure, 0.50 = half hedge"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "ReducePercentSuggestion",
+          "default": "50.0",
+          "comment": "DEPRECATED v4.4: kept for saved input sets"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "MinReducePercent",
+          "default": "15.0",
+          "comment": "v4.4: smallest reduction ever suggested"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "MaxReducePercent",
+          "default": "75.0",
+          "comment": "v4.4: largest reduction ever suggested"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "ReduceScalePerPainPoint",
+          "default": "1.50",
+          "comment": "v4.4: % added per pain point above ReducePainLevel"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "ReduceDepositMarginBuffer",
+          "default": "20.0",
+          "comment": "v4.4: safety cushion (%) added on top of bare hedge margin requirement"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "HedgeSL_ATR_Multiple",
+          "default": "0.75",
+          "comment": "ATR-based hedge stop guide"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "HedgeTP_ATR_Multiple",
+          "default": "1.00",
+          "comment": "ATR-based hedge target guide"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "double",
+          "name": "CurrentGuardSL_ATR_Multiple",
+          "default": "0.50",
+          "comment": "emergency guard level for worst open trade"
+        },
+        {
+          "section": "Hedge / Recovery Guide",
+          "type_name": "bool",
+          "name": "PreferSameSymbolHedge",
+          "default": "true",
+          "comment": "same-symbol hedge is usually the cleanest MT5 hedge"
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EnableAlerts",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "double",
+          "name": "PainAlertLevel",
+          "default": "75.0",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "double",
+          "name": "PositionLossAlertMoney",
+          "default": "0.0",
+          "comment": "0 = disabled"
+        },
+        {
+          "section": "Alerts",
+          "type_name": "double",
+          "name": "SymbolLossAlertMoney",
+          "default": "0.0",
+          "comment": "0 = disabled"
+        },
+        {
+          "section": "Alerts",
+          "type_name": "int",
+          "name": "AlertCooldownMinutes",
+          "default": "15",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "PopupAlert",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "PushNotification",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "EmailAlert",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Alerts",
+          "type_name": "bool",
+          "name": "PrintToExperts",
+          "default": "true",
+          "comment": ""
+        }
+      ],
+      "line_count": 1567,
+      "size_bytes": 53197,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Open_Position_Pain_Risk_Dashboard_v4_4_ADAPTIVE.ex5"
+    },
+    {
+      "filename": "LPH_TradeManager_Panel.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor",
+      "classification": "Expert Advisor (Active Order / Trade Protection Utility)",
+      "install_folder": "MQL5/Experts/",
+      "version": "1.10",
+      "descriptions": [],
+      "includes": [
+        "Trade\\Trade.mqh"
+      ],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": true,
+      "trade_functions_found": [
+        "OrderDelete",
+        "PositionClose",
+        "PositionModify",
+        "CTrade"
+      ],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "bool",
+          "name": "InpAllowTrading",
+          "default": "true",
+          "comment": "Master switch for modify/close actions"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "bool",
+          "name": "InpCurrentSymbolOnly",
+          "default": "true",
+          "comment": "Restrict actions to chart symbol"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "int",
+          "name": "InpMagicFilter",
+          "default": "-1",
+          "comment": "-1 = all magics, else only this magic"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "int",
+          "name": "InpSlippagePoints",
+          "default": "30",
+          "comment": "Slippage for close ops (points)"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "double",
+          "name": "InpMaxSpreadPoints",
+          "default": "50",
+          "comment": "Reject close/modify if spread wider (0=off)"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "int",
+          "name": "InpDefaultSLPips",
+          "default": "200",
+          "comment": "Default SL pips in input box"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "int",
+          "name": "InpDefaultTPPips",
+          "default": "400",
+          "comment": "Default TP pips in input box"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "double",
+          "name": "InpPartialPercent",
+          "default": "50.0",
+          "comment": "Default partial close percent"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "double",
+          "name": "InpBEOffsetPips",
+          "default": "0.0",
+          "comment": "BE offset: + = lock profit, - = tighter SL"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "bool",
+          "name": "InpBECoverCosts",
+          "default": "true",
+          "comment": "Auto-add spread+commission to BE offset"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "10",
+          "comment": "Panel X offset"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "20",
+          "comment": "Panel Y offset"
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "color",
+          "name": "InpPanelBg",
+          "default": "C'25",
+          "comment": ""
+        },
+        {
+          "section": "Trade permission (kept for audit parity; panel cannot open trades)",
+          "type_name": "color",
+          "name": "InpTextColor",
+          "default": "clrWhite",
+          "comment": ""
+        }
+      ],
+      "line_count": 600,
+      "size_bytes": 23735,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_TradeManager_Panel.ex5"
+    },
+    {
+      "filename": "LPH_Weekend_Open_Pending.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor",
+      "classification": "Expert Advisor (Active Order / Trade Protection Utility)",
+      "install_folder": "MQL5/Experts/",
+      "version": "1.00",
+      "descriptions": [
+        "Places configurable WTI Buy Stop and Gold Sell Stop after market open."
+      ],
+      "includes": [
+        "Trade\\Trade.mqh"
+      ],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": true,
+      "trade_functions_found": [
+        "OrderDelete",
+        "CTrade"
+      ],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [
+        "XAUUSD"
+      ],
+      "inputs": [
+        {
+          "section": "General",
+          "type_name": "int",
+          "name": "DelayMinutesAfterOpen",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General",
+          "type_name": "int",
+          "name": "TimerIntervalSeconds",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "General",
+          "type_name": "int",
+          "name": "SlippagePoints",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General",
+          "type_name": "int",
+          "name": "PendingExpiryMinutes",
+          "default": "0",
+          "comment": "0 = Good Till Cancelled"
+        },
+        {
+          "section": "General",
+          "type_name": "bool",
+          "name": "RunEveryWeek",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General",
+          "type_name": "bool",
+          "name": "DeleteOldEAOrdersBeforeNewWeek",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General",
+          "type_name": "int",
+          "name": "MagicNumber",
+          "default": "7260712",
+          "comment": ""
+        },
+        {
+          "section": "General",
+          "type_name": "string",
+          "name": "OrderCommentPrefix",
+          "default": "\"LPH Weekend Open\"",
+          "comment": ""
+        },
+        {
+          "section": "WTI",
+          "type_name": "bool",
+          "name": "EnableWTI",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "WTI",
+          "type_name": "string",
+          "name": "WTISymbol",
+          "default": "\"USWTIzero\"",
+          "comment": ""
+        },
+        {
+          "section": "WTI",
+          "type_name": "double",
+          "name": "WTILots",
+          "default": "0.10",
+          "comment": ""
+        },
+        {
+          "section": "WTI",
+          "type_name": "bool",
+          "name": "WTIUseFixedEntry",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "WTI",
+          "type_name": "double",
+          "name": "WTIFixedBuyStopPrice",
+          "default": "0.0",
+          "comment": ""
+        },
+        {
+          "section": "WTI",
+          "type_name": "double",
+          "name": "WTIBuyStopOffsetPrice",
+          "default": "0.50",
+          "comment": "e.g. $0.50 above Ask"
+        },
+        {
+          "section": "WTI",
+          "type_name": "double",
+          "name": "WTIStopLossPrice",
+          "default": "0.0",
+          "comment": "0 = no SL"
+        },
+        {
+          "section": "WTI",
+          "type_name": "double",
+          "name": "WTITakeProfitPrice",
+          "default": "0.0",
+          "comment": "0 = no TP"
+        },
+        {
+          "section": "GOLD",
+          "type_name": "bool",
+          "name": "EnableGold",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "GOLD",
+          "type_name": "string",
+          "name": "GoldSymbol",
+          "default": "\"XAUUSD\"",
+          "comment": ""
+        },
+        {
+          "section": "GOLD",
+          "type_name": "double",
+          "name": "GoldLots",
+          "default": "0.10",
+          "comment": ""
+        },
+        {
+          "section": "GOLD",
+          "type_name": "bool",
+          "name": "GoldUseFixedEntry",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "GOLD",
+          "type_name": "double",
+          "name": "GoldFixedSellStopPrice",
+          "default": "0.0",
+          "comment": ""
+        },
+        {
+          "section": "GOLD",
+          "type_name": "double",
+          "name": "GoldSellStopOffsetPrice",
+          "default": "5.00",
+          "comment": "e.g. $5 below Bid"
+        },
+        {
+          "section": "GOLD",
+          "type_name": "double",
+          "name": "GoldStopLossPrice",
+          "default": "0.0",
+          "comment": "0 = no SL"
+        },
+        {
+          "section": "GOLD",
+          "type_name": "double",
+          "name": "GoldTakeProfitPrice",
+          "default": "0.0",
+          "comment": "0 = no TP"
+        }
+      ],
+      "line_count": 421,
+      "size_bytes": 13936,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Weekend_Open_Pending.ex5"
+    },
+    {
+      "filename": "PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL5/Experts/",
+      "version": "1.05",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [
+        "https://api.binance.com"
+      ],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "PAXGUSDT"
+      ],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "ApiBaseUrl",
+          "default": "\"https://api.binance.com\"",
+          "comment": "alternatives: https://data-api.binance.vision or https://api-gcp.binance.com"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "BinanceSymbol",
+          "default": "\"PAXGUSDT\"",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "DepthLimit",
+          "default": "1000",
+          "comment": "Binance supported: 5,10,20,50,100,500,1000,5000. Higher = farther walls"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "RefreshSeconds",
+          "default": "10",
+          "comment": "use slower refresh when DepthLimit is high"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "RequestTimeoutMs",
+          "default": "5000",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "ShowPanel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelX",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelY",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelWidth",
+          "default": "330",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "PanelHeight",
+          "default": "245",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "string",
+          "name": "FontName",
+          "default": "\"Arial\"",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "TitleSize",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "TextSize",
+          "default": "10",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "DrawPriceWalls",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "TopWallsPerSide",
+          "default": "3",
+          "comment": "draw top N bid and ask walls after filtering"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "DrawLargestOnly",
+          "default": "false",
+          "comment": "true = biggest bid + biggest ask only"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "AlwaysDrawLargestBidAsk",
+          "default": "true",
+          "comment": "force largest bid and largest ask to show even if % filter would hide one side"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "double",
+          "name": "MinimumWallQuantity",
+          "default": "0.0",
+          "comment": "0 = no absolute minimum filter"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "ShowOnlyMajorWalls",
+          "default": "true",
+          "comment": "true = hide small orders and show only the biggest walls"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "double",
+          "name": "MinWallPercentOfLargest",
+          "default": "40.0",
+          "comment": "draw only walls >= this % of the largest qty in the fetched book, except forced largest bid/ask"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLineStartBarsRight",
+          "default": "4",
+          "comment": "start farther right so candles stay clean"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLineEndBarsRight",
+          "default": "22",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLabelBarsRight",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLabelFontSize",
+          "default": "9",
+          "comment": ""
+        },
+        {
+          "section": "General Settings",
+          "type_name": "bool",
+          "name": "ScaleWallLineWidth",
+          "default": "false",
+          "comment": "false = all wall lines stay thin"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLineWidth",
+          "default": "1",
+          "comment": "recommended 1"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "MaxScaledWallLineWidth",
+          "default": "2",
+          "comment": "only used if ScaleWallLineWidth=true"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLabelOffsetPoints",
+          "default": "55",
+          "comment": "label below line by this many points"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "WallLabelStackStepPoints",
+          "default": "25",
+          "comment": "extra offset for #2/#3 labels"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "UseClusterMode",
+          "default": "true",
+          "comment": "combine nearby overlapping walls into one clean label"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "double",
+          "name": "ClusterDistancePoints",
+          "default": "150.0",
+          "comment": "walls within this point distance are grouped together"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "ShowClusterTotalVolume",
+          "default": "true",
+          "comment": "show combined quantity for clustered walls"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "ShowClusterPriceRange",
+          "default": "true",
+          "comment": "show min-max price range for clustered walls"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "double",
+          "name": "ChartShiftPercent",
+          "default": "32.0",
+          "comment": ""
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "AutoEnableChartShift",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "AutoScaleToShowFarWalls",
+          "default": "false",
+          "comment": "true = force chart scale to include far order-book walls"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "double",
+          "name": "AutoScalePaddingPercent",
+          "default": "5.0",
+          "comment": "padding around current price + farthest selected walls"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "RestoreAutoScaleOnRemove",
+          "default": "true",
+          "comment": "reset chart to auto scale when EA is removed"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "DrawFullHorizontalLines",
+          "default": "false",
+          "comment": "false = right-side segments only"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "DrawWallLinesBehindPrice",
+          "default": "true",
+          "comment": "lines behind candles/text"
+        },
+        {
+          "section": "Cluster Mode",
+          "type_name": "bool",
+          "name": "PrintDebug",
+          "default": "false",
+          "comment": ""
+        }
+      ],
+      "line_count": 910,
+      "size_bytes": 30929,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE.ex5"
+    },
+    {
+      "filename": "PAXG_Dashboard.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Expert Advisor Utility \u2014 Places NO Orders",
+      "install_folder": "MQL5/Experts/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [
+        "https://api.binance.com"
+      ],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [],
+      "supported_markets_mentioned": [
+        "PAXGUSDT"
+      ],
+      "inputs": [
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "LineColor",
+          "default": "clrGold",
+          "comment": "PAXG price line color"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "LineWidth",
+          "default": "1",
+          "comment": "Line thickness"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "ENUM_LINE_STYLE",
+          "name": "LineStyle",
+          "default": "STYLE_SOLID",
+          "comment": "Line style"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "color",
+          "name": "LabelColor",
+          "default": "clrGold",
+          "comment": "Label text color"
+        },
+        {
+          "section": "General Settings",
+          "type_name": "int",
+          "name": "LabelFontSize",
+          "default": "9",
+          "comment": "Label font size"
+        }
+      ],
+      "line_count": 136,
+      "size_bytes": 5336,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "PAXG_Dashboard.ex5"
+    }
+  ],
+  "presets": [
+    {
+      "filename": "LPH_MacroBridge_Default.set",
+      "param_count": 10,
+      "values": {
+        "MacroAPIUrl": "https://limitless-ph-heatmap.onrender.com/api/mt4/macro-heatmap",
+        "ReadOnlyAPIToken": "",
+        "FetchIntervalSeconds": "120",
+        "RequestTimeoutMilliseconds": "5000",
+        "StaleWarningHours": "12",
+        "DisableSignalsAfterHours": "36",
+        "MaxResponseBytes": "262144",
+        "MaxBackoffSeconds": "900",
+        "EnableBridgeLogging": "true",
+        "ShowBridgePanel": "true"
+      }
+    },
+    {
+      "filename": "LPH_v4_4_FX_Majors.set",
+      "param_count": 79,
+      "values": {
+        "Section_Display": "----- DISPLAY -----",
+        "Show_Dashboard": "1",
+        "RefreshSeconds": "5",
+        "FullscreenDashboard": "1",
+        "CleanBlankChartMode": "1",
+        "AutoScaleInterface": "1",
+        "TwoColumnLayout": "1",
+        "DashboardMargin": "18",
+        "PanelPadding": "14",
+        "PanelCorner": "0",
+        "PanelX": "15",
+        "PanelY": "20",
+        "LineSpacing": "16",
+        "FontSize": "9",
+        "FontName": "Consolas",
+        "HeaderColor": "55295",
+        "NormalColor": "12632256",
+        "ProfitColor": "3329330",
+        "LossColor": "4678655",
+        "WarningColor": "42495",
+        "DangerColor": "255",
+        "PanelBGColor": "920072",
+        "PanelBorderColor": "4273197",
+        "CardBGColor": "1577230",
+        "AccentColor": "15127040",
+        "TopPositionsToShow": "10",
+        "TopSymbolsToShow": "8",
+        "Section_Filter": "----- FILTERS -----",
+        "IncludeOnlyCurrentSymbol": "0",
+        "MagicNumberFilter": "-1",
+        "IncludeBuyPositions": "1",
+        "IncludeSellPositions": "1",
+        "Section_Volatility": "----- VOLATILITY / ATR -----",
+        "ATR_Timeframe": "60",
+        "ATR_Period": "14",
+        "GoldPipIsTenPoints": "0",
+        "UseATRDistanceInPainScore": "1",
+        "Section_Pain_Score": "----- PAIN SCORE SETTINGS -----",
+        "Weight_LossPct": "45.0",
+        "Weight_ATRDistance": "25.0",
+        "Weight_Volatility": "15.0",
+        "Weight_LotExposure": "15.0",
+        "LossPctMultiplier": "25.0",
+        "ATRDistanceMultiplier": "50.0",
+        "VolatilityPctMultiplier": "100.0",
+        "MaxLotsForScore": "5.0",
+        "FavorableMoveDiscount": "0.15",
+        "Section_Action_Guide": "----- RECOMMENDED ACTION GUIDE -----",
+        "Show_Action_Column": "1",
+        "CloseWorstPainLevel": "88.0",
+        "ReducePainLevel": "72.0",
+        "HedgeWatchPainLevel": "62.0",
+        "HighATRDistance": "1.30",
+        "HighVolatilityPercent": "0.85",
+        "MainDDSymbolPainLevel": "72.0",
+        "HedgedExposureRatio": "0.30",
+        "Section_Recovery_Guide": "----- HEDGE / RECOVERY GUIDE -----",
+        "Show_Recovery_Guide": "1",
+        "HedgeTriggerPainLevel": "62.0",
+        "HedgeLotMultiplier": "1.00",
+        "ReducePercentSuggestion": "50.0",
+        "MinReducePercent": "15.0",
+        "MaxReducePercent": "70.0",
+        "ReduceScalePerPainPoint": "1.50",
+        "ReduceDepositMarginBuffer": "20.0",
+        "HedgeSL_ATR_Multiple": "0.65",
+        "HedgeTP_ATR_Multiple": "1.00",
+        "CurrentGuardSL_ATR_Multiple": "0.45",
+        "PreferSameSymbolHedge": "1",
+        "Section_Alerts": "----- ALERTS -----",
+        "EnableAlerts": "1",
+        "PainAlertLevel": "72.0",
+        "PositionLossAlertMoney": "0.0",
+        "SymbolLossAlertMoney": "0.0",
+        "AlertCooldownMinutes": "15",
+        "PopupAlert": "1",
+        "PushNotification": "0",
+        "EmailAlert": "0",
+        "PrintToExperts": "1"
+      }
+    },
+    {
+      "filename": "LPH_v4_4_XAUUSD_Gold.set",
+      "param_count": 79,
+      "values": {
+        "Section_Display": "----- DISPLAY -----",
+        "Show_Dashboard": "1",
+        "RefreshSeconds": "3",
+        "FullscreenDashboard": "1",
+        "CleanBlankChartMode": "1",
+        "AutoScaleInterface": "1",
+        "TwoColumnLayout": "1",
+        "DashboardMargin": "18",
+        "PanelPadding": "14",
+        "PanelCorner": "0",
+        "PanelX": "15",
+        "PanelY": "20",
+        "LineSpacing": "16",
+        "FontSize": "9",
+        "FontName": "Consolas",
+        "HeaderColor": "55295",
+        "NormalColor": "12632256",
+        "ProfitColor": "3329330",
+        "LossColor": "4678655",
+        "WarningColor": "42495",
+        "DangerColor": "255",
+        "PanelBGColor": "920072",
+        "PanelBorderColor": "4273197",
+        "CardBGColor": "1577230",
+        "AccentColor": "15127040",
+        "TopPositionsToShow": "10",
+        "TopSymbolsToShow": "8",
+        "Section_Filter": "----- FILTERS -----",
+        "IncludeOnlyCurrentSymbol": "0",
+        "MagicNumberFilter": "-1",
+        "IncludeBuyPositions": "1",
+        "IncludeSellPositions": "1",
+        "Section_Volatility": "----- VOLATILITY / ATR -----",
+        "ATR_Timeframe": "60",
+        "ATR_Period": "14",
+        "GoldPipIsTenPoints": "0",
+        "UseATRDistanceInPainScore": "1",
+        "Section_Pain_Score": "----- PAIN SCORE SETTINGS -----",
+        "Weight_LossPct": "50.0",
+        "Weight_ATRDistance": "20.0",
+        "Weight_Volatility": "15.0",
+        "Weight_LotExposure": "15.0",
+        "LossPctMultiplier": "20.0",
+        "ATRDistanceMultiplier": "40.0",
+        "VolatilityPctMultiplier": "60.0",
+        "MaxLotsForScore": "3.0",
+        "FavorableMoveDiscount": "0.10",
+        "Section_Action_Guide": "----- RECOMMENDED ACTION GUIDE -----",
+        "Show_Action_Column": "1",
+        "CloseWorstPainLevel": "92.0",
+        "ReducePainLevel": "78.0",
+        "HedgeWatchPainLevel": "68.0",
+        "HighATRDistance": "2.00",
+        "HighVolatilityPercent": "1.80",
+        "MainDDSymbolPainLevel": "78.0",
+        "HedgedExposureRatio": "0.30",
+        "Section_Recovery_Guide": "----- HEDGE / RECOVERY GUIDE -----",
+        "Show_Recovery_Guide": "1",
+        "HedgeTriggerPainLevel": "70.0",
+        "HedgeLotMultiplier": "1.00",
+        "ReducePercentSuggestion": "50.0",
+        "MinReducePercent": "20.0",
+        "MaxReducePercent": "80.0",
+        "ReduceScalePerPainPoint": "2.00",
+        "ReduceDepositMarginBuffer": "25.0",
+        "HedgeSL_ATR_Multiple": "1.10",
+        "HedgeTP_ATR_Multiple": "1.60",
+        "CurrentGuardSL_ATR_Multiple": "0.85",
+        "PreferSameSymbolHedge": "1",
+        "Section_Alerts": "----- ALERTS -----",
+        "EnableAlerts": "1",
+        "PainAlertLevel": "78.0",
+        "PositionLossAlertMoney": "0.0",
+        "SymbolLossAlertMoney": "0.0",
+        "AlertCooldownMinutes": "10",
+        "PopupAlert": "1",
+        "PushNotification": "0",
+        "EmailAlert": "0",
+        "PrintToExperts": "1"
+      }
+    },
+    {
+      "filename": "PAXG-Binance orderbook price walls.set",
+      "param_count": 42,
+      "values": {
+        "ApiBaseUrl": "https://api.binance.com",
+        "BinanceSymbol": "PAXGUSDT",
+        "DepthLimit": "2000",
+        "RefreshSeconds": "20",
+        "RequestTimeoutMs": "5000",
+        "ShowPanel": "true",
+        "PanelX": "1270",
+        "PanelY": "15",
+        "PanelWidth": "320",
+        "PanelHeight": "230",
+        "FontName": "Arial",
+        "TitleSize": "11",
+        "TextSize": "10",
+        "DrawPriceWalls": "true",
+        "TopWallsPerSide": "4",
+        "DrawLargestOnly": "false",
+        "AlwaysDrawLargestBidAsk": "true",
+        "MinimumWallQuantity": "0.0",
+        "ShowOnlyMajorWalls": "true",
+        "MinWallPercentOfLargest": "30.0",
+        "WallLineStartBarsRight": "2",
+        "WallLineEndBarsRight": "9",
+        "WallLabelBarsRight": "9",
+        "WallLabelFontSize": "9",
+        "ScaleWallLineWidth": "false",
+        "WallLineWidth": "1",
+        "MaxScaledWallLineWidth": "2",
+        "WallLabelOffsetPoints": "55",
+        "WallLabelStackStepPoints": "30",
+        "Section_Cluster_Mode": "----- CLUSTER MODE -----",
+        "UseClusterMode": "true",
+        "ClusterDistancePoints": "200.0",
+        "ShowClusterTotalVolume": "true",
+        "ShowClusterPriceRange": "true",
+        "ChartShiftPercent": "35.0",
+        "AutoEnableChartShift": "true",
+        "AutoScaleToShowFarWalls": "false",
+        "AutoScalePaddingPercent": "5.0",
+        "RestoreAutoScaleOnRemove": "true",
+        "DrawFullHorizontalLines": "false",
+        "DrawWallLinesBehindPrice": "true",
+        "PrintDebug": "false"
+      }
+    }
+  ],
+  "templates": [],
+  "archive_path": "files/LPH_MT5_Analysis_and_Risk_Utilities.zip",
+  "fileUrl": "https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/files/LPH_MT5_Analysis_and_Risk_Utilities.zip",
+  "fileSize": "ZIP \u2022 578 KB",
+  "updated": "Nov 2026",
+  "screenshots": [
+    {
+      "path": "assets/screenshots/lph-mt5-tools/pain_risk_dashboard_fullscreen.jpg",
+      "caption": "LPH Open Positions Pain Risk Dashboard fullscreen layout showing per-ticket pain scores and symbol exposure triage.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-mt5-tools/manual_tradability_usdchf.png",
+      "caption": "Tradability state filter companion output (`ORDERLY / CAUTION / CHAOTIC`) paired with MT5 account risk workflow.",
+      "kind": "chart_screenshot"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "lph-extension-probability-map",
+  "title": "LPH Canonical Probability Suite (MT4 v4.31 / MT5 v4.31)",
+  "platform": "MT4 / MT5",
+  "version": "v4.31",
+  "places_orders_in_code": false,
+  "sources": [
+    {
+      "file": "01_source_lph-extension-probability-map.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "01_source_lph-extension-probability-map_illustrated.pdf",
+      "mime_type": "application/pdf"
+    },
+    {
+      "file": "install_quickstart.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "screenshots/canonical_probability_suite_xauusd_d1.png",
+      "caption": "LPH Canonical Probability Suite on XAUUSD D1 showing EXT VERDICT, Volume Pace 1.06x, Pullback Map (Clean Revert vs Base Deep), and plotted EXT ATR target levels.",
+      "mime_type": "image/png"
+    },
+    {
+      "file": "screenshots/pullback_zone_xauusd_m30.jpg",
+      "caption": "XAUUSDzero M30 reaction inside Zone 1 (1.5x ATR) after Trigger (0.5x ATR), with historical Zone 2 Avg Deep and Stop Loss context.",
+      "mime_type": "image/jpeg"
+    },
+    {
+      "file": "screenshots/probability_suite_nas100_h4.png",
+      "caption": "NAS100 H4 Quant & Probability Suite overlay displaying DEEP PATH zone boundaries and risk-to-reward reference levels.",
+      "mime_type": "image/png"
+    }
+  ],
+  "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+  "download_zip": "lph-extension-probability-map_notebooklm_package.zip"
+}

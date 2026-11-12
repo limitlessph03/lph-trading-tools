@@ -3,19 +3,12 @@
 //| Big 1-day candle run -> probability of further extension.       |
 //| Multi-bar lookback (Yesterday D1 / Today D1) + Volume Engine.   |
 //|                                                                  |
-//| Two modes:                                                        |
-//|  1) LIVE: attach to any chart of the symbol; shows a HUD panel   |
-//|     with trader VERDICT, key probabilities, volume profile,      |
-//|     volume-boosted continuation odds, and decay curve.           |
-//|  2) RESEARCH: run in the Strategy Tester (D1, any model) and it  |
-//|     writes a full Markdown report with volume breakdown tables   |
-//|     and per-event log to MQL4\Files\Research.                    |
-//|                                                                  |
-//| Limitless PH Alpha Gold Quant Suite (v1.20)                     |
+//| UI Patch v1.21 – crash-safe object handling on chart move       |
+//| Limitless PH Alpha Gold Quant Suite (v1.21)                     |
 //+------------------------------------------------------------------+
 #property copyright "Limitless PH Trading Academy"
 #property link      "https://limitlessphtraining.com"
-#property version   "1.20"
+#property version   "1.21"
 #property strict
 #property description "Big daily candle -> extension probability map (D1 statistics)."
 #property description "Features multi-bar lookback context and historical volume expansion engine."
@@ -76,6 +69,9 @@ int      g_volHit[MAXVOLIDX][MAXW][MAXLVL];
 int      g_volClsUp[MAXVOLIDX][MAXW];
 double   g_volAvgExt[MAXVOLIDX][MAXW];
 double   g_sumVolRatio[MAXBUCK][2];
+
+// LPH_PANEL_TOGGLE_PATCH_V1 - visual panel state only; trading/calculation state is untouched.
+bool gLphPanelMinimized=false;
 
 int VolIdx(const int b, const int d, const int t)
   {
@@ -501,44 +497,59 @@ string ReportFileName()
 //+------------------------------------------------------------------+
 //| HUD panel graphics                                               |
 //+------------------------------------------------------------------+
+//--- PATCH v1.21: safe object delete – iterate backwards by name
+//    Avoids access violation when chart window is moved/detached mid-loop
 void ObjDelAll()
   {
-   for(int i = ObjectsTotal(0, -1, -1) - 1; i >= 0; i--)
+   int total = ObjectsTotal(0, 0, -1);
+   for(int i = total - 1; i >= 0; i--)
      {
-      string nm = ObjectName(0, i);
-      if(StringFind(nm, g_prefix) == 0) ObjectDelete(0, nm);
+      string nm = ObjectName(0, i, 0, -1);
+      if(StringFind(nm, g_prefix) == 0)
+         ObjectDelete(0, nm);
      }
   }
 
+//--- PATCH v1.21: all property sets use ObjectSetInteger/Double/String
+//    Legacy ObjectSet() crashes MT4 on chart context switch.
+//    OBJPROP_BACK is always false for OBJ_LABEL and OBJ_RECTANGLE_LABEL.
 void HLabel(string name, int x, int y, string text, color clr, int fs, bool bold = false)
   {
    string id = g_prefix + name;
-   if(ObjectFind(0, id) < 0) ObjectCreate(0, id, OBJ_LABEL, 0, 0, 0);
-   ObjectSetInteger(0, id, OBJPROP_CORNER, InpPanelCorner);
-   ObjectSetInteger(0, id, OBJPROP_XDISTANCE, InpPanelX + x);
-   ObjectSetInteger(0, id, OBJPROP_YDISTANCE, InpPanelY + y);
-   ObjectSetInteger(0, id, OBJPROP_COLOR, clr);
-   ObjectSetInteger(0, id, OBJPROP_FONTSIZE, fs);
-   ObjectSetString(0, id, OBJPROP_FONT, bold ? "Segoe UI Semibold" : "Segoe UI");
-   ObjectSetString(0, id, OBJPROP_TEXT, text);
-   ObjectSetInteger(0, id, OBJPROP_BACK, false);
+   if(ObjectFind(0, id) < 0)
+     {
+      if(!ObjectCreate(0, id, OBJ_LABEL, 0, 0, 0)) return;
+     }
+   ObjectSetInteger(0, id, OBJPROP_CORNER,     InpPanelCorner);
+   ObjectSetInteger(0, id, OBJPROP_XDISTANCE,  InpPanelX + x);
+   ObjectSetInteger(0, id, OBJPROP_YDISTANCE,  InpPanelY + y);
+   ObjectSetInteger(0, id, OBJPROP_COLOR,      clr);
+   ObjectSetInteger(0, id, OBJPROP_FONTSIZE,   fs);
+   ObjectSetString (0, id, OBJPROP_FONT,       bold ? "Segoe UI Semibold" : "Segoe UI");
+   ObjectSetString (0, id, OBJPROP_TEXT,       text);
+   ObjectSetInteger(0, id, OBJPROP_BACK,       false);
    ObjectSetInteger(0, id, OBJPROP_SELECTABLE, false);
   }
 
+//--- PATCH v1.21: OBJ_RECTANGLE_LABEL OBJPROP_BACK must be false –
+//    setting it true causes an access violation in MT4 on chart move/detach
 void BgRect(string name, int x, int y, int w, int h, color bg, color border)
   {
    string id = g_prefix + name;
-   if(ObjectFind(0, id) < 0) ObjectCreate(0, id, OBJ_RECTANGLE_LABEL, 0, 0, 0);
-   ObjectSetInteger(0, id, OBJPROP_CORNER, InpPanelCorner);
-   ObjectSetInteger(0, id, OBJPROP_XDISTANCE, InpPanelX + x);
-   ObjectSetInteger(0, id, OBJPROP_YDISTANCE, InpPanelY + y);
-   ObjectSetInteger(0, id, OBJPROP_XSIZE, w);
-   ObjectSetInteger(0, id, OBJPROP_YSIZE, h);
-   ObjectSetInteger(0, id, OBJPROP_BGCOLOR, bg);
-   ObjectSetInteger(0, id, OBJPROP_BORDER_COLOR, border);
+   if(ObjectFind(0, id) < 0)
+     {
+      if(!ObjectCreate(0, id, OBJ_RECTANGLE_LABEL, 0, 0, 0)) return;
+     }
+   ObjectSetInteger(0, id, OBJPROP_CORNER,      InpPanelCorner);
+   ObjectSetInteger(0, id, OBJPROP_XDISTANCE,   InpPanelX + x);
+   ObjectSetInteger(0, id, OBJPROP_YDISTANCE,   InpPanelY + y);
+   ObjectSetInteger(0, id, OBJPROP_XSIZE,       w);
+   ObjectSetInteger(0, id, OBJPROP_YSIZE,       h);
+   ObjectSetInteger(0, id, OBJPROP_BGCOLOR,     bg);
+   ObjectSetInteger(0, id, OBJPROP_BORDER_COLOR,border);
    ObjectSetInteger(0, id, OBJPROP_BORDER_TYPE, BORDER_FLAT);
-   ObjectSetInteger(0, id, OBJPROP_BACK, true);
-   ObjectSetInteger(0, id, OBJPROP_SELECTABLE, false);
+   ObjectSetInteger(0, id, OBJPROP_BACK,        false);   // PATCH: must be false
+   ObjectSetInteger(0, id, OBJPROP_SELECTABLE,  false);
   }
 
 //+------------------------------------------------------------------+
@@ -740,12 +751,28 @@ void DrawPanelFull(const int b, const int dir, const bool isBig, const double mo
 
    HLabel("tgt", 12, 186, "Extension targets from close (" + DoubleToString(curATR, 2) + " ATR):",
           C'120,135,160', 8);
-   string t1 = DoubleToString(curCls + 0.5 * curATR, (int)Digits) + "  ";
-   string t2 = DoubleToString(curCls + 1.0 * curATR, (int)Digits) + "  ";
-   string t3 = DoubleToString(curCls + 1.5 * curATR, (int)Digits) + "  ";
-   string t4 = DoubleToString(curCls + 2.0 * curATR, (int)Digits);
-   HLabel("tgtv", 12, 202, "+0.5A " + t1 + "| +1.0A " + t2 + "| +1.5A " + t3 + "| +2.0A " + t4,
-          C'255,235,170', 8);
+
+   //--- PATCH v1.21 BUG FIX: DrawPanelFull was always using +curATR (UP direction)
+   //    for target labels even on DN candles. Now direction-aware.
+   string t1, t2, t3, t4;
+   if(dir == 0)
+     {
+      t1 = DoubleToString(curCls + 0.5 * curATR, (int)Digits) + "  ";
+      t2 = DoubleToString(curCls + 1.0 * curATR, (int)Digits) + "  ";
+      t3 = DoubleToString(curCls + 1.5 * curATR, (int)Digits) + "  ";
+      t4 = DoubleToString(curCls + 2.0 * curATR, (int)Digits);
+      HLabel("tgtv", 12, 202, "+0.5A " + t1 + "| +1.0A " + t2 + "| +1.5A " + t3 + "| +2.0A " + t4,
+             C'255,235,170', 8);
+     }
+   else
+     {
+      t1 = DoubleToString(curCls - 0.5 * curATR, (int)Digits) + "  ";
+      t2 = DoubleToString(curCls - 1.0 * curATR, (int)Digits) + "  ";
+      t3 = DoubleToString(curCls - 1.5 * curATR, (int)Digits) + "  ";
+      t4 = DoubleToString(curCls - 2.0 * curATR, (int)Digits);
+      HLabel("tgtv", 12, 202, "-0.5A " + t1 + "| -1.0A " + t2 + "| -1.5A " + t3 + "| -2.0A " + t4,
+             C'255,235,170', 8);
+     }
 
    HLabel("foot", 12, 245, "Big run = |move|>= " + DoubleToString(InpMinMoveATR, 2) + "A & range>= " +
           DoubleToString(InpMinRangeATR, 2) + "A | fwd " + IntegerToString(InpMaxFwdDays) + "d",
@@ -810,6 +837,8 @@ void StorePanelContext(const int n)
 //+------------------------------------------------------------------+
 void UpdatePanel()
   {
+   if(gLphPanelMinimized) { LphPanelDrawCompact(); return; }
+   LphPanelDeleteCompact(); LphPanelDrawExpandedToggle();
    if(!g_computed || g_nBars < 3) return;
 
    // 1. Determine active evaluation context (Today vs Yesterday)
@@ -889,7 +918,9 @@ void UpdatePanel()
    else
       DrawPanelFull(b, dir, isBig, moveATR, rangeATR, g_curATR, evalCls, intradayAbs, step, ctxTag, volRatio, activeEvalBar);
 
-   ChartRedraw();
+   // PATCH v1.21: ChartRedraw called AFTER all object mutations –
+   // calling it inside DrawPanel* while the chart is being moved crashes MT4
+   ChartRedraw(0);
   }
 
 //+------------------------------------------------------------------+
@@ -949,3 +980,73 @@ void OnTick()
    if(InpShowPanel) UpdatePanel();
   }
 //+------------------------------------------------------------------+
+
+// Non-destructive shared-style MINIMIZE / EXPAND controller.
+string LphPanelOwnerPrefix() { return g_prefix; }
+string LphPanelCompactPrefix() { return LphPanelOwnerPrefix()+"LPH_MINI_"; }
+void LphPanelDeleteCompact()
+{
+   string cp=LphPanelCompactPrefix();
+   ObjectDelete(0,cp+"BG"); ObjectDelete(0,cp+"STATUS"); ObjectDelete(0,cp+"EXPAND");
+}
+void LphPanelDeleteDetailObjects()
+{
+   string own=LphPanelOwnerPrefix(), cp=LphPanelCompactPrefix();
+   for(int i=ObjectsTotal(0,-1,-1)-1;i>=0;i--)
+   {
+      string n=ObjectName(0,i);
+      if(StringFind(n,own)!=0 || StringFind(n,cp)==0) continue;
+      int t=(int)ObjectGetInteger(0,n,OBJPROP_TYPE);
+      if(t==OBJ_LABEL || t==OBJ_RECTANGLE_LABEL || t==OBJ_EDIT || t==OBJ_BUTTON) ObjectDelete(0,n);
+   }
+}
+void LphPanelDrawCompact()
+{
+   LphPanelDeleteDetailObjects();
+   string cp=LphPanelCompactPrefix(), bg=cp+"BG", st=cp+"STATUS", bt=cp+"EXPAND";
+   ObjectDelete(0,cp+"MINIMIZE");
+   if(ObjectFind(0,bg)<0) ObjectCreate(0,bg,OBJ_RECTANGLE_LABEL,0,0,0);
+   ObjectSetInteger(0,bg,OBJPROP_CORNER,InpPanelCorner); ObjectSetInteger(0,bg,OBJPROP_XDISTANCE,InpPanelX); ObjectSetInteger(0,bg,OBJPROP_YDISTANCE,InpPanelY);
+   ObjectSetInteger(0,bg,OBJPROP_XSIZE,330); ObjectSetInteger(0,bg,OBJPROP_YSIZE,42); ObjectSetInteger(0,bg,OBJPROP_BGCOLOR,C'12,17,27'); ObjectSetInteger(0,bg,OBJPROP_COLOR,C'43,55,72'); ObjectSetInteger(0,bg,OBJPROP_SELECTABLE,false);
+   if(ObjectFind(0,st)<0) ObjectCreate(0,st,OBJ_LABEL,0,0,0);
+   ObjectSetInteger(0,st,OBJPROP_CORNER,InpPanelCorner); ObjectSetInteger(0,st,OBJPROP_XDISTANCE,InpPanelX+10); ObjectSetInteger(0,st,OBJPROP_YDISTANCE,InpPanelY+13); ObjectSetString(0,st,OBJPROP_TEXT,WindowExpertName()+"  |  MINIMIZED"); ObjectSetString(0,st,OBJPROP_FONT,"Arial Bold"); ObjectSetInteger(0,st,OBJPROP_FONTSIZE,9); ObjectSetInteger(0,st,OBJPROP_COLOR,C'220,230,242'); ObjectSetInteger(0,st,OBJPROP_SELECTABLE,false);
+   if(ObjectFind(0,bt)<0) ObjectCreate(0,bt,OBJ_BUTTON,0,0,0);
+   ObjectSetInteger(0,bt,OBJPROP_CORNER,InpPanelCorner); ObjectSetInteger(0,bt,OBJPROP_XDISTANCE,InpPanelX+236); ObjectSetInteger(0,bt,OBJPROP_YDISTANCE,InpPanelY+7); ObjectSetInteger(0,bt,OBJPROP_XSIZE,84); ObjectSetInteger(0,bt,OBJPROP_YSIZE,27); ObjectSetString(0,bt,OBJPROP_TEXT,"EXPAND"); ObjectSetInteger(0,bt,OBJPROP_BGCOLOR,C'35,48,68'); ObjectSetInteger(0,bt,OBJPROP_COLOR,clrWhite); ObjectSetInteger(0,bt,OBJPROP_FONTSIZE,8); ObjectSetInteger(0,bt,OBJPROP_SELECTABLE,true);
+   ChartRedraw();
+}
+bool LphPanelHandleToggle(const int id,const string name)
+{
+   if(id!=CHARTEVENT_OBJECT_CLICK) return false;
+   string cp=LphPanelCompactPrefix();
+   if(name==cp+"MINIMIZE")
+   {
+      ObjectSetInteger(0,name,OBJPROP_STATE,false);
+      gLphPanelMinimized=true;
+      LphPanelDrawCompact();
+      ChartRedraw();
+      return true;
+   }
+   if(name==cp+"EXPAND")
+   {
+      ObjectSetInteger(0,name,OBJPROP_STATE,false);
+      gLphPanelMinimized=false;
+      LphPanelDeleteCompact();
+      LphPanelDrawExpandedToggle();
+      ChartRedraw();
+      return true;
+   }
+   return false;
+}
+
+void OnChartEvent(const int id,const long &lparam,const double &dparam,const string &sparam)
+{
+   LphPanelHandleToggle(id,sparam);
+}
+
+void LphPanelDrawExpandedToggle()
+{
+   string n=LphPanelCompactPrefix()+"MINIMIZE";
+   ObjectDelete(0,LphPanelCompactPrefix()+"EXPAND");
+   if(ObjectFind(0,n)<0) ObjectCreate(0,n,OBJ_BUTTON,0,0,0);
+   ObjectSetInteger(0,n,OBJPROP_CORNER,InpPanelCorner); ObjectSetInteger(0,n,OBJPROP_XDISTANCE,InpPanelX+236); ObjectSetInteger(0,n,OBJPROP_YDISTANCE,InpPanelY+7); ObjectSetInteger(0,n,OBJPROP_XSIZE,84); ObjectSetInteger(0,n,OBJPROP_YSIZE,27); ObjectSetString(0,n,OBJPROP_TEXT,"MINIMIZE"); ObjectSetInteger(0,n,OBJPROP_BGCOLOR,C'35,48,68'); ObjectSetInteger(0,n,OBJPROP_COLOR,clrWhite); ObjectSetInteger(0,n,OBJPROP_FONTSIZE,8); ObjectSetInteger(0,n,OBJPROP_SELECTABLE,true);
+}

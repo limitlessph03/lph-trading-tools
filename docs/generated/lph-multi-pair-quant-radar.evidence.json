@@ -1,0 +1,516 @@
+{
+  "tool_id": "lph-multi-pair-quant-radar",
+  "name": "Multi-Pair Quant Radar v3.81 (MT4 & MT5)",
+  "version": "v3.81",
+  "platform": "MT4 / MT5",
+  "category": "standalone-guide",
+  "featured": false,
+  "install_folders": [
+    "MQL4/Indicators/",
+    "MQL5/Indicators/"
+  ],
+  "places_orders_in_code": false,
+  "requires_webrequest_urls": [],
+  "uses_file_common": false,
+  "custom_includes": [],
+  "all_includes": [],
+  "supported_timeframes": [
+    "D1",
+    "H1",
+    "H4",
+    "M1",
+    "M15",
+    "M30",
+    "M5",
+    "MN1",
+    "W1"
+  ],
+  "supported_markets": [
+    "AUDUSD",
+    "BTCUSD",
+    "EURUSD",
+    "GBPUSD",
+    "NAS100",
+    "NZDUSD",
+    "US30",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY",
+    "XAUUSD"
+  ],
+  "platform_parity_notes": [],
+  "extra_verified_notes": [
+    "Packaged cleanly as a standalone download (`files/LPH_MultiPair_Quant_Radar.zip`) and included inside the MT4 Complete Suite & MT5 Indicator Library bundles.",
+    "Read-only scanner \u2014 does not execute orders."
+  ],
+  "sources": [
+    {
+      "filename": "Multi-Pair_Quant_Radar_MT4_v3_81.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "3.81",
+      "descriptions": [
+        "MT4 port of Multi-Pair Quant Radar v3.81. Symbols must be in Market Watch."
+      ],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "XAUUSD",
+        "EURUSD",
+        "GBPUSD",
+        "USDJPY",
+        "USDCHF",
+        "USDCAD",
+        "AUDUSD",
+        "NZDUSD",
+        "US30",
+        "NAS100",
+        "BTCUSD"
+      ],
+      "inputs": [
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "string",
+          "name": "InpSymbolsList",
+          "default": "\"XAUUSD,EURUSD,GBPUSD,USDJPY,AUDUSD,USDCAD,USDCHF,NZDUSD,BTCUSD,US30,NAS100\"",
+          "comment": "1. Watchlist (comma-separated)"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpScanTF",
+          "default": "PERIOD_H4",
+          "comment": "Timeframe to scan (M15..MN1 values, e.g. PERIOD_H4)"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpTimerSeconds",
+          "default": "5",
+          "comment": "Refresh interval (seconds)"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "bool",
+          "name": "InpAutoResolveSymbols",
+          "default": "true",
+          "comment": "Auto-resolve broker suffix/prefix symbols (must be in Market Watch)"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpHistoryBars",
+          "default": "3000",
+          "comment": "History bars per symbol (min 500)"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpEMA8",
+          "default": "8",
+          "comment": "2. Strategy & filter settings"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpEMA20",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpEMA50",
+          "default": "50",
+          "comment": ""
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpATR",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "double",
+          "name": "InpDeepATR",
+          "default": "0.50",
+          "comment": "Deep trigger (x ATR below event)"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "double",
+          "name": "InpZone1ATR",
+          "default": "1.50",
+          "comment": "Zone 1 (x ATR below event)"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "double",
+          "name": "InpZone2ATR",
+          "default": "2.60",
+          "comment": "Zone 2 (x ATR below event)"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpSurvBars",
+          "default": "12",
+          "comment": "Survival lookahead bars"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpMaxEventAgeBars",
+          "default": "24",
+          "comment": "Max event age to display"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "bool",
+          "name": "InpUseSlopeFilter",
+          "default": "true",
+          "comment": "Filter by EMA50 slope"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "double",
+          "name": "InpMinSlopeATR",
+          "default": "0.05",
+          "comment": ""
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpMinSample",
+          "default": "30",
+          "comment": "Events needed before P(%) is reliable (else greyed, marked *)"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "bool",
+          "name": "InpAlertPopup",
+          "default": "true",
+          "comment": "3. Smart alerts"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "bool",
+          "name": "InpAlertPush",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "bool",
+          "name": "InpAlertSound",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpPanelCorner",
+          "default": "CORNER_LEFT_UPPER",
+          "comment": "4. Scanner dashboard UI"
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "35",
+          "comment": ""
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "int",
+          "name": "InpRowHeight",
+          "default": "22",
+          "comment": ""
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "color",
+          "name": "InpTriggerColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "Inputs (MT4 extern)",
+          "type_name": "color",
+          "name": "InpZoneColor",
+          "default": "C'255",
+          "comment": ""
+        }
+      ],
+      "line_count": 677,
+      "size_bytes": 25535,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "Multi-Pair_Quant_Radar_MT4_v3_81.ex4"
+    },
+    {
+      "filename": "Multi-Pair_Quant_Radar_MT5_v3_81.mq5",
+      "platform": "MT5",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL5/Indicators/",
+      "version": "3.81",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "H1",
+        "H4",
+        "D1"
+      ],
+      "supported_markets_mentioned": [
+        "XAUUSD",
+        "EURUSD",
+        "GBPUSD",
+        "USDJPY",
+        "USDCHF",
+        "USDCAD",
+        "AUDUSD",
+        "NZDUSD",
+        "US30",
+        "NAS100",
+        "BTCUSD"
+      ],
+      "inputs": [
+        {
+          "section": "Inputs",
+          "type_name": "string",
+          "name": "InpSymbolsList",
+          "default": "\"XAUUSD,EURUSD,GBPUSD,USDJPY,AUDUSD,USDCAD,USDCHF,NZDUSD,BTCUSD,US30,NAS100\"",
+          "comment": "Comma-separated Symbol List"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpScanTF",
+          "default": "PERIOD_H4",
+          "comment": "Timeframe to Scan (H4, D1, H1)"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpTimerSeconds",
+          "default": "5",
+          "comment": "Refresh Interval (Seconds)"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpAutoResolveSymbols",
+          "default": "true",
+          "comment": "Auto-resolve broker suffix/prefix symbols"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpHistoryBars",
+          "default": "3000",
+          "comment": "History bars per symbol (min 500) - small windows give meaningless %"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpEMA8",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpEMA20",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpEMA50",
+          "default": "50",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpATR",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDeepATR",
+          "default": "0.50",
+          "comment": "Deep Trigger (x ATR below event)"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpZone1ATR",
+          "default": "1.50",
+          "comment": "Zone 1 (x ATR below event)"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpZone2ATR",
+          "default": "2.60",
+          "comment": "Zone 2 (x ATR below event)"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpSurvBars",
+          "default": "12",
+          "comment": "Survival lookahead bars"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpMaxEventAgeBars",
+          "default": "24",
+          "comment": "Max event age to display"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpUseSlopeFilter",
+          "default": "true",
+          "comment": "Filter by EMA50 slope"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpMinSlopeATR",
+          "default": "0.05",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpMinSample",
+          "default": "30",
+          "comment": "Events needed before P(%) is treated as reliable (else greyed, marked *)"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpAlertPopup",
+          "default": "true",
+          "comment": "Desktop Popup Alert"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpAlertPush",
+          "default": "false",
+          "comment": "Push Notification to Mobile App"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpAlertSound",
+          "default": "true",
+          "comment": "Sound Audio Alert"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "ENUM_BASE_CORNER",
+          "name": "InpPanelCorner",
+          "default": "CORNER_LEFT_UPPER",
+          "comment": "Dashboard Corner"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "20",
+          "comment": "Dashboard X Offset (pixels)"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "35",
+          "comment": "Dashboard Y Offset (pixels)"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpRowHeight",
+          "default": "22",
+          "comment": "Table Row Height"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "color",
+          "name": "InpTriggerColor",
+          "default": "C'255",
+          "comment": "Trigger Color"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "color",
+          "name": "InpZoneColor",
+          "default": "C'255",
+          "comment": "Zone Color"
+        }
+      ],
+      "line_count": 627,
+      "size_bytes": 24464,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "Multi-Pair_Quant_Radar_MT5_v3_81.ex5"
+    }
+  ],
+  "presets": [],
+  "templates": [],
+  "archive_path": "files/LPH_MultiPair_Quant_Radar.zip",
+  "fileUrl": "https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/files/LPH_MultiPair_Quant_Radar.zip",
+  "fileSize": "ZIP \u2022 133 KB",
+  "updated": "Nov 2026",
+  "screenshots": [
+    {
+      "path": "assets/screenshots/lph-multi-pair-quant-radar/quant_radar_and_scanners.png",
+      "caption": "Multi-Pair Quant Radar top-left table showing MONITORING, DEEP PATH, IN VALUE ZONE, SHALLOW BOUNCE, P(CLEAN), P(DEEP), and Target Zones.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-multi-pair-quant-radar/quant_radar_h4_table.png",
+      "caption": "Multi-Pair Quant Radar paired with LPH MacroTechnical Multi-Scanner and LPH4 H4/D1 Multi-Scanner.",
+      "kind": "chart_screenshot"
+    }
+  ]
+}

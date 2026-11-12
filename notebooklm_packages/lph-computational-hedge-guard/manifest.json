@@ -1,0 +1,28 @@
+{
+  "id": "lph-computational-hedge-guard",
+  "title": "LPH Computational Hedge Guard (v1.00.2 RC)",
+  "platform": "MT4 / MT5",
+  "version": "v1.00.2 RC",
+  "places_orders_in_code": true,
+  "sources": [
+    {
+      "file": "01_source_lph-computational-hedge-guard.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "01_source_lph-computational-hedge-guard_illustrated.pdf",
+      "mime_type": "application/pdf"
+    },
+    {
+      "file": "install_quickstart.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "screenshots/hedge_guard_hero_banner.png",
+      "caption": "LPH Computational Hedge Guard architecture overview banner illustrating exposure monitoring, margin survival, and active safety gates.",
+      "mime_type": "image/png"
+    }
+  ],
+  "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+  "download_zip": "lph-computational-hedge-guard_notebooklm_package.zip"
+}

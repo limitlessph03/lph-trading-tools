@@ -1,0 +1,43 @@
+{
+  "id": "lph-macro-technical-multiscanner",
+  "title": "LPH Macro-Technical Multi-Scanner & Fade Context Suite",
+  "platform": "MT4 / MT5",
+  "version": "v1.20",
+  "places_orders_in_code": false,
+  "sources": [
+    {
+      "file": "01_source_lph-macro-technical-multiscanner.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "01_source_lph-macro-technical-multiscanner_illustrated.pdf",
+      "mime_type": "application/pdf"
+    },
+    {
+      "file": "install_quickstart.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "screenshots/macro_technical_fade_context_nzdjpy_h4.png",
+      "caption": "LPH Macro-Technical + Fade Context panel on NZDJPYzero H4 showing Macro Base/Quote differentials, D1/H4/H1/M15 gates, NY Fade Context, and BUY READY - FAILED BREAKDOWN.",
+      "mime_type": "image/png"
+    },
+    {
+      "file": "screenshots/multiscanner_quant_radar_lph4.png",
+      "caption": "Multi-panel workspace combining Multi-Pair Quant Radar, LPH4 H4/D1 Multi-Scanner (BUY READY / SELL READY), and LPH MacroTechnical Multi-Scanner.",
+      "mime_type": "image/png"
+    },
+    {
+      "file": "screenshots/macro_technical_alerts_cadjpy.png",
+      "caption": "Live MT4 Alert popup log alongside Fade Context panel showing 'DO NOT CHASE - H4 EXTENDED (3.90 ATR)' and ALL GREEN / ALL RED multi-pair gate alerts.",
+      "mime_type": "image/png"
+    },
+    {
+      "file": "screenshots/lph4_scanner_sell_ready_eurjpy.jpg",
+      "caption": "Close-up of LPH4 H4/D1 Multi-Scanner highlighting an active SELL READY row on EURJPYzero with entry and TP1/TP2 projection levels.",
+      "mime_type": "image/jpeg"
+    }
+  ],
+  "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+  "download_zip": "lph-macro-technical-multiscanner_notebooklm_package.zip"
+}

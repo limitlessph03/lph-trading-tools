@@ -1,0 +1,6629 @@
+{
+  "tool_id": "lph-institutional-zones",
+  "name": "LPH Institutional Zones",
+  "version": "v1.20 FINAL",
+  "platform": "MT4 / MT5",
+  "category": "featured",
+  "featured": true,
+  "install_folders": [
+    "MQL4/Indicators/",
+    "MQL5/Indicators/"
+  ],
+  "places_orders_in_code": false,
+  "requires_webrequest_urls": [],
+  "uses_file_common": false,
+  "custom_includes": [],
+  "all_includes": [],
+  "supported_timeframes": [
+    "D1",
+    "H1",
+    "H4",
+    "M1",
+    "M15",
+    "M30",
+    "M5",
+    "MN1",
+    "W1"
+  ],
+  "supported_markets": [
+    "US100",
+    "US30"
+  ],
+  "platform_parity_notes": [
+    "MT4 components: LPH_Institutional_Zones_Histogram.mq4 (unspecified), LPH_Institutional_Zones_MT4_v1.20_FINAL_VERIFIED.mq4 (1.20), LPH_Institutional_Zones_NoAlerts.mq4 (unspecified), LPH_Institutional_Zones_Preset_Dark_StaticProfile_Final.mq4 (1.10), LPH_Institutional_Zones_Preset_White_StaticProfile_Final.mq4 (unspecified); MT5 components: LPH_Institutional_Zones_Histogram.mq5 (unspecified), LPH_Institutional_Zones_MT5_v1.20_FINAL.mq5 (1.20), LPH_Institutional_Zones_Preset_Dark_StaticProfile_Final.mq5 (unspecified), LPH_Institutional_Zones_Preset_White_StaticProfile_Final.mq5 (unspecified)."
+  ],
+  "extra_verified_notes": [
+    "Both MT4 (v1.20_FINAL_VERIFIED) and MT5 (v1.20_FINAL) builds are custom Indicators \u2014 install under MQL4/Indicators or MQL5/Indicators.",
+    "Heavy composite profile lookbacks can increase initial load time on slow VPS instances; reduce lookback bars via presets on M5 charts."
+  ],
+  "sources": [
+    {
+      "filename": "LPH_Institutional_Zones_Histogram.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "US30",
+        "US100"
+      ],
+      "inputs": [
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVolumeProfiles",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawSupportResistance",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawEMA50",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpProjectionBars",
+          "default": "45",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpMaxBarsToScan",
+          "default": "1200",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelOffsetBars",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelFontSize",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawLabels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawDailyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyProfile",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfilePreset",
+          "default": "0",
+          "comment": "0 Custom, 1 FX_M30_Clean, 2 FX_M30_Volatile, 3 XAU_Indices_M30"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinMode",
+          "default": "0",
+          "comment": "0 Fixed, 1 Adaptive, 2 MultiResolution"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpDailyFallbackBars",
+          "default": "96",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpWeeklyFallbackBars",
+          "default": "320",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMonthlyFallbackBars",
+          "default": "1000",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBins",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinsFixed",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxHVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxLVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpHVNPercentOfPOC",
+          "default": "0.55",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpLVNPercentOfPOC",
+          "default": "0.35",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpPOCConsensusATR",
+          "default": "0.15",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCZone",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpShowVolumeHistogram",
+          "default": "false",
+          "comment": "draw real horizontal volume-profile bars from the left edge"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramMaxBars",
+          "default": "60",
+          "comment": "performance cap: max histogram bars drawn per profile (D/W/M)"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramWidthBars",
+          "default": "30",
+          "comment": "how many chart-bars wide the longest (POC) volume bar extends"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "color",
+          "name": "InpHistogramColorEdge",
+          "default": "C'18",
+          "comment": "light shade at thin (low-volume) edges"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "color",
+          "name": "InpHistogramColorPOC",
+          "default": "C'46",
+          "comment": "denser shade near POC (high volume)"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramFillWidth",
+          "default": "3",
+          "comment": "line thickness to make bars read as a filled profile (raise for more solid fill)"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCConfidenceLabel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpProfileDebug",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpSRCalculationTF",
+          "default": "PERIOD_H4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRLookbackBars",
+          "default": "650",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpPivotStrength",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMinTouches",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMaxSRZones",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpMergeATRMultiple",
+          "default": "0.32",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpZoneATRPadding",
+          "default": "0.07",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRExtendToCurrentOnly",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpDrawSRMidlines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRUseVolumeFilter",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRVolumeAverageBars",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinVolumeMultiplier",
+          "default": "1.10",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinScore",
+          "default": "6.00",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawCurvedVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpCurvedVWAPMaxTFMin",
+          "default": "60",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawDailyVWAPLevel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPBands",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "double",
+          "name": "InpVWAPBandStdev",
+          "default": "1.5",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpVWAPResetDaily",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpVWAPLevelCalcTF",
+          "default": "PERIOD_M5",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpVWAPLevelMaxBars",
+          "default": "1500",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawAsiaHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "string",
+          "name": "InpAsiaSession",
+          "default": "\"00:00-06:00\"",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPrevDayHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawFullPivotSet",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotShortLines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpPivotShortLineBars",
+          "default": "34",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpPivotSourceTF",
+          "default": "PERIOD_D1",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpHighLowShortLineBars",
+          "default": "42",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpEMA50Color",
+          "default": "C'150",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLineColor",
+          "default": "clrAqua",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLevelColor",
+          "default": "clrAqua",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyPOCColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyHVNColor",
+          "default": "C'28",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyLVNColor",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyPOCColor",
+          "default": "C'225",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyHVNColor",
+          "default": "C'92",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyLVNColor",
+          "default": "C'64",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyPOCColor",
+          "default": "C'40",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyHVNColor",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyLVNColor",
+          "default": "C'14",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpResistanceColor",
+          "default": "C'30",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpSupportColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPrevDayColor",
+          "default": "C'115",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpAsiaColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotResistanceColor",
+          "default": "C'125",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotSupportColor",
+          "default": "C'70",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpLabelColor",
+          "default": "C'155",
+          "comment": ""
+        }
+      ],
+      "line_count": 1871,
+      "size_bytes": 64316,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Institutional_Zones_Histogram.ex4"
+    },
+    {
+      "filename": "LPH_Institutional_Zones_Histogram.mq5",
+      "platform": "MT5",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL5/Indicators/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "US30",
+        "US100"
+      ],
+      "inputs": [
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVolumeProfiles",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawSupportResistance",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawEMA50",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpProjectionBars",
+          "default": "45",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpMaxBarsToScan",
+          "default": "1200",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelOffsetBars",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelFontSize",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawLabels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawDailyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyProfile",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfilePreset",
+          "default": "0",
+          "comment": "0 Custom, 1 FX_M30_Clean, 2 FX_M30_Volatile, 3 XAU_Indices_M30"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinMode",
+          "default": "0",
+          "comment": "0 Fixed, 1 Adaptive, 2 MultiResolution"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpDailyFallbackBars",
+          "default": "96",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpWeeklyFallbackBars",
+          "default": "320",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMonthlyFallbackBars",
+          "default": "1000",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBins",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinsFixed",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxHVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxLVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpHVNPercentOfPOC",
+          "default": "0.55",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpLVNPercentOfPOC",
+          "default": "0.35",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpPOCConsensusATR",
+          "default": "0.15",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCZone",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpShowVolumeHistogram",
+          "default": "false",
+          "comment": "draw real horizontal volume-profile bars from the left edge"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramMaxBars",
+          "default": "60",
+          "comment": "performance cap: max histogram bars drawn per profile (D/W/M)"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramWidthBars",
+          "default": "30",
+          "comment": "how many chart-bars wide the longest (POC) volume bar extends"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "color",
+          "name": "InpHistogramColorEdge",
+          "default": "C'18",
+          "comment": "light shade at thin (low-volume) edges"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "color",
+          "name": "InpHistogramColorPOC",
+          "default": "C'46",
+          "comment": "denser shade near POC (high volume)"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramFillWidth",
+          "default": "3",
+          "comment": "line thickness to make bars read as a filled profile (raise for more solid fill)"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCConfidenceLabel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpProfileDebug",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpSRCalculationTF",
+          "default": "PERIOD_H4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRLookbackBars",
+          "default": "650",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpPivotStrength",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMinTouches",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMaxSRZones",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpMergeATRMultiple",
+          "default": "0.32",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpZoneATRPadding",
+          "default": "0.07",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRExtendToCurrentOnly",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpDrawSRMidlines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRUseVolumeFilter",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRVolumeAverageBars",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinVolumeMultiplier",
+          "default": "1.10",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinScore",
+          "default": "6.00",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawCurvedVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpCurvedVWAPMaxTFMin",
+          "default": "60",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawDailyVWAPLevel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPBands",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "double",
+          "name": "InpVWAPBandStdev",
+          "default": "1.5",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpVWAPResetDaily",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpVWAPLevelCalcTF",
+          "default": "PERIOD_M5",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpVWAPLevelMaxBars",
+          "default": "1500",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawAsiaHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "string",
+          "name": "InpAsiaSession",
+          "default": "\"00:00-06:00\"",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPrevDayHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawFullPivotSet",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotShortLines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpPivotShortLineBars",
+          "default": "34",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpPivotSourceTF",
+          "default": "PERIOD_D1",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpHighLowShortLineBars",
+          "default": "42",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpEMA50Color",
+          "default": "C'150",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLineColor",
+          "default": "clrAqua",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLevelColor",
+          "default": "clrAqua",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyPOCColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyHVNColor",
+          "default": "C'28",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyLVNColor",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyPOCColor",
+          "default": "C'225",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyHVNColor",
+          "default": "C'92",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyLVNColor",
+          "default": "C'64",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyPOCColor",
+          "default": "C'40",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyHVNColor",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyLVNColor",
+          "default": "C'14",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpResistanceColor",
+          "default": "C'30",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpSupportColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPrevDayColor",
+          "default": "C'115",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpAsiaColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotResistanceColor",
+          "default": "C'125",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotSupportColor",
+          "default": "C'70",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpLabelColor",
+          "default": "C'155",
+          "comment": ""
+        }
+      ],
+      "line_count": 1995,
+      "size_bytes": 69849,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Institutional_Zones_Histogram.ex5"
+    },
+    {
+      "filename": "LPH_Institutional_Zones_MT4_v1.20_FINAL_VERIFIED.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "1.20",
+      "descriptions": [
+        "LPH Institutional Zones v1.20: static auto-adjusting VWAP High/Mid/Low, optional volume histogram, and range-distributed profile volume. Drawing-only; no trading functions."
+      ],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "US30",
+        "US100"
+      ],
+      "inputs": [
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVolumeProfiles",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawSupportResistance",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawEMA50",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpProjectionBars",
+          "default": "45",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpMaxBarsToScan",
+          "default": "1200",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelOffsetBars",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelFontSize",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawLabels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawDailyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyProfile",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfilePreset",
+          "default": "0",
+          "comment": "0 Custom, 1 FX_M30_Clean, 2 FX_M30_Volatile, 3 XAU_Indices_M30"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinMode",
+          "default": "0",
+          "comment": "0 Fixed, 1 Adaptive, 2 MultiResolution"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpDailyFallbackBars",
+          "default": "96",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpWeeklyFallbackBars",
+          "default": "320",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMonthlyFallbackBars",
+          "default": "1000",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBins",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinsFixed",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxHVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxLVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpHVNPercentOfPOC",
+          "default": "0.55",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpLVNPercentOfPOC",
+          "default": "0.35",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpPOCConsensusATR",
+          "default": "0.15",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCZone",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpShowVolumeHistogram",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramMaxBars",
+          "default": "60",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramWidthBars",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "color",
+          "name": "InpHistogramColorEdge",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "color",
+          "name": "InpHistogramColorPOC",
+          "default": "C'46",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramFillWidth",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCConfidenceLabel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpProfileDebug",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpSRCalculationTF",
+          "default": "PERIOD_H4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRLookbackBars",
+          "default": "650",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpPivotStrength",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMinTouches",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMaxSRZones",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpMergeATRMultiple",
+          "default": "0.32",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpZoneATRPadding",
+          "default": "0.07",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRExtendToCurrentOnly",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpDrawSRMidlines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRUseVolumeFilter",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRVolumeAverageBars",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinVolumeMultiplier",
+          "default": "1.10",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinScore",
+          "default": "6.00",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPHighMidLow",
+          "default": "true",
+          "comment": "auto-adjusting horizontal active-anchor values"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpVWAPDisplayMaxTFMin",
+          "default": "60",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpVWAPAnchorMode",
+          "default": "2",
+          "comment": "0=Daily, 1=Weekly, 2=Auto (<=M15 daily, M30/H1 weekly)"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpMergeSundayIntoMonday",
+          "default": "true",
+          "comment": "Sunday bars belong to the following Monday's day/week"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawDailyVWAPLevel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPBands",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "double",
+          "name": "InpVWAPBandStdev",
+          "default": "1.5",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpVWAPResetDaily",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpDailyVWAPCalcTF",
+          "default": "PERIOD_M5",
+          "comment": "Daily VWAP level source TF"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpDailyVWAPMaxBars",
+          "default": "400",
+          "comment": "Daily VWAP level scan bars"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpWeeklyVWAPCalcTF",
+          "default": "PERIOD_M15",
+          "comment": "Weekly VWAP level source TF"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpWeeklyVWAPMaxBars",
+          "default": "700",
+          "comment": "Weekly VWAP level scan bars"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpMonthlyVWAPCalcTF",
+          "default": "PERIOD_H1",
+          "comment": "Monthly VWAP level source TF"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpMonthlyVWAPMaxBars",
+          "default": "800",
+          "comment": "Monthly VWAP level scan bars"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpVWAPLevelCalcTF",
+          "default": "PERIOD_M5",
+          "comment": "DEPRECATED -> use per-window InpXxxVWAPCalcTF"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpVWAPLevelMaxBars",
+          "default": "1500",
+          "comment": "DEPRECATED -> use per-window InpXxxVWAPMaxBars"
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawAsiaHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "string",
+          "name": "InpAsiaSession",
+          "default": "\"00:00-06:00\"",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPrevDayHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawFullPivotSet",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotShortLines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpPivotShortLineBars",
+          "default": "34",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpPivotSourceTF",
+          "default": "PERIOD_D1",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpHighLowShortLineBars",
+          "default": "42",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpEMA50Color",
+          "default": "C'150",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLineColor",
+          "default": "clrAqua",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLevelColor",
+          "default": "clrAqua",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyPOCColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyHVNColor",
+          "default": "C'28",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyLVNColor",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyPOCColor",
+          "default": "C'225",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyHVNColor",
+          "default": "C'92",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyLVNColor",
+          "default": "C'64",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyPOCColor",
+          "default": "C'40",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyHVNColor",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyLVNColor",
+          "default": "C'14",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpResistanceColor",
+          "default": "C'30",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpSupportColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPrevDayColor",
+          "default": "C'115",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpAsiaColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotResistanceColor",
+          "default": "C'125",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotSupportColor",
+          "default": "C'70",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpLabelColor",
+          "default": "C'155",
+          "comment": ""
+        }
+      ],
+      "line_count": 1929,
+      "size_bytes": 68051,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Institutional_Zones_MT4_v1.20_FINAL_VERIFIED.ex4"
+    },
+    {
+      "filename": "LPH_Institutional_Zones_MT5_v1.20_FINAL.mq5",
+      "platform": "MT5",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL5/Indicators/",
+      "version": "1.20",
+      "descriptions": [
+        "LPH Institutional Zones v1.20: static auto-adjusting VWAP High/Mid/Low, optional volume histogram, and range-distributed profile volume. Drawing-only; no trading functions."
+      ],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "US30",
+        "US100"
+      ],
+      "inputs": [
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVolumeProfiles",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawSupportResistance",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawEMA50",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpProjectionBars",
+          "default": "45",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpMaxBarsToScan",
+          "default": "1200",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelOffsetBars",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelFontSize",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawLabels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawDailyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyProfile",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfilePreset",
+          "default": "0",
+          "comment": "0 Custom, 1 FX_M30_Clean, 2 FX_M30_Volatile, 3 XAU_Indices_M30"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinMode",
+          "default": "0",
+          "comment": "0 Fixed, 1 Adaptive, 2 MultiResolution"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpDailyFallbackBars",
+          "default": "96",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpWeeklyFallbackBars",
+          "default": "320",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMonthlyFallbackBars",
+          "default": "1000",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBins",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinsFixed",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxHVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxLVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpHVNPercentOfPOC",
+          "default": "0.55",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpLVNPercentOfPOC",
+          "default": "0.35",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpPOCConsensusATR",
+          "default": "0.15",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCZone",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpShowVolumeHistogram",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramMaxBars",
+          "default": "60",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramWidthBars",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "color",
+          "name": "InpHistogramColorEdge",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "color",
+          "name": "InpHistogramColorPOC",
+          "default": "C'46",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramFillWidth",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCConfidenceLabel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpProfileDebug",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpSRCalculationTF",
+          "default": "PERIOD_H4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRLookbackBars",
+          "default": "650",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpPivotStrength",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMinTouches",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMaxSRZones",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpMergeATRMultiple",
+          "default": "0.32",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpZoneATRPadding",
+          "default": "0.07",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRExtendToCurrentOnly",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpDrawSRMidlines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRUseVolumeFilter",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRVolumeAverageBars",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinVolumeMultiplier",
+          "default": "1.10",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinScore",
+          "default": "6.00",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPHighMidLow",
+          "default": "true",
+          "comment": "auto-adjusting horizontal active-anchor values"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpVWAPDisplayMaxTFMin",
+          "default": "60",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpVWAPAnchorMode",
+          "default": "2",
+          "comment": "0=Daily, 1=Weekly, 2=Auto (<=M15 daily, M30/H1 weekly)"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpMergeSundayIntoMonday",
+          "default": "true",
+          "comment": "Sunday bars belong to the following Monday's day/week"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawDailyVWAPLevel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPBands",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "double",
+          "name": "InpVWAPBandStdev",
+          "default": "1.5",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpVWAPResetDaily",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpDailyVWAPCalcTF",
+          "default": "PERIOD_M5",
+          "comment": "Daily VWAP level source TF"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpDailyVWAPMaxBars",
+          "default": "400",
+          "comment": "Daily VWAP level scan bars"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpWeeklyVWAPCalcTF",
+          "default": "PERIOD_M15",
+          "comment": "Weekly VWAP level source TF"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpWeeklyVWAPMaxBars",
+          "default": "700",
+          "comment": "Weekly VWAP level scan bars"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpMonthlyVWAPCalcTF",
+          "default": "PERIOD_H1",
+          "comment": "Monthly VWAP level source TF"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpMonthlyVWAPMaxBars",
+          "default": "800",
+          "comment": "Monthly VWAP level scan bars"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpVWAPLevelCalcTF",
+          "default": "PERIOD_M5",
+          "comment": "DEPRECATED -> use per-window InpXxxVWAPCalcTF"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpVWAPLevelMaxBars",
+          "default": "1500",
+          "comment": "DEPRECATED -> use per-window InpXxxVWAPMaxBars"
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawAsiaHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "string",
+          "name": "InpAsiaSession",
+          "default": "\"00:00-06:00\"",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPrevDayHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawFullPivotSet",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotShortLines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpPivotShortLineBars",
+          "default": "34",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpPivotSourceTF",
+          "default": "PERIOD_D1",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpHighLowShortLineBars",
+          "default": "42",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpEMA50Color",
+          "default": "C'150",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLineColor",
+          "default": "clrAqua",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLevelColor",
+          "default": "clrAqua",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyPOCColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyHVNColor",
+          "default": "C'28",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyLVNColor",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyPOCColor",
+          "default": "C'225",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyHVNColor",
+          "default": "C'92",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyLVNColor",
+          "default": "C'64",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyPOCColor",
+          "default": "C'40",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyHVNColor",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyLVNColor",
+          "default": "C'14",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpResistanceColor",
+          "default": "C'30",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpSupportColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPrevDayColor",
+          "default": "C'115",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpAsiaColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotResistanceColor",
+          "default": "C'125",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotSupportColor",
+          "default": "C'70",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpLabelColor",
+          "default": "C'155",
+          "comment": ""
+        }
+      ],
+      "line_count": 2078,
+      "size_bytes": 75204,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Institutional_Zones_MT5_v1.20_FINAL.ex5"
+    },
+    {
+      "filename": "LPH_Institutional_Zones_NoAlerts.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "D1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVolumeProfiles",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawSupportResistance",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawEMA50",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "10",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpProjectionBars",
+          "default": "80",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpMaxBarsToScan",
+          "default": "2500",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelOffsetBars",
+          "default": "6",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelFontSize",
+          "default": "7",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawDailyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpDailyFallbackBars",
+          "default": "96",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpWeeklyFallbackBars",
+          "default": "480",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMonthlyFallbackBars",
+          "default": "1500",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBins",
+          "default": "36",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxHVNZonesEach",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxLVNZonesEach",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpHVNPercentOfPOC",
+          "default": "0.55",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpLVNPercentOfPOC",
+          "default": "0.35",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRLookbackBars",
+          "default": "450",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpPivotStrength",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMinTouches",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMaxSRZones",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpMergeATRMultiple",
+          "default": "0.25",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpZoneATRPadding",
+          "default": "0.06",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawCurvedVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpCurvedVWAPMaxTFMin",
+          "default": "60",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "double",
+          "name": "InpVWAPBandStdev",
+          "default": "1.0",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpVWAPResetDaily",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawAsiaHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "string",
+          "name": "InpAsiaSession",
+          "default": "\"00:00-06:00\"",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPrevDayHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpPivotSourceTF",
+          "default": "PERIOD_D1",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpEMA50Color",
+          "default": "clrDarkGray",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLineColor",
+          "default": "clrLightSkyBlue",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLevelColor",
+          "default": "clrCadetBlue",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyPOCColor",
+          "default": "clrSteelBlue",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyPOCColor",
+          "default": "clrGoldenrod",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyPOCColor",
+          "default": "clrMediumOrchid",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpHVNColor",
+          "default": "clrLightSlateGray",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpLVNColor",
+          "default": "clrGainsboro",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpResistanceColor",
+          "default": "clrMistyRose",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpSupportColor",
+          "default": "clrHoneydew",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPrevDayColor",
+          "default": "clrSilver",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpAsiaColor",
+          "default": "clrDarkSeaGreen",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotColor",
+          "default": "clrSilver",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotResistanceColor",
+          "default": "clrLightCoral",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotSupportColor",
+          "default": "clrDarkSeaGreen",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpLabelColor",
+          "default": "clrDimGray",
+          "comment": ""
+        }
+      ],
+      "line_count": 937,
+      "size_bytes": 31469,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Institutional_Zones_NoAlerts.ex4"
+    },
+    {
+      "filename": "LPH_Institutional_Zones_Preset_Dark_StaticProfile_Final.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "1.10",
+      "descriptions": [
+        "LPH Institutional Zones (dark, static profile). v1.10: profile now range-distributes volume across each bar's high-low span (POC/HVN/LVN accuracy fix). Prefers real volume where the broker provides it; MT4 exposes real volume only for the chart TF, so this fixed-resolution profile scan uses tick volume by necessity (FX carries no real volume)."
+      ],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "US30",
+        "US100"
+      ],
+      "inputs": [
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVolumeProfiles",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawSupportResistance",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawEMA50",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpProjectionBars",
+          "default": "45",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpMaxBarsToScan",
+          "default": "1200",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelOffsetBars",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelFontSize",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawLabels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawDailyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyProfile",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfilePreset",
+          "default": "0",
+          "comment": "0 Custom, 1 FX_M30_Clean, 2 FX_M30_Volatile, 3 XAU_Indices_M30"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinMode",
+          "default": "0",
+          "comment": "0 Fixed, 1 Adaptive, 2 MultiResolution"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpDailyFallbackBars",
+          "default": "96",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpWeeklyFallbackBars",
+          "default": "320",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMonthlyFallbackBars",
+          "default": "1000",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBins",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinsFixed",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxHVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxLVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpHVNPercentOfPOC",
+          "default": "0.55",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpLVNPercentOfPOC",
+          "default": "0.35",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpPOCConsensusATR",
+          "default": "0.15",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCZone",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCConfidenceLabel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpProfileDebug",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpSRCalculationTF",
+          "default": "PERIOD_H4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRLookbackBars",
+          "default": "650",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpPivotStrength",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMinTouches",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMaxSRZones",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpMergeATRMultiple",
+          "default": "0.32",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpZoneATRPadding",
+          "default": "0.07",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRExtendToCurrentOnly",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpDrawSRMidlines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRUseVolumeFilter",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRVolumeAverageBars",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinVolumeMultiplier",
+          "default": "1.10",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinScore",
+          "default": "6.00",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawCurvedVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpCurvedVWAPMaxTFMin",
+          "default": "60",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpVWAPAnchorMode",
+          "default": "2",
+          "comment": "0=Daily, 1=Weekly, 2=Auto (<=M15 daily, M30/H1 weekly)"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpMergeSundayIntoMonday",
+          "default": "true",
+          "comment": "Sunday bars belong to the following Monday's day/week"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawDailyVWAPLevel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPBands",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "double",
+          "name": "InpVWAPBandStdev",
+          "default": "1.5",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpVWAPResetDaily",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpDailyVWAPCalcTF",
+          "default": "PERIOD_M5",
+          "comment": "Daily VWAP level source TF"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpDailyVWAPMaxBars",
+          "default": "400",
+          "comment": "Daily VWAP level scan bars"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpWeeklyVWAPCalcTF",
+          "default": "PERIOD_M15",
+          "comment": "Weekly VWAP level source TF"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpWeeklyVWAPMaxBars",
+          "default": "700",
+          "comment": "Weekly VWAP level scan bars"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpMonthlyVWAPCalcTF",
+          "default": "PERIOD_H1",
+          "comment": "Monthly VWAP level source TF"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpMonthlyVWAPMaxBars",
+          "default": "800",
+          "comment": "Monthly VWAP level scan bars"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpVWAPLevelCalcTF",
+          "default": "PERIOD_M5",
+          "comment": "DEPRECATED -> use per-window InpXxxVWAPCalcTF"
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpVWAPLevelMaxBars",
+          "default": "1500",
+          "comment": "DEPRECATED -> use per-window InpXxxVWAPMaxBars"
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawAsiaHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "string",
+          "name": "InpAsiaSession",
+          "default": "\"00:00-06:00\"",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPrevDayHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawFullPivotSet",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotShortLines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpPivotShortLineBars",
+          "default": "34",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpPivotSourceTF",
+          "default": "PERIOD_D1",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpHighLowShortLineBars",
+          "default": "42",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpEMA50Color",
+          "default": "C'150",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLineColor",
+          "default": "clrAqua",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLevelColor",
+          "default": "clrAqua",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyPOCColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyHVNColor",
+          "default": "C'28",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyLVNColor",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyPOCColor",
+          "default": "C'225",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyHVNColor",
+          "default": "C'92",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyLVNColor",
+          "default": "C'64",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyPOCColor",
+          "default": "C'40",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyHVNColor",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyLVNColor",
+          "default": "C'14",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpResistanceColor",
+          "default": "C'30",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpSupportColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPrevDayColor",
+          "default": "C'115",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpAsiaColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotResistanceColor",
+          "default": "C'125",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotSupportColor",
+          "default": "C'70",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpLabelColor",
+          "default": "C'155",
+          "comment": ""
+        }
+      ],
+      "line_count": 1876,
+      "size_bytes": 65445,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Institutional_Zones_Preset_Dark_StaticProfile_Final.ex4"
+    },
+    {
+      "filename": "LPH_Institutional_Zones_Preset_Dark_StaticProfile_Final.mq5",
+      "platform": "MT5",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL5/Indicators/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "US30",
+        "US100"
+      ],
+      "inputs": [
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVolumeProfiles",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawSupportResistance",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawEMA50",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpProjectionBars",
+          "default": "45",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpMaxBarsToScan",
+          "default": "1200",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelOffsetBars",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelFontSize",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawLabels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawDailyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyProfile",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfilePreset",
+          "default": "0",
+          "comment": "0 Custom, 1 FX_M30_Clean, 2 FX_M30_Volatile, 3 XAU_Indices_M30"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinMode",
+          "default": "0",
+          "comment": "0 Fixed, 1 Adaptive, 2 MultiResolution"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpDailyFallbackBars",
+          "default": "96",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpWeeklyFallbackBars",
+          "default": "320",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMonthlyFallbackBars",
+          "default": "1000",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBins",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinsFixed",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxHVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxLVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpHVNPercentOfPOC",
+          "default": "0.55",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpLVNPercentOfPOC",
+          "default": "0.35",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpPOCConsensusATR",
+          "default": "0.15",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCZone",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpShowVolumeHistogram",
+          "default": "false",
+          "comment": "draw real horizontal volume-profile bars from the left edge"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramMaxBars",
+          "default": "60",
+          "comment": "performance cap: max histogram bars drawn per profile (D/W/M)"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramWidthBars",
+          "default": "30",
+          "comment": "how many chart-bars wide the longest (POC) volume bar extends"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "color",
+          "name": "InpHistogramColorEdge",
+          "default": "C'18",
+          "comment": "light shade at thin (low-volume) edges"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "color",
+          "name": "InpHistogramColorPOC",
+          "default": "C'46",
+          "comment": "denser shade near POC (high volume)"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpHistogramFillWidth",
+          "default": "3",
+          "comment": "line thickness to make bars read as a filled profile (raise for more solid fill)"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCConfidenceLabel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpProfileDebug",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpSRCalculationTF",
+          "default": "PERIOD_H4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRLookbackBars",
+          "default": "650",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpPivotStrength",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMinTouches",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMaxSRZones",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpMergeATRMultiple",
+          "default": "0.32",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpZoneATRPadding",
+          "default": "0.07",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRExtendToCurrentOnly",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpDrawSRMidlines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRUseVolumeFilter",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRVolumeAverageBars",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinVolumeMultiplier",
+          "default": "1.10",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinScore",
+          "default": "6.00",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawCurvedVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpCurvedVWAPMaxTFMin",
+          "default": "60",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawDailyVWAPLevel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPBands",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "double",
+          "name": "InpVWAPBandStdev",
+          "default": "1.5",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpVWAPResetDaily",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpVWAPLevelCalcTF",
+          "default": "PERIOD_M5",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpVWAPLevelMaxBars",
+          "default": "1500",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawAsiaHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "string",
+          "name": "InpAsiaSession",
+          "default": "\"00:00-06:00\"",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPrevDayHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawFullPivotSet",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotShortLines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpPivotShortLineBars",
+          "default": "34",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpPivotSourceTF",
+          "default": "PERIOD_D1",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpHighLowShortLineBars",
+          "default": "42",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpEMA50Color",
+          "default": "C'150",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLineColor",
+          "default": "clrAqua",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLevelColor",
+          "default": "clrAqua",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyPOCColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyHVNColor",
+          "default": "C'28",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyLVNColor",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyPOCColor",
+          "default": "C'225",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyHVNColor",
+          "default": "C'92",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyLVNColor",
+          "default": "C'64",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyPOCColor",
+          "default": "C'40",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyHVNColor",
+          "default": "C'18",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyLVNColor",
+          "default": "C'14",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpResistanceColor",
+          "default": "C'30",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpSupportColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPrevDayColor",
+          "default": "C'115",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpAsiaColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotResistanceColor",
+          "default": "C'125",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotSupportColor",
+          "default": "C'70",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpLabelColor",
+          "default": "C'155",
+          "comment": ""
+        }
+      ],
+      "line_count": 1996,
+      "size_bytes": 69921,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Institutional_Zones_Preset_Dark_StaticProfile_Final.ex5"
+    },
+    {
+      "filename": "LPH_Institutional_Zones_Preset_White_StaticProfile_Final.mq4",
+      "platform": "MT4",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL4/Indicators/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "US30",
+        "US100"
+      ],
+      "inputs": [
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVolumeProfiles",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawSupportResistance",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawEMA50",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpProjectionBars",
+          "default": "45",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpMaxBarsToScan",
+          "default": "1200",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelOffsetBars",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelFontSize",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawLabels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawDailyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyProfile",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfilePreset",
+          "default": "0",
+          "comment": "0 Custom, 1 FX_M30_Clean, 2 FX_M30_Volatile, 3 XAU_Indices_M30"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinMode",
+          "default": "0",
+          "comment": "0 Fixed, 1 Adaptive, 2 MultiResolution"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpDailyFallbackBars",
+          "default": "96",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpWeeklyFallbackBars",
+          "default": "320",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMonthlyFallbackBars",
+          "default": "1000",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBins",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinsFixed",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxHVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxLVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpHVNPercentOfPOC",
+          "default": "0.55",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpLVNPercentOfPOC",
+          "default": "0.35",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpPOCConsensusATR",
+          "default": "0.15",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCZone",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCConfidenceLabel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpProfileDebug",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpSRCalculationTF",
+          "default": "PERIOD_H4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRLookbackBars",
+          "default": "650",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpPivotStrength",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMinTouches",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMaxSRZones",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpMergeATRMultiple",
+          "default": "0.32",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpZoneATRPadding",
+          "default": "0.07",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRExtendToCurrentOnly",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpDrawSRMidlines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRUseVolumeFilter",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRVolumeAverageBars",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinVolumeMultiplier",
+          "default": "1.10",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinScore",
+          "default": "6.00",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawCurvedVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpCurvedVWAPMaxTFMin",
+          "default": "60",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawDailyVWAPLevel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPBands",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "double",
+          "name": "InpVWAPBandStdev",
+          "default": "1.5",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpVWAPResetDaily",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpVWAPLevelCalcTF",
+          "default": "PERIOD_M5",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpVWAPLevelMaxBars",
+          "default": "1500",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawAsiaHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "string",
+          "name": "InpAsiaSession",
+          "default": "\"00:00-06:00\"",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPrevDayHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawFullPivotSet",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotShortLines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpPivotShortLineBars",
+          "default": "34",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpPivotSourceTF",
+          "default": "PERIOD_D1",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpHighLowShortLineBars",
+          "default": "42",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpEMA50Color",
+          "default": "C'90",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLineColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLevelColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyPOCColor",
+          "default": "C'30",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyHVNColor",
+          "default": "C'204",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyLVNColor",
+          "default": "C'224",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyPOCColor",
+          "default": "C'160",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyHVNColor",
+          "default": "C'248",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyLVNColor",
+          "default": "C'252",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyPOCColor",
+          "default": "C'20",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyHVNColor",
+          "default": "C'202",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyLVNColor",
+          "default": "C'224",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpResistanceColor",
+          "default": "C'224",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpSupportColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPrevDayColor",
+          "default": "C'135",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpAsiaColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotColor",
+          "default": "C'90",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotResistanceColor",
+          "default": "C'190",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotSupportColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpLabelColor",
+          "default": "C'80",
+          "comment": ""
+        }
+      ],
+      "line_count": 1793,
+      "size_bytes": 60789,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Institutional_Zones_Preset_White_StaticProfile_Final.ex4"
+    },
+    {
+      "filename": "LPH_Institutional_Zones_Preset_White_StaticProfile_Final.mq5",
+      "platform": "MT5",
+      "component_role": "Indicator",
+      "classification": "Custom Chart / Separate-Window Indicator (Non-Trading)",
+      "install_folder": "MQL5/Indicators/",
+      "version": "unspecified",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [],
+      "supported_timeframes_mentioned": [
+        "M1",
+        "M5",
+        "M15",
+        "M30",
+        "H1",
+        "H4",
+        "D1",
+        "W1",
+        "MN1"
+      ],
+      "supported_markets_mentioned": [
+        "US30",
+        "US100"
+      ],
+      "inputs": [
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVolumeProfiles",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawSupportResistance",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawEMA50",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpRefreshSeconds",
+          "default": "30",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpProjectionBars",
+          "default": "45",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpMaxBarsToScan",
+          "default": "1200",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelOffsetBars",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "int",
+          "name": "InpLineLabelFontSize",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "General / Performance",
+          "type_name": "bool",
+          "name": "InpDrawLabels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawDailyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyProfile",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyProfile",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfilePreset",
+          "default": "0",
+          "comment": "0 Custom, 1 FX_M30_Clean, 2 FX_M30_Volatile, 3 XAU_Indices_M30"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinMode",
+          "default": "0",
+          "comment": "0 Fixed, 1 Adaptive, 2 MultiResolution"
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpDailyFallbackBars",
+          "default": "96",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpWeeklyFallbackBars",
+          "default": "320",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMonthlyFallbackBars",
+          "default": "1000",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBins",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpProfileBinsFixed",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxHVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "int",
+          "name": "InpMaxLVNZonesEach",
+          "default": "1",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpHVNPercentOfPOC",
+          "default": "0.55",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpLVNPercentOfPOC",
+          "default": "0.35",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "double",
+          "name": "InpPOCConsensusATR",
+          "default": "0.15",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCZone",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpDrawPOCConfidenceLabel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Volume Profile Zones",
+          "type_name": "bool",
+          "name": "InpProfileDebug",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpSRCalculationTF",
+          "default": "PERIOD_H4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRLookbackBars",
+          "default": "650",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpPivotStrength",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMinTouches",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpMaxSRZones",
+          "default": "4",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpMergeATRMultiple",
+          "default": "0.32",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpZoneATRPadding",
+          "default": "0.07",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRExtendToCurrentOnly",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpDrawSRMidlines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "bool",
+          "name": "InpSRUseVolumeFilter",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "int",
+          "name": "InpSRVolumeAverageBars",
+          "default": "24",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinVolumeMultiplier",
+          "default": "1.10",
+          "comment": ""
+        },
+        {
+          "section": "Support / Resistance",
+          "type_name": "double",
+          "name": "InpSRMinScore",
+          "default": "6.00",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawCurvedVWAP",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpCurvedVWAPMaxTFMin",
+          "default": "60",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawDailyVWAPLevel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawWeeklyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawMonthlyVWAPLevel",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpDrawVWAPBands",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "double",
+          "name": "InpVWAPBandStdev",
+          "default": "1.5",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "bool",
+          "name": "InpVWAPResetDaily",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpVWAPLevelCalcTF",
+          "default": "PERIOD_M5",
+          "comment": ""
+        },
+        {
+          "section": "Vwap",
+          "type_name": "int",
+          "name": "InpVWAPLevelMaxBars",
+          "default": "1500",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawAsiaHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "string",
+          "name": "InpAsiaSession",
+          "default": "\"00:00-06:00\"",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPrevDayHighLow",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawFullPivotSet",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "bool",
+          "name": "InpDrawPivotShortLines",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpPivotShortLineBars",
+          "default": "34",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpPivotSourceTF",
+          "default": "PERIOD_D1",
+          "comment": ""
+        },
+        {
+          "section": "Session / Previous Day",
+          "type_name": "int",
+          "name": "InpHighLowShortLineBars",
+          "default": "42",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpEMA50Color",
+          "default": "C'90",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLineColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpVWAPLevelColor",
+          "default": "C'0",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyPOCColor",
+          "default": "C'30",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyHVNColor",
+          "default": "C'204",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpDailyLVNColor",
+          "default": "C'224",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyPOCColor",
+          "default": "C'160",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyHVNColor",
+          "default": "C'248",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpWeeklyLVNColor",
+          "default": "C'252",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyPOCColor",
+          "default": "C'20",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyHVNColor",
+          "default": "C'202",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpMonthlyLVNColor",
+          "default": "C'224",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpResistanceColor",
+          "default": "C'224",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpSupportColor",
+          "default": "C'255",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPrevDayColor",
+          "default": "C'135",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpAsiaColor",
+          "default": "C'95",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotColor",
+          "default": "C'90",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotResistanceColor",
+          "default": "C'190",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpPivotSupportColor",
+          "default": "C'80",
+          "comment": ""
+        },
+        {
+          "section": "Colors",
+          "type_name": "color",
+          "name": "InpLabelColor",
+          "default": "C'80",
+          "comment": ""
+        }
+      ],
+      "line_count": 1915,
+      "size_bytes": 66148,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_Institutional_Zones_Preset_White_StaticProfile_Final.ex5"
+    }
+  ],
+  "presets": [
+    {
+      "filename": "HIST_FX_MAJORS.set",
+      "param_count": 6,
+      "values": {
+        "InpShowVolumeHistogram": "1",
+        "InpHistogramMaxBars": "50",
+        "InpHistogramWidthBars": "25",
+        "InpHistogramColorEdge": "2891794",
+        "InpHistogramColorPOC": "8675374",
+        "InpHistogramFillWidth": "3"
+      }
+    },
+    {
+      "filename": "HIST_GOLD_XAUUSD.set",
+      "param_count": 93,
+      "values": {
+        "InpSectionGeneral": "===== General / Performance =====",
+        "InpDrawVolumeProfiles": "true",
+        "InpDrawSupportResistance": "true",
+        "InpDrawVWAP": "true",
+        "InpDrawEMA50": "false",
+        "InpRefreshSeconds": "30",
+        "InpProjectionBars": "45",
+        "InpMaxBarsToScan": "1200",
+        "InpLineLabelOffsetBars": "4",
+        "InpLineLabelFontSize": "8",
+        "InpDrawLabels": "true",
+        "InpSectionProfiles": "===== Volume Profile Zones =====",
+        "InpDrawDailyProfile": "true",
+        "InpDrawWeeklyProfile": "true",
+        "InpDrawMonthlyProfile": "false",
+        "InpProfilePreset": "0",
+        "InpProfileBinMode": "1",
+        "InpDailyFallbackBars": "96",
+        "InpWeeklyFallbackBars": "320",
+        "InpMonthlyFallbackBars": "1000",
+        "InpProfileBins": "24",
+        "InpProfileBinsFixed": "24",
+        "InpMaxHVNZonesEach": "1",
+        "InpMaxLVNZonesEach": "1",
+        "InpHVNPercentOfPOC": "0.55",
+        "InpLVNPercentOfPOC": "0.35",
+        "InpPOCConsensusATR": "0.15",
+        "InpDrawPOCZone": "true",
+        "InpShowVolumeHistogram": "true",
+        "InpHistogramMaxBars": "40",
+        "InpHistogramWidthBars": "5",
+        "InpHistogramColorEdge": "3942425",
+        "InpHistogramColorPOC": "11497030",
+        "InpHistogramFillWidth": "4",
+        "InpDrawPOCConfidenceLabel": "true",
+        "InpProfileDebug": "false",
+        "InpSectionSR": "===== Support / Resistance =====",
+        "InpSRCalculationTF": "240",
+        "InpSRLookbackBars": "650",
+        "InpPivotStrength": "5",
+        "InpMinTouches": "3",
+        "InpMaxSRZones": "4",
+        "InpMergeATRMultiple": "0.32",
+        "InpZoneATRPadding": "0.07",
+        "InpSRExtendToCurrentOnly": "true",
+        "InpDrawSRMidlines": "true",
+        "InpSRUseVolumeFilter": "true",
+        "InpSRVolumeAverageBars": "24",
+        "InpSRMinVolumeMultiplier": "1.1",
+        "InpSRMinScore": "6.0",
+        "InpSectionVWAP": "===== VWAP =====",
+        "InpDrawCurvedVWAP": "true",
+        "InpCurvedVWAPMaxTFMin": "60",
+        "InpDrawVWAPLevels": "true",
+        "InpDrawDailyVWAPLevel": "true",
+        "InpDrawWeeklyVWAPLevel": "false",
+        "InpDrawMonthlyVWAPLevel": "false",
+        "InpDrawVWAPBands": "false",
+        "InpVWAPBandStdev": "2.0",
+        "InpVWAPResetDaily": "true",
+        "InpVWAPLevelCalcTF": "5",
+        "InpVWAPLevelMaxBars": "1500",
+        "InpSectionKeyLevels": "===== Session / Previous Day =====",
+        "InpDrawAsiaHighLow": "true",
+        "InpAsiaSession": "00:00-06:00",
+        "InpDrawPrevDayHighLow": "true",
+        "InpDrawPivotLevels": "true",
+        "InpDrawFullPivotSet": "false",
+        "InpDrawPivotShortLines": "true",
+        "InpPivotShortLineBars": "34",
+        "InpPivotSourceTF": "1440",
+        "InpHighLowShortLineBars": "42",
+        "InpSectionColors": "===== Colors =====",
+        "InpEMA50Color": "9868950",
+        "InpVWAPLineColor": "16776960",
+        "InpVWAPLevelColor": "16776960",
+        "InpDailyPOCColor": "15443295",
+        "InpDailyHVNColor": "6438940",
+        "InpDailyLVNColor": "4729874",
+        "InpWeeklyPOCColor": "4629985",
+        "InpWeeklyHVNColor": "1194588",
+        "InpWeeklyLVNColor": "1059392",
+        "InpMonthlyPOCColor": "12500520",
+        "InpMonthlyHVNColor": "5657106",
+        "InpMonthlyLVNColor": "3946510",
+        "InpResistanceColor": "6896158",
+        "InpSupportColor": "2105439",
+        "InpPrevDayColor": "7566195",
+        "InpAsiaColor": "7238480",
+        "InpPivotColor": "9529680",
+        "InpPivotResistanceColor": "3618685",
+        "InpPivotSupportColor": "4618310",
+        "InpLabelColor": "10197915"
+      }
+    },
+    {
+      "filename": "HIST_GOLD_XAUUSD_WHITE_SUBTLE.set",
+      "param_count": 93,
+      "values": {
+        "InpSectionGeneral": "===== General / Performance =====",
+        "InpDrawVolumeProfiles": "true",
+        "InpDrawSupportResistance": "true",
+        "InpDrawVWAP": "true",
+        "InpDrawEMA50": "false",
+        "InpRefreshSeconds": "30",
+        "InpProjectionBars": "45",
+        "InpMaxBarsToScan": "1200",
+        "InpLineLabelOffsetBars": "4",
+        "InpLineLabelFontSize": "8",
+        "InpDrawLabels": "true",
+        "InpSectionProfiles": "===== Volume Profile Zones =====",
+        "InpDrawDailyProfile": "true",
+        "InpDrawWeeklyProfile": "true",
+        "InpDrawMonthlyProfile": "false",
+        "InpProfilePreset": "0",
+        "InpProfileBinMode": "1",
+        "InpDailyFallbackBars": "96",
+        "InpWeeklyFallbackBars": "320",
+        "InpMonthlyFallbackBars": "1000",
+        "InpProfileBins": "24",
+        "InpProfileBinsFixed": "24",
+        "InpMaxHVNZonesEach": "1",
+        "InpMaxLVNZonesEach": "1",
+        "InpHVNPercentOfPOC": "0.55",
+        "InpLVNPercentOfPOC": "0.35",
+        "InpPOCConsensusATR": "0.15",
+        "InpDrawPOCZone": "true",
+        "InpShowVolumeHistogram": "true",
+        "InpHistogramMaxBars": "30",
+        "InpHistogramWidthBars": "5",
+        "InpHistogramColorEdge": "15394012",
+        "InpHistogramColorPOC": "11507325",
+        "InpHistogramFillWidth": "3",
+        "InpDrawPOCConfidenceLabel": "true",
+        "InpProfileDebug": "false",
+        "InpSectionSR": "===== Support / Resistance =====",
+        "InpSRCalculationTF": "240",
+        "InpSRLookbackBars": "650",
+        "InpPivotStrength": "5",
+        "InpMinTouches": "3",
+        "InpMaxSRZones": "4",
+        "InpMergeATRMultiple": "0.32",
+        "InpZoneATRPadding": "0.07",
+        "InpSRExtendToCurrentOnly": "true",
+        "InpDrawSRMidlines": "true",
+        "InpSRUseVolumeFilter": "true",
+        "InpSRVolumeAverageBars": "24",
+        "InpSRMinVolumeMultiplier": "1.1",
+        "InpSRMinScore": "6.0",
+        "InpSectionVWAP": "===== VWAP =====",
+        "InpDrawCurvedVWAP": "true",
+        "InpCurvedVWAPMaxTFMin": "60",
+        "InpDrawVWAPLevels": "true",
+        "InpDrawDailyVWAPLevel": "true",
+        "InpDrawWeeklyVWAPLevel": "false",
+        "InpDrawMonthlyVWAPLevel": "false",
+        "InpDrawVWAPBands": "false",
+        "InpVWAPBandStdev": "2.0",
+        "InpVWAPResetDaily": "true",
+        "InpVWAPLevelCalcTF": "5",
+        "InpVWAPLevelMaxBars": "1500",
+        "InpSectionKeyLevels": "===== Session / Previous Day =====",
+        "InpDrawAsiaHighLow": "true",
+        "InpAsiaSession": "00:00-06:00",
+        "InpDrawPrevDayHighLow": "true",
+        "InpDrawPivotLevels": "true",
+        "InpDrawFullPivotSet": "false",
+        "InpDrawPivotShortLines": "true",
+        "InpPivotShortLineBars": "34",
+        "InpPivotSourceTF": "1440",
+        "InpHighLowShortLineBars": "42",
+        "InpSectionColors": "===== Colors =====",
+        "InpEMA50Color": "8882055",
+        "InpVWAPLineColor": "10196515",
+        "InpVWAPLevelColor": "13487515",
+        "InpDailyPOCColor": "11171910",
+        "InpDailyHVNColor": "12163965",
+        "InpDailyLVNColor": "8546645",
+        "InpWeeklyPOCColor": "4294585",
+        "InpWeeklyHVNColor": "7580365",
+        "InpWeeklyLVNColor": "3628925",
+        "InpMonthlyPOCColor": "8884545",
+        "InpMonthlyHVNColor": "10200425",
+        "InpMonthlyLVNColor": "6580525",
+        "InpResistanceColor": "5592485",
+        "InpSupportColor": "6260555",
+        "InpPrevDayColor": "10197915",
+        "InpAsiaColor": "9870205",
+        "InpPivotColor": "10190180",
+        "InpPivotResistanceColor": "6908335",
+        "InpPivotSupportColor": "7247455",
+        "InpLabelColor": "6579300"
+      }
+    },
+    {
+      "filename": "HIST_INDICES.set",
+      "param_count": 6,
+      "values": {
+        "InpShowVolumeHistogram": "1",
+        "InpHistogramMaxBars": "45",
+        "InpHistogramWidthBars": "30",
+        "InpHistogramColorEdge": "2891794",
+        "InpHistogramColorPOC": "10516540",
+        "InpHistogramFillWidth": "3"
+      }
+    },
+    {
+      "filename": "HIST_JPY_PAIRS.set",
+      "param_count": 6,
+      "values": {
+        "InpShowVolumeHistogram": "1",
+        "InpHistogramMaxBars": "50",
+        "InpHistogramWidthBars": "25",
+        "InpHistogramColorEdge": "2891794",
+        "InpHistogramColorPOC": "8675374",
+        "InpHistogramFillWidth": "3"
+      }
+    },
+    {
+      "filename": "HIST_MULTI_PROFILE_LIGHT.set",
+      "param_count": 6,
+      "values": {
+        "InpShowVolumeHistogram": "1",
+        "InpHistogramMaxBars": "25",
+        "InpHistogramWidthBars": "25",
+        "InpHistogramColorEdge": "2891794",
+        "InpHistogramColorPOC": "8675374",
+        "InpHistogramFillWidth": "3"
+      }
+    },
+    {
+      "filename": "HIST_SILVER_XAGUSD.set",
+      "param_count": 6,
+      "values": {
+        "InpShowVolumeHistogram": "1",
+        "InpHistogramMaxBars": "40",
+        "InpHistogramWidthBars": "28",
+        "InpHistogramColorEdge": "2891794",
+        "InpHistogramColorPOC": "8675374",
+        "InpHistogramFillWidth": "3"
+      }
+    },
+    {
+      "filename": "Intraday LPH_Institutional_Zones.set",
+      "param_count": 80,
+      "values": {
+        "InpSectionGeneral": "===== General / Performance =====",
+        "InpDrawVolumeProfiles": "true",
+        "InpDrawSupportResistance": "true",
+        "InpDrawVWAP": "true",
+        "InpDrawEMA50": "false",
+        "InpRefreshSeconds": "60",
+        "InpProjectionBars": "45",
+        "InpMaxBarsToScan": "2000",
+        "InpLineLabelOffsetBars": "3",
+        "InpLineLabelFontSize": "9",
+        "InpDrawLabels": "true",
+        "InpSectionProfiles": "===== Volume Profile Zones =====",
+        "InpDrawDailyProfile": "true",
+        "InpDrawWeeklyProfile": "true",
+        "InpDrawMonthlyProfile": "false",
+        "InpDailyFallbackBars": "96",
+        "InpWeeklyFallbackBars": "480",
+        "InpMonthlyFallbackBars": "1920",
+        "InpProfileBins": "36",
+        "InpMaxHVNZonesEach": "2",
+        "InpMaxLVNZonesEach": "2",
+        "InpHVNPercentOfPOC": "0.6",
+        "InpLVNPercentOfPOC": "0.3",
+        "InpSectionSR": "===== Support / Resistance =====",
+        "InpSRCalculationTF": "240",
+        "InpSRLookbackBars": "650",
+        "InpPivotStrength": "5",
+        "InpMinTouches": "3",
+        "InpMaxSRZones": "4",
+        "InpMergeATRMultiple": "0.32",
+        "InpZoneATRPadding": "0.07",
+        "InpSRExtendToCurrentOnly": "true",
+        "InpDrawSRMidlines": "true",
+        "InpSRUseVolumeFilter": "true",
+        "InpSRVolumeAverageBars": "24",
+        "InpSRMinVolumeMultiplier": "1.1",
+        "InpSRMinScore": "6.0",
+        "InpSectionVWAP": "===== VWAP =====",
+        "InpDrawCurvedVWAP": "true",
+        "InpCurvedVWAPMaxTFMin": "60",
+        "InpDrawVWAPLevels": "true",
+        "InpDrawDailyVWAPLevel": "true",
+        "InpDrawWeeklyVWAPLevel": "false",
+        "InpDrawMonthlyVWAPLevel": "false",
+        "InpDrawVWAPBands": "true",
+        "InpVWAPBandStdev": "2.0",
+        "InpVWAPResetDaily": "true",
+        "InpVWAPLevelCalcTF": "5",
+        "InpVWAPLevelMaxBars": "1500",
+        "InpSectionKeyLevels": "===== Session / Previous Day =====",
+        "InpDrawAsiaHighLow": "false",
+        "InpAsiaSession": "00:00-06:00",
+        "InpDrawPrevDayHighLow": "true",
+        "InpDrawPivotLevels": "true",
+        "InpDrawFullPivotSet": "true",
+        "InpDrawPivotShortLines": "true",
+        "InpPivotShortLineBars": "34",
+        "InpPivotSourceTF": "1440",
+        "InpHighLowShortLineBars": "42",
+        "InpSectionColors": "===== Colors =====",
+        "InpEMA50Color": "16777184",
+        "InpVWAPLineColor": "16776960",
+        "InpVWAPLevelColor": "9470064",
+        "InpDailyPOCColor": "15443295",
+        "InpDailyHVNColor": "6438940",
+        "InpDailyLVNColor": "4729874",
+        "InpWeeklyPOCColor": "4629985",
+        "InpWeeklyHVNColor": "1194588",
+        "InpWeeklyLVNColor": "1059392",
+        "InpMonthlyPOCColor": "12500520",
+        "InpMonthlyHVNColor": "5657106",
+        "InpMonthlyLVNColor": "3946510",
+        "InpResistanceColor": "2105439",
+        "InpSupportColor": "6896158",
+        "InpPrevDayColor": "7566195",
+        "InpAsiaColor": "7238480",
+        "InpPivotColor": "9529680",
+        "InpPivotResistanceColor": "3618685",
+        "InpPivotSupportColor": "4618310",
+        "InpLabelColor": "10197915"
+      }
+    },
+    {
+      "filename": "LPH_Institutional_Zones CLEAN.set",
+      "param_count": 95,
+      "values": {
+        "InpSectionGeneral": "===== General / Performance =====",
+        "InpDrawVolumeProfiles": "true",
+        "InpDrawSupportResistance": "false",
+        "InpDrawVWAP": "true",
+        "InpDrawEMA50": "false",
+        "InpRefreshSeconds": "30",
+        "InpProjectionBars": "45",
+        "InpMaxBarsToScan": "1200",
+        "InpLineLabelOffsetBars": "9",
+        "InpLineLabelFontSize": "9",
+        "InpDrawLabels": "true",
+        "InpSectionProfiles": "===== Volume Profile Zones =====",
+        "InpDrawDailyProfile": "false",
+        "InpDrawWeeklyProfile": "true",
+        "InpDrawMonthlyProfile": "false",
+        "InpProfilePreset": "0",
+        "InpProfileBinMode": "1",
+        "InpDailyFallbackBars": "96",
+        "InpWeeklyFallbackBars": "320",
+        "InpMonthlyFallbackBars": "1000",
+        "InpProfileBins": "24",
+        "InpProfileBinsFixed": "24",
+        "InpMaxHVNZonesEach": "1",
+        "InpMaxLVNZonesEach": "1",
+        "InpHVNPercentOfPOC": "0.55",
+        "InpLVNPercentOfPOC": "0.35",
+        "InpPOCConsensusATR": "0.15",
+        "InpDrawPOCZone": "true",
+        "InpDrawPOCConfidenceLabel": "true",
+        "InpProfileDebug": "false",
+        "InpSectionSR": "===== Support / Resistance =====",
+        "InpSRCalculationTF": "240",
+        "InpSRLookbackBars": "650",
+        "InpPivotStrength": "5",
+        "InpMinTouches": "3",
+        "InpMaxSRZones": "4",
+        "InpMergeATRMultiple": "0.32",
+        "InpZoneATRPadding": "0.07",
+        "InpSRExtendToCurrentOnly": "false",
+        "InpDrawSRMidlines": "false",
+        "InpSRUseVolumeFilter": "false",
+        "InpSRVolumeAverageBars": "24",
+        "InpSRMinVolumeMultiplier": "1.1",
+        "InpSRMinScore": "6.0",
+        "InpSectionVWAP": "===== VWAP =====",
+        "InpDrawCurvedVWAP": "false",
+        "InpCurvedVWAPMaxTFMin": "60",
+        "InpVWAPAnchorMode": "2",
+        "InpMergeSundayIntoMonday": "true",
+        "InpDrawVWAPLevels": "true",
+        "InpDrawDailyVWAPLevel": "true",
+        "InpDrawWeeklyVWAPLevel": "true",
+        "InpDrawMonthlyVWAPLevel": "false",
+        "InpDrawVWAPBands": "false",
+        "InpVWAPBandStdev": "2.0",
+        "InpVWAPResetDaily": "true",
+        "InpDailyVWAPCalcTF": "5",
+        "InpDailyVWAPMaxBars": "400",
+        "InpWeeklyVWAPCalcTF": "15",
+        "InpWeeklyVWAPMaxBars": "700",
+        "InpMonthlyVWAPCalcTF": "60",
+        "InpMonthlyVWAPMaxBars": "800",
+        "InpVWAPLevelCalcTF": "5",
+        "InpVWAPLevelMaxBars": "1500",
+        "InpSectionKeyLevels": "===== Session / Previous Day =====",
+        "InpDrawAsiaHighLow": "false",
+        "InpAsiaSession": "00:00-06:00",
+        "InpDrawPrevDayHighLow": "true",
+        "InpDrawPivotLevels": "false",
+        "InpDrawFullPivotSet": "false",
+        "InpDrawPivotShortLines": "false",
+        "InpPivotShortLineBars": "7",
+        "InpPivotSourceTF": "1440",
+        "InpHighLowShortLineBars": "42",
+        "InpSectionColors": "===== Colors =====",
+        "InpEMA50Color": "16777184",
+        "InpVWAPLineColor": "16776960",
+        "InpVWAPLevelColor": "9470064",
+        "InpDailyPOCColor": "15443295",
+        "InpDailyHVNColor": "6438940",
+        "InpDailyLVNColor": "4729874",
+        "InpWeeklyPOCColor": "4629985",
+        "InpWeeklyHVNColor": "1194588",
+        "InpWeeklyLVNColor": "1059392",
+        "InpMonthlyPOCColor": "12500520",
+        "InpMonthlyHVNColor": "5657106",
+        "InpMonthlyLVNColor": "3946510",
+        "InpResistanceColor": "2105439",
+        "InpSupportColor": "6896158",
+        "InpPrevDayColor": "7566195",
+        "InpAsiaColor": "7238480",
+        "InpPivotColor": "9529680",
+        "InpPivotResistanceColor": "3618685",
+        "InpPivotSupportColor": "4618310",
+        "InpLabelColor": "10197915"
+      }
+    },
+    {
+      "filename": "LPH_Institutional_Zones_FX.set",
+      "param_count": 95,
+      "values": {
+        "InpSectionGeneral": "===== General / Performance =====",
+        "InpDrawVolumeProfiles": "true",
+        "InpDrawSupportResistance": "true",
+        "InpDrawVWAP": "true",
+        "InpDrawEMA50": "false",
+        "InpRefreshSeconds": "30",
+        "InpProjectionBars": "45",
+        "InpMaxBarsToScan": "1200",
+        "InpLineLabelOffsetBars": "9",
+        "InpLineLabelFontSize": "9",
+        "InpDrawLabels": "true",
+        "InpSectionProfiles": "===== Volume Profile Zones =====",
+        "InpDrawDailyProfile": "true",
+        "InpDrawWeeklyProfile": "true",
+        "InpDrawMonthlyProfile": "false",
+        "InpProfilePreset": "0",
+        "InpProfileBinMode": "1",
+        "InpDailyFallbackBars": "96",
+        "InpWeeklyFallbackBars": "320",
+        "InpMonthlyFallbackBars": "1000",
+        "InpProfileBins": "24",
+        "InpProfileBinsFixed": "24",
+        "InpMaxHVNZonesEach": "1",
+        "InpMaxLVNZonesEach": "1",
+        "InpHVNPercentOfPOC": "0.55",
+        "InpLVNPercentOfPOC": "0.35",
+        "InpPOCConsensusATR": "0.15",
+        "InpDrawPOCZone": "true",
+        "InpDrawPOCConfidenceLabel": "true",
+        "InpProfileDebug": "false",
+        "InpSectionSR": "===== Support / Resistance =====",
+        "InpSRCalculationTF": "240",
+        "InpSRLookbackBars": "650",
+        "InpPivotStrength": "5",
+        "InpMinTouches": "3",
+        "InpMaxSRZones": "4",
+        "InpMergeATRMultiple": "0.32",
+        "InpZoneATRPadding": "0.07",
+        "InpSRExtendToCurrentOnly": "true",
+        "InpDrawSRMidlines": "true",
+        "InpSRUseVolumeFilter": "true",
+        "InpSRVolumeAverageBars": "24",
+        "InpSRMinVolumeMultiplier": "1.1",
+        "InpSRMinScore": "6.0",
+        "InpSectionVWAP": "===== VWAP =====",
+        "InpDrawCurvedVWAP": "true",
+        "InpCurvedVWAPMaxTFMin": "60",
+        "InpDrawVWAPLevels": "true",
+        "InpDrawDailyVWAPLevel": "true",
+        "InpDrawWeeklyVWAPLevel": "true",
+        "InpDrawMonthlyVWAPLevel": "false",
+        "InpDrawVWAPBands": "true",
+        "InpVWAPBandStdev": "1.5",
+        "InpVWAPResetDaily": "true",
+        "InpVWAPLevelCalcTF": "5",
+        "InpVWAPLevelMaxBars": "1500",
+        "InpVWAPAnchorMode": "2",
+        "InpMergeSundayIntoMonday": "true",
+        "InpDailyVWAPCalcTF": "5",
+        "InpDailyVWAPMaxBars": "400",
+        "InpWeeklyVWAPCalcTF": "15",
+        "InpWeeklyVWAPMaxBars": "700",
+        "InpMonthlyVWAPCalcTF": "60",
+        "InpMonthlyVWAPMaxBars": "800",
+        "InpSectionKeyLevels": "===== Session / Previous Day =====",
+        "InpDrawAsiaHighLow": "false",
+        "InpAsiaSession": "00:00-06:00",
+        "InpDrawPrevDayHighLow": "true",
+        "InpDrawPivotLevels": "true",
+        "InpDrawFullPivotSet": "true",
+        "InpDrawPivotShortLines": "true",
+        "InpPivotShortLineBars": "7",
+        "InpPivotSourceTF": "1440",
+        "InpHighLowShortLineBars": "42",
+        "InpSectionColors": "===== Colors =====",
+        "InpEMA50Color": "16777184",
+        "InpVWAPLineColor": "16776960",
+        "InpVWAPLevelColor": "9470064",
+        "InpDailyPOCColor": "15443295",
+        "InpDailyHVNColor": "6438940",
+        "InpDailyLVNColor": "4729874",
+        "InpWeeklyPOCColor": "4629985",
+        "InpWeeklyHVNColor": "1194588",
+        "InpWeeklyLVNColor": "1059392",
+        "InpMonthlyPOCColor": "12500520",
+        "InpMonthlyHVNColor": "5657106",
+        "InpMonthlyLVNColor": "3946510",
+        "InpResistanceColor": "2105439",
+        "InpSupportColor": "6896158",
+        "InpPrevDayColor": "7566195",
+        "InpAsiaColor": "7238480",
+        "InpPivotColor": "9529680",
+        "InpPivotResistanceColor": "3618685",
+        "InpPivotSupportColor": "4618310",
+        "InpLabelColor": "10197915"
+      }
+    },
+    {
+      "filename": "LPH_Institutional_Zones_METALS INDICES.set",
+      "param_count": 95,
+      "values": {
+        "InpSectionGeneral": "===== General / Performance =====",
+        "InpDrawVolumeProfiles": "true",
+        "InpDrawSupportResistance": "true",
+        "InpDrawVWAP": "true",
+        "InpDrawEMA50": "false",
+        "InpRefreshSeconds": "30",
+        "InpProjectionBars": "45",
+        "InpMaxBarsToScan": "1200",
+        "InpLineLabelOffsetBars": "9",
+        "InpLineLabelFontSize": "9",
+        "InpDrawLabels": "true",
+        "InpSectionProfiles": "===== Volume Profile Zones =====",
+        "InpDrawDailyProfile": "true",
+        "InpDrawWeeklyProfile": "true",
+        "InpDrawMonthlyProfile": "false",
+        "InpProfilePreset": "0",
+        "InpProfileBinMode": "1",
+        "InpDailyFallbackBars": "96",
+        "InpWeeklyFallbackBars": "320",
+        "InpMonthlyFallbackBars": "1000",
+        "InpProfileBins": "24",
+        "InpProfileBinsFixed": "24",
+        "InpMaxHVNZonesEach": "1",
+        "InpMaxLVNZonesEach": "1",
+        "InpHVNPercentOfPOC": "0.55",
+        "InpLVNPercentOfPOC": "0.35",
+        "InpPOCConsensusATR": "0.15",
+        "InpDrawPOCZone": "true",
+        "InpDrawPOCConfidenceLabel": "true",
+        "InpProfileDebug": "false",
+        "InpSectionSR": "===== Support / Resistance =====",
+        "InpSRCalculationTF": "240",
+        "InpSRLookbackBars": "650",
+        "InpPivotStrength": "5",
+        "InpMinTouches": "3",
+        "InpMaxSRZones": "4",
+        "InpMergeATRMultiple": "0.32",
+        "InpZoneATRPadding": "0.07",
+        "InpSRExtendToCurrentOnly": "true",
+        "InpDrawSRMidlines": "true",
+        "InpSRUseVolumeFilter": "true",
+        "InpSRVolumeAverageBars": "24",
+        "InpSRMinVolumeMultiplier": "1.1",
+        "InpSRMinScore": "6.0",
+        "InpSectionVWAP": "===== VWAP =====",
+        "InpDrawCurvedVWAP": "true",
+        "InpCurvedVWAPMaxTFMin": "60",
+        "InpDrawVWAPLevels": "true",
+        "InpDrawDailyVWAPLevel": "true",
+        "InpDrawWeeklyVWAPLevel": "true",
+        "InpDrawMonthlyVWAPLevel": "false",
+        "InpDrawVWAPBands": "true",
+        "InpVWAPBandStdev": "1.5",
+        "InpVWAPResetDaily": "true",
+        "InpVWAPLevelCalcTF": "5",
+        "InpVWAPLevelMaxBars": "1500",
+        "InpVWAPAnchorMode": "2",
+        "InpMergeSundayIntoMonday": "true",
+        "InpDailyVWAPCalcTF": "5",
+        "InpDailyVWAPMaxBars": "400",
+        "InpWeeklyVWAPCalcTF": "15",
+        "InpWeeklyVWAPMaxBars": "700",
+        "InpMonthlyVWAPCalcTF": "60",
+        "InpMonthlyVWAPMaxBars": "800",
+        "InpSectionKeyLevels": "===== Session / Previous Day =====",
+        "InpDrawAsiaHighLow": "false",
+        "InpAsiaSession": "00:00-06:00",
+        "InpDrawPrevDayHighLow": "true",
+        "InpDrawPivotLevels": "true",
+        "InpDrawFullPivotSet": "true",
+        "InpDrawPivotShortLines": "true",
+        "InpPivotShortLineBars": "7",
+        "InpPivotSourceTF": "1440",
+        "InpHighLowShortLineBars": "42",
+        "InpSectionColors": "===== Colors =====",
+        "InpEMA50Color": "16777184",
+        "InpVWAPLineColor": "16776960",
+        "InpVWAPLevelColor": "9470064",
+        "InpDailyPOCColor": "15443295",
+        "InpDailyHVNColor": "6438940",
+        "InpDailyLVNColor": "4729874",
+        "InpWeeklyPOCColor": "4629985",
+        "InpWeeklyHVNColor": "1194588",
+        "InpWeeklyLVNColor": "1059392",
+        "InpMonthlyPOCColor": "12500520",
+        "InpMonthlyHVNColor": "5657106",
+        "InpMonthlyLVNColor": "3946510",
+        "InpResistanceColor": "2105439",
+        "InpSupportColor": "6896158",
+        "InpPrevDayColor": "7566195",
+        "InpAsiaColor": "7238480",
+        "InpPivotColor": "9529680",
+        "InpPivotResistanceColor": "3618685",
+        "InpPivotSupportColor": "4618310",
+        "InpLabelColor": "10197915"
+      }
+    },
+    {
+      "filename": "LPH_Institutional_Zones_NoAlerts_Balanced.set",
+      "param_count": 58,
+      "values": {
+        "InpSectionGeneral": "===== General / Performance =====",
+        "InpDrawVolumeProfiles": "true",
+        "InpDrawSupportResistance": "true",
+        "InpDrawVWAP": "true",
+        "InpDrawEMA50": "true",
+        "InpRefreshSeconds": "15",
+        "InpProjectionBars": "80",
+        "InpMaxBarsToScan": "2000",
+        "InpLineLabelOffsetBars": "6",
+        "InpLineLabelFontSize": "7",
+        "InpSectionProfiles": "===== Volume Profile Zones =====",
+        "InpDrawDailyProfile": "true",
+        "InpDrawWeeklyProfile": "true",
+        "InpDrawMonthlyProfile": "true",
+        "InpDailyFallbackBars": "96",
+        "InpWeeklyFallbackBars": "480",
+        "InpMonthlyFallbackBars": "1500",
+        "InpProfileBins": "36",
+        "InpMaxHVNZonesEach": "2",
+        "InpMaxLVNZonesEach": "2",
+        "InpHVNPercentOfPOC": "0.55",
+        "InpLVNPercentOfPOC": "0.35",
+        "InpSectionSR": "===== Support / Resistance =====",
+        "InpSRLookbackBars": "450",
+        "InpPivotStrength": "4",
+        "InpMinTouches": "3",
+        "InpMaxSRZones": "4",
+        "InpMergeATRMultiple": "0.25",
+        "InpZoneATRPadding": "0.05",
+        "InpSectionVWAP": "===== VWAP =====",
+        "InpDrawCurvedVWAP": "true",
+        "InpCurvedVWAPMaxTFMin": "60",
+        "InpDrawVWAPLevels": "true",
+        "InpVWAPBandStdev": "1.0",
+        "InpVWAPResetDaily": "true",
+        "InpSectionKeyLevels": "===== Session / Previous Day =====",
+        "InpDrawAsiaHighLow": "true",
+        "InpAsiaSession": "00:00-06:00",
+        "InpDrawPrevDayHighLow": "true",
+        "InpDrawPivotLevels": "true",
+        "InpPivotSourceTF": "1440",
+        "InpSectionColors": "===== Colors =====",
+        "InpEMA50Color": "9868950",
+        "InpVWAPLineColor": "11834880",
+        "InpVWAPLevelColor": "9205820",
+        "InpDailyPOCColor": "12492875",
+        "InpWeeklyPOCColor": "4678655",
+        "InpMonthlyPOCColor": "12058623",
+        "InpHVNColor": "4275240",
+        "InpLVNColor": "4276545",
+        "InpResistanceColor": "2302795",
+        "InpSupportColor": "2310425",
+        "InpPrevDayColor": "7368816",
+        "InpAsiaColor": "5931820",
+        "InpPivotColor": "9474192",
+        "InpPivotResistanceColor": "6053069",
+        "InpPivotSupportColor": "6591981",
+        "InpLabelColor": "9474192"
+      }
+    },
+    {
+      "filename": "LPH_Institutional_Zones_NoAlerts_BlackBG.set",
+      "param_count": 87,
+      "values": {
+        "InpSectionGeneral": "===== General / Performance =====",
+        "InpDrawVolumeProfiles": "true",
+        "InpDrawSupportResistance": "true",
+        "InpDrawVWAP": "true",
+        "InpDrawEMA50": "false",
+        "InpRefreshSeconds": "30",
+        "InpProjectionBars": "45",
+        "InpMaxBarsToScan": "1200",
+        "InpLineLabelOffsetBars": "9",
+        "InpLineLabelFontSize": "9",
+        "InpDrawLabels": "true",
+        "InpSectionProfiles": "===== Volume Profile Zones =====",
+        "InpDrawDailyProfile": "true",
+        "InpDrawWeeklyProfile": "true",
+        "InpDrawMonthlyProfile": "false",
+        "InpProfilePreset": "2",
+        "InpProfileBinMode": "1",
+        "InpDailyFallbackBars": "96",
+        "InpWeeklyFallbackBars": "320",
+        "InpMonthlyFallbackBars": "1000",
+        "InpProfileBins": "24",
+        "InpProfileBinsFixed": "24",
+        "InpMaxHVNZonesEach": "1",
+        "InpMaxLVNZonesEach": "1",
+        "InpHVNPercentOfPOC": "0.55",
+        "InpLVNPercentOfPOC": "0.35",
+        "InpPOCConsensusATR": "0.15",
+        "InpDrawPOCZone": "true",
+        "InpDrawPOCConfidenceLabel": "true",
+        "InpProfileDebug": "false",
+        "InpSectionSR": "===== Support / Resistance =====",
+        "InpSRCalculationTF": "240",
+        "InpSRLookbackBars": "650",
+        "InpPivotStrength": "5",
+        "InpMinTouches": "3",
+        "InpMaxSRZones": "4",
+        "InpMergeATRMultiple": "0.32",
+        "InpZoneATRPadding": "0.07",
+        "InpSRExtendToCurrentOnly": "true",
+        "InpDrawSRMidlines": "true",
+        "InpSRUseVolumeFilter": "true",
+        "InpSRVolumeAverageBars": "24",
+        "InpSRMinVolumeMultiplier": "1.1",
+        "InpSRMinScore": "6.0",
+        "InpSectionVWAP": "===== VWAP =====",
+        "InpDrawCurvedVWAP": "true",
+        "InpCurvedVWAPMaxTFMin": "60",
+        "InpDrawVWAPLevels": "true",
+        "InpDrawDailyVWAPLevel": "true",
+        "InpDrawWeeklyVWAPLevel": "false",
+        "InpDrawMonthlyVWAPLevel": "false",
+        "InpDrawVWAPBands": "true",
+        "InpVWAPBandStdev": "1.5",
+        "InpVWAPResetDaily": "true",
+        "InpVWAPLevelCalcTF": "5",
+        "InpVWAPLevelMaxBars": "1500",
+        "InpSectionKeyLevels": "===== Session / Previous Day =====",
+        "InpDrawAsiaHighLow": "false",
+        "InpAsiaSession": "00:00-06:00",
+        "InpDrawPrevDayHighLow": "true",
+        "InpDrawPivotLevels": "true",
+        "InpDrawFullPivotSet": "true",
+        "InpDrawPivotShortLines": "true",
+        "InpPivotShortLineBars": "7",
+        "InpPivotSourceTF": "1440",
+        "InpHighLowShortLineBars": "42",
+        "InpSectionColors": "===== Colors =====",
+        "InpEMA50Color": "16777184",
+        "InpVWAPLineColor": "16776960",
+        "InpVWAPLevelColor": "9470064",
+        "InpDailyPOCColor": "15443295",
+        "InpDailyHVNColor": "6438940",
+        "InpDailyLVNColor": "4729874",
+        "InpWeeklyPOCColor": "4629985",
+        "InpWeeklyHVNColor": "1194588",
+        "InpWeeklyLVNColor": "1059392",
+        "InpMonthlyPOCColor": "12500520",
+        "InpMonthlyHVNColor": "5657106",
+        "InpMonthlyLVNColor": "3946510",
+        "InpResistanceColor": "2105439",
+        "InpSupportColor": "6896158",
+        "InpPrevDayColor": "7566195",
+        "InpAsiaColor": "7238480",
+        "InpPivotColor": "9529680",
+        "InpPivotResistanceColor": "3618685",
+        "InpPivotSupportColor": "4618310",
+        "InpLabelColor": "10197915"
+      }
+    },
+    {
+      "filename": "LPH_Institutional_Zones_NoAlerts_LightBG.set",
+      "param_count": 58,
+      "values": {
+        "InpSectionGeneral": "===== General / Performance =====",
+        "InpDrawVolumeProfiles": "true",
+        "InpDrawSupportResistance": "true",
+        "InpDrawVWAP": "true",
+        "InpDrawEMA50": "true",
+        "InpRefreshSeconds": "15",
+        "InpProjectionBars": "80",
+        "InpMaxBarsToScan": "2000",
+        "InpLineLabelOffsetBars": "6",
+        "InpLineLabelFontSize": "7",
+        "InpSectionProfiles": "===== Volume Profile Zones =====",
+        "InpDrawDailyProfile": "true",
+        "InpDrawWeeklyProfile": "true",
+        "InpDrawMonthlyProfile": "true",
+        "InpDailyFallbackBars": "96",
+        "InpWeeklyFallbackBars": "480",
+        "InpMonthlyFallbackBars": "1500",
+        "InpProfileBins": "36",
+        "InpMaxHVNZonesEach": "2",
+        "InpMaxLVNZonesEach": "2",
+        "InpHVNPercentOfPOC": "0.55",
+        "InpLVNPercentOfPOC": "0.35",
+        "InpSectionSR": "===== Support / Resistance =====",
+        "InpSRLookbackBars": "450",
+        "InpPivotStrength": "4",
+        "InpMinTouches": "3",
+        "InpMaxSRZones": "4",
+        "InpMergeATRMultiple": "0.25",
+        "InpZoneATRPadding": "0.05",
+        "InpSectionVWAP": "===== VWAP =====",
+        "InpDrawCurvedVWAP": "true",
+        "InpCurvedVWAPMaxTFMin": "60",
+        "InpDrawVWAPLevels": "true",
+        "InpVWAPBandStdev": "1.0",
+        "InpVWAPResetDaily": "true",
+        "InpSectionKeyLevels": "===== Session / Previous Day =====",
+        "InpDrawAsiaHighLow": "true",
+        "InpAsiaSession": "00:00-06:00",
+        "InpDrawPrevDayHighLow": "true",
+        "InpDrawPivotLevels": "true",
+        "InpPivotSourceTF": "1440",
+        "InpSectionColors": "===== Colors =====",
+        "InpEMA50Color": "8421504",
+        "InpVWAPLineColor": "11517000",
+        "InpVWAPLevelColor": "10461240",
+        "InpDailyPOCColor": "12608325",
+        "InpWeeklyPOCColor": "7058915",
+        "InpMonthlyPOCColor": "13408767",
+        "InpHVNColor": "15132390",
+        "InpLVNColor": "15658734",
+        "InpResistanceColor": "14408667",
+        "InpSupportColor": "14483420",
+        "InpPrevDayColor": "12632256",
+        "InpAsiaColor": "14348255",
+        "InpPivotColor": "8421504",
+        "InpPivotResistanceColor": "12615808",
+        "InpPivotSupportColor": "9157775",
+        "InpLabelColor": "8421504"
+      }
+    },
+    {
+      "filename": "lph institutional zones clean.set",
+      "param_count": 93,
+      "values": {
+        "InpSectionGeneral": "===== General / Performance =====",
+        "InpDrawVolumeProfiles": "true",
+        "InpDrawSupportResistance": "false",
+        "InpDrawVWAP": "true",
+        "InpDrawEMA50": "false",
+        "InpRefreshSeconds": "30",
+        "InpProjectionBars": "45",
+        "InpMaxBarsToScan": "1200",
+        "InpLineLabelOffsetBars": "9",
+        "InpLineLabelFontSize": "9",
+        "InpDrawLabels": "true",
+        "InpSectionProfiles": "===== Volume Profile Zones =====",
+        "InpDrawDailyProfile": "false",
+        "InpDrawWeeklyProfile": "true",
+        "InpDrawMonthlyProfile": "false",
+        "InpProfilePreset": "0",
+        "InpProfileBinMode": "1",
+        "InpDailyFallbackBars": "96",
+        "InpWeeklyFallbackBars": "320",
+        "InpMonthlyFallbackBars": "1000",
+        "InpProfileBins": "24",
+        "InpProfileBinsFixed": "24",
+        "InpMaxHVNZonesEach": "1",
+        "InpMaxLVNZonesEach": "1",
+        "InpHVNPercentOfPOC": "0.55",
+        "InpLVNPercentOfPOC": "0.35",
+        "InpPOCConsensusATR": "0.15",
+        "InpDrawPOCZone": "true",
+        "InpShowVolumeHistogram": "false",
+        "InpHistogramMaxBars": "60",
+        "InpHistogramWidthBars": "30",
+        "InpHistogramColorEdge": "2891794",
+        "InpHistogramColorPOC": "8675374",
+        "InpHistogramFillWidth": "3",
+        "InpDrawPOCConfidenceLabel": "true",
+        "InpProfileDebug": "false",
+        "InpSectionSR": "===== Support / Resistance =====",
+        "InpSRCalculationTF": "240",
+        "InpSRLookbackBars": "650",
+        "InpPivotStrength": "5",
+        "InpMinTouches": "3",
+        "InpMaxSRZones": "4",
+        "InpMergeATRMultiple": "0.32",
+        "InpZoneATRPadding": "0.07",
+        "InpSRExtendToCurrentOnly": "true",
+        "InpDrawSRMidlines": "true",
+        "InpSRUseVolumeFilter": "true",
+        "InpSRVolumeAverageBars": "24",
+        "InpSRMinVolumeMultiplier": "1.1",
+        "InpSRMinScore": "6.0",
+        "InpSectionVWAP": "===== VWAP =====",
+        "InpDrawCurvedVWAP": "false",
+        "InpCurvedVWAPMaxTFMin": "60",
+        "InpDrawVWAPLevels": "true",
+        "InpDrawDailyVWAPLevel": "true",
+        "InpDrawWeeklyVWAPLevel": "true",
+        "InpDrawMonthlyVWAPLevel": "false",
+        "InpDrawVWAPBands": "false",
+        "InpVWAPBandStdev": "1.5",
+        "InpVWAPResetDaily": "true",
+        "InpVWAPLevelCalcTF": "5",
+        "InpVWAPLevelMaxBars": "1500",
+        "InpSectionKeyLevels": "===== Session / Previous Day =====",
+        "InpDrawAsiaHighLow": "false",
+        "InpAsiaSession": "00:00-06:00",
+        "InpDrawPrevDayHighLow": "true",
+        "InpDrawPivotLevels": "false",
+        "InpDrawFullPivotSet": "false",
+        "InpDrawPivotShortLines": "false",
+        "InpPivotShortLineBars": "7",
+        "InpPivotSourceTF": "1440",
+        "InpHighLowShortLineBars": "42",
+        "InpSectionColors": "===== Colors =====",
+        "InpEMA50Color": "16777184",
+        "InpVWAPLineColor": "16776960",
+        "InpVWAPLevelColor": "9470064",
+        "InpDailyPOCColor": "15443295",
+        "InpDailyHVNColor": "6438940",
+        "InpDailyLVNColor": "4729874",
+        "InpWeeklyPOCColor": "4629985",
+        "InpWeeklyHVNColor": "1194588",
+        "InpWeeklyLVNColor": "1059392",
+        "InpMonthlyPOCColor": "12500520",
+        "InpMonthlyHVNColor": "5657106",
+        "InpMonthlyLVNColor": "3946510",
+        "InpResistanceColor": "2105439",
+        "InpSupportColor": "6896158",
+        "InpPrevDayColor": "7566195",
+        "InpAsiaColor": "7238480",
+        "InpPivotColor": "9529680",
+        "InpPivotResistanceColor": "3618685",
+        "InpPivotSupportColor": "4618310",
+        "InpLabelColor": "10197915"
+      }
+    }
+  ],
+  "templates": [],
+  "archive_path": "files/LPH_Institutional_Zones.zip",
+  "fileUrl": "https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/files/LPH_Institutional_Zones.zip",
+  "fileSize": "ZIP \u2022 1002 KB",
+  "updated": "Nov 2026",
+  "screenshots": [
+    {
+      "path": "assets/screenshots/lph-institutional-zones/xauusd_d1_liquidity_flow_terminal.jpg",
+      "caption": "Authentic XAUUSD Daily chart showing LPH Institutional Zones Volume Profile histogram, PDH/PDL levels, and Daily VWAP.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-institutional-zones/institutional_zones_nas100_h4_banner.png",
+      "caption": "NAS100 H4 chart view with Weekly POC (W POC), Daily POC (D POC), Daily VWAP, PDH/PDL, Pivot levels, and amber/blue zone bands.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-institutional-zones/institutional_zones_patch_overview.png",
+      "caption": "Institutional Zones v1.20 Volume Profile Engine overview highlighting POC/HVN/LVN zones and structure-map usage rule.",
+      "kind": "chart_screenshot"
+    }
+  ]
+}

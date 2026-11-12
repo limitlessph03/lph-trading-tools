@@ -1,0 +1,302 @@
+{
+  "tool_id": "lph-computational-hedge-guard",
+  "name": "LPH Computational Hedge Guard",
+  "version": "v1.00.2 RC",
+  "platform": "MT4 / MT5",
+  "category": "featured",
+  "featured": true,
+  "install_folders": [
+    "MQL4/Experts/",
+    "MQL5/Experts/"
+  ],
+  "places_orders_in_code": true,
+  "requires_webrequest_urls": [],
+  "uses_file_common": false,
+  "custom_includes": [],
+  "all_includes": [
+    "Trade/Trade.mqh"
+  ],
+  "supported_timeframes": [
+    "D1",
+    "H1",
+    "H4",
+    "M5"
+  ],
+  "supported_markets": [],
+  "platform_parity_notes": [],
+  "extra_verified_notes": [
+    "RELEASE CANDIDATE (v1.00.2 RC): Active order execution EA \u2014 verify on Demo first. Per internal audit notes (HedgeGuard-Safety-Report), check `TDIConfirmsAgainstCore` gate configuration carefully before unattended live deployment.",
+    "Includes compiled binaries for BOTH MT4 (`.ex4` added in this update) and MT5 (`.ex5`), plus PDF safety guide and visual overview banner."
+  ],
+  "sources": [
+    {
+      "filename": "LPH_ComputationalHedgeGuard_MT4_v1_00_2_RC.mq4",
+      "platform": "MT4",
+      "component_role": "Expert Advisor",
+      "classification": "Expert Advisor (Active Order / Trade Protection Utility)",
+      "install_folder": "MQL4/Experts/",
+      "version": "1.002",
+      "descriptions": [
+        "MT4 port: dual-mode hedge guard with neutral and thesis-invalidation leaning profiles."
+      ],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": true,
+      "trade_functions_found": [
+        "OrderSend",
+        "OrderClose"
+      ],
+      "readonly_notices": [
+        "input bool            InpEnableAutoTrading          = false;     // Recommended default: advisory only"
+      ],
+      "supported_timeframes_mentioned": [
+        "M5",
+        "H1",
+        "H4",
+        "D1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Operational Inputs",
+          "type_name": "string",
+          "name": "InpManagedSymbol",
+          "default": "\"\"",
+          "comment": "Blank = chart symbol"
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "ENUM_CORE_SCOPE",
+          "name": "InpCoreScope",
+          "default": "CORE_ALL_EXCEPT_SELF",
+          "comment": ""
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "int",
+          "name": "InpCoreMagic",
+          "default": "0",
+          "comment": ""
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "int",
+          "name": "InpHedgeMagic",
+          "default": "26091701",
+          "comment": ""
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "ENUM_HEDGE_MODE",
+          "name": "InpHedgeMode",
+          "default": "HEDGE_MODE_NEUTRAL",
+          "comment": ""
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "bool",
+          "name": "InpEnableAutoTrading",
+          "default": "false",
+          "comment": "Recommended default: advisory only"
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "bool",
+          "name": "InpHighVolatilityMode",
+          "default": "false",
+          "comment": "Set true manually for FOMC/CPI/NFP"
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "double",
+          "name": "InpMaxHedgeLots",
+          "default": "0.00",
+          "comment": "0.00 = uncapped"
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpInvalidationTimeframe",
+          "default": "PERIOD_CURRENT",
+          "comment": "Explicitly select H1/H4/D1 in Leaning mode"
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "bool",
+          "name": "InpRequireTDIConfirm",
+          "default": "false",
+          "comment": "Stub until TDI file/buffer is supplied"
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "ENUM_BASE_CORNER",
+          "name": "InpDashboardCorner",
+          "default": "CORNER_LEFT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "int",
+          "name": "InpDashboardX",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "int",
+          "name": "InpDashboardY",
+          "default": "24",
+          "comment": ""
+        }
+      ],
+      "line_count": 1905,
+      "size_bytes": 63797,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_ComputationalHedgeGuard_MT4_v1_00_2_RC.ex4"
+    },
+    {
+      "filename": "LPH_ComputationalHedgeGuard_MT5_v1_00_2_RC.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor",
+      "classification": "Expert Advisor (Active Order / Trade Protection Utility)",
+      "install_folder": "MQL5/Experts/",
+      "version": "1.002",
+      "descriptions": [
+        "Dual-mode release-candidate hedge guard with neutral and thesis-invalidation leaning profiles."
+      ],
+      "includes": [
+        "Trade/Trade.mqh"
+      ],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": true,
+      "trade_functions_found": [
+        "PositionClose",
+        "Buy",
+        "Sell",
+        "CTrade"
+      ],
+      "readonly_notices": [
+        "input bool            InpEnableAutoTrading          = false;     // Recommended default: advisory only"
+      ],
+      "supported_timeframes_mentioned": [
+        "M5",
+        "H1",
+        "H4",
+        "D1"
+      ],
+      "supported_markets_mentioned": [],
+      "inputs": [
+        {
+          "section": "Operational Inputs",
+          "type_name": "string",
+          "name": "InpManagedSymbol",
+          "default": "\"\"",
+          "comment": "Blank = chart symbol"
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "ENUM_CORE_SCOPE",
+          "name": "InpCoreScope",
+          "default": "CORE_ALL_EXCEPT_SELF",
+          "comment": ""
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "long",
+          "name": "InpCoreMagic",
+          "default": "0",
+          "comment": ""
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "long",
+          "name": "InpHedgeMagic",
+          "default": "26091701",
+          "comment": ""
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "ENUM_HEDGE_MODE",
+          "name": "InpHedgeMode",
+          "default": "HEDGE_MODE_NEUTRAL",
+          "comment": ""
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "bool",
+          "name": "InpEnableAutoTrading",
+          "default": "false",
+          "comment": "Recommended default: advisory only"
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "bool",
+          "name": "InpHighVolatilityMode",
+          "default": "false",
+          "comment": "Set true manually for FOMC/CPI/NFP"
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "double",
+          "name": "InpMaxHedgeLots",
+          "default": "0.00",
+          "comment": "0.00 = uncapped (current behavior)"
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "ENUM_TIMEFRAMES",
+          "name": "InpInvalidationTimeframe",
+          "default": "PERIOD_CURRENT",
+          "comment": "REQUIRED: explicitly select H1/H4/D1 per scoped branch"
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "bool",
+          "name": "InpRequireTDIConfirm",
+          "default": "false",
+          "comment": "TODO: wire only after indicator file/buffer is supplied"
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "ENUM_BASE_CORNER",
+          "name": "InpDashboardCorner",
+          "default": "CORNER_LEFT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "int",
+          "name": "InpDashboardX",
+          "default": "8",
+          "comment": ""
+        },
+        {
+          "section": "Operational Inputs",
+          "type_name": "int",
+          "name": "InpDashboardY",
+          "default": "24",
+          "comment": ""
+        }
+      ],
+      "line_count": 1937,
+      "size_bytes": 68733,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_ComputationalHedgeGuard_MT5_v1_00_2_RC.ex5"
+    }
+  ],
+  "presets": [],
+  "templates": [],
+  "archive_path": "files/LPH Computational hedge.zip",
+  "fileUrl": "https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/files/LPH%20Computational%20hedge.zip",
+  "fileSize": "ZIP \u2022 20.8 MB",
+  "updated": "Nov 2026",
+  "screenshots": [
+    {
+      "path": "assets/screenshots/lph-computational-hedge-guard/hedge_guard_hero_banner.png",
+      "caption": "LPH Computational Hedge Guard architecture overview banner illustrating exposure monitoring, margin survival, and active safety gates.",
+      "kind": "overview_banner"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "tool_id": "lph-institutional-templates",
+  "name": "LPH Institutional Templates",
+  "version": "v2.0.0 (Clean MT4)",
+  "platform": "MT4",
+  "category": "templates",
+  "featured": false,
+  "install_folders": [],
+  "places_orders_in_code": false,
+  "requires_webrequest_urls": [],
+  "uses_file_common": false,
+  "custom_includes": [],
+  "all_includes": [],
+  "supported_timeframes": [],
+  "supported_markets": [],
+  "platform_parity_notes": [],
+  "extra_verified_notes": [
+    "MT4 `.tpl` files are NOT cross-compatible with MT5 (`.tpl` format differs internally across MT4 and MT5).",
+    "Some third-party Market/FXSSI tools (`FXSSI.TradingSessions`, `PivotPoints.All-In-One`) depend on external binaries you may already have installed or should omit cleanly."
+  ],
+  "sources": [],
+  "presets": [],
+  "templates": [
+    {
+      "filename": "TGT. 1 A1 fx trend.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "LPH_Institutional_Zones_Preset_Dark_StaticProfile_Final",
+        "LPH_Open_TP_SL_Percent_Compact",
+        "LPH_TDI_Coach T Filter_v4_STRICT_D1_50EMA_TDI",
+        "LPH_RealTrend_Regime"
+      ]
+    },
+    {
+      "filename": "TGT. 1 A1 fx.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "LPH_Institutional_Zones_Preset_Dark_StaticProfile_Final",
+        "SpreadIndicator",
+        "LPH_Open_TP_SL_Percent_Compact",
+        "LPH_TDI_Coach T Filter_v4_STRICT_D1_50EMA_TDI"
+      ]
+    },
+    {
+      "filename": "TGT. 1 A2 metals, index.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "LPH_Auto_TrendFib_Volume_Confluence_v1",
+        "LPH_Open_TP_SL_Percent_Compact",
+        "LPH_Institutional_Zones_Preset_Dark_StaticProfile_Final",
+        "SpreadIndicator",
+        "LPH_TDI_Coach T Filter_v4_STRICT_D1_50EMA_TDI"
+      ]
+    },
+    {
+      "filename": "TGT. 1 A3 Macro-Technical w multiscan.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "LPH_Institutional_Zones_Preset_Dark_StaticProfile_Final",
+        "SpreadIndicator",
+        "LPH_Open_TP_SL_Percent_Compact",
+        "LPH_MacroTechnical_Fade_Context_v1.20",
+        "LPH_MacroTechnical_MultiScanner_v1"
+      ]
+    },
+    {
+      "filename": "TGT. 1 A3 gold zones, walls, derivatives map.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "Market\\LT Watermark MT4",
+        "LPH_MacroTechnical_Fade_Context_v1.20"
+      ]
+    },
+    {
+      "filename": "TGT. 1 FVG VWAP Bands Liquidity zones.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "SpreadIndicator",
+        "LPH_Institutional_Zones_Preset_Dark_StaticProfile_Final",
+        "Market\\WH Fair Value Gap MT4",
+        "LPH_TDI_Coach T Filter_v4_STRICT_D1_50EMA_TDI"
+      ]
+    },
+    {
+      "filename": "TGT. 1 Gold PAXG Orderbook.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "LPH_Institutional_Zones_Preset_Dark_StaticProfile_Final",
+        "PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE"
+      ]
+    },
+    {
+      "filename": "TGT. 1 fx AvolumeTrendFib.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "LPH_Auto_TrendFib_Volume_Confluence_v1",
+        "SpreadIndicator",
+        "LPH_Open_TP_SL_Percent_Compact_NET_MT4",
+        "LPH_Institutional_Zones_MT4_v1.20_FINAL_VERIFIED",
+        "LPH_TDI_Coach T Filter_v4_STRICT_D1_50EMA_TDI"
+      ]
+    },
+    {
+      "filename": "TGT. 2 Hedge Recovery.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "FXSSI.TradingSessions",
+        "PivotPoints.All-In-One",
+        "Market\\VWAP Level",
+        "Market\\LT Watermark MT4",
+        "LPH_Open_TP_SL_Percent_Compact",
+        "LPH_Hedge_Recovery_Planner_v1_8_ADAPTIVE"
+      ]
+    },
+    {
+      "filename": "TGT. 2 LPH COT Market Intelligence.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "SpreadIndicator",
+        "FXSSI.TradingSessions",
+        "Support&Resistance",
+        "PivotPoints.All-In-One",
+        "Market\\VWAP Level",
+        "LPH_Liquidity_Levels",
+        "Market\\LT Watermark MT4",
+        "FXSSI.COT",
+        "Market\\Ziwox COT report"
+      ]
+    },
+    {
+      "filename": "TGT. 2 LPH COT,oi, nc,cm, retail positioning.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "SpreadIndicator",
+        "FXSSI.TradingSessions",
+        "Support&Resistance",
+        "PivotPoints.All-In-One",
+        "Market\\VWAP Level",
+        "LPH_Liquidity_Levels",
+        "Market\\LT Watermark MT4",
+        "FXSSI.COT",
+        "Market\\Ziwox COT report"
+      ]
+    },
+    {
+      "filename": "TGT. 2 PAXG Gold Weekend Liquidity.tpl",
+      "indicators": [],
+      "experts": [
+        "FXSSI.TradingSessions",
+        "PivotPoints.All-In-One",
+        "PAXG_Dashboard"
+      ]
+    },
+    {
+      "filename": "TGT. 3 LPH Retail Orderbook Contrarian.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "SpreadIndicator",
+        "FXSSI.TradingSessions",
+        "Support&Resistance",
+        "PivotPoints.All-In-One",
+        "Market\\VWAP Level",
+        "LPH_Liquidity_Levels",
+        "Market\\LT Watermark MT4",
+        "FXSSI.com\\FXSSI.CurrentRatio",
+        "FXSSI.com\\FXSSI.OrderBook",
+        "FXSSI.com\\FXSSI.StopLossClusters",
+        "FXSSI.com\\FXSSI.ProfitRatio",
+        "FXSSI.com\\FXSSI.TradingActivity"
+      ]
+    },
+    {
+      "filename": "TGT. 3 LPH Retail Orderbook.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "SpreadIndicator",
+        "FXSSI.TradingSessions",
+        "Support&Resistance",
+        "PivotPoints.All-In-One",
+        "Market\\VWAP Level",
+        "LPH_Liquidity_Levels",
+        "Market\\LT Watermark MT4",
+        "FXSSI.com\\FXSSI.CurrentRatio",
+        "FXSSI.com\\FXSSI.OrderBook",
+        "FXSSI.com\\FXSSI.StopLossClusters",
+        "FXSSI.com\\FXSSI.ProfitRatio",
+        "FXSSI.com\\FXSSI.TradingActivity"
+      ]
+    },
+    {
+      "filename": "TGT. 3 LPH_Open Positions Pain Dashboard whole page.tpl",
+      "indicators": [],
+      "experts": [
+        "LPH_Open_Position_Pain_Risk_Dashboard_v4_3_RECOVERY"
+      ]
+    },
+    {
+      "filename": "TGT. 3 derivatives,optionswall,cot.tpl",
+      "indicators": [
+        "Moving Average"
+      ],
+      "experts": [
+        "Support&Resistance",
+        "Market\\LT Watermark MT4",
+        "LPH_Institutional_Derivatives_Map",
+        "FXSSI.COT",
+        "Market\\Ziwox COT report"
+      ]
+    }
+  ],
+  "archive_path": "files/MT4_LPH_Institutional_Indicators_and_EAs.zip",
+  "fileUrl": "https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/files/MT4_LPH_Institutional_Indicators_and_EAs.zip",
+  "fileSize": "ZIP \u2022 5.1 MB",
+  "updated": "Nov 2026",
+  "screenshots": [
+    {
+      "path": "assets/screenshots/lph-institutional-templates/xauusd_d1_liquidity_flow_terminal.jpg",
+      "caption": "Gold Daily Liquidity Flow template layout showing Volume Profile histogram, VWAP, PDH/PDL, and PAXG orderbook overlay.",
+      "kind": "chart_screenshot"
+    },
+    {
+      "path": "assets/screenshots/lph-institutional-templates/institutional_zones_nas100_h4_banner.png",
+      "caption": "Dark Institutional Zones + TDI subwindow layout matching `TGT. 1 A2 metals, index.tpl` structure.",
+      "kind": "chart_screenshot"
+    }
+  ]
+}

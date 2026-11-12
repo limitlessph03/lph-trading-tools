@@ -1,0 +1,10 @@
+Create a crystal-clear, beginner-friendly Limitless PH onboarding video for installing ANY Limitless PH tool on MetaTrader 4 & MetaTrader 5.
+
+STORYBOARD & TEACHING GOALS:
+1. Intro (0:00-0:25): Reassure beginners that installing MT4/MT5 tools takes 2 minutes once you know the 4 Data Folder destinations.
+2. File -> Open Data Folder Walkthrough: Contrast MQL4/MQL5 subfolders (`Indicators/`, `Experts/`, `Include/`, `Presets/`) plus top-level MT4 `templates/`.
+3. Crucial Clarification: Explain clearly why non-trading dashboards (`GoldRetrace`, `Pain Risk Dashboard`, `ExtensionMap`, `PAXG Cluster EA`) live in `Experts/` (OnTick/WebRequest) yet place ZERO trades.
+4. WebRequest & Presets: Walk through Tools -> Options -> Expert Advisors -> Allow WebRequest and loading `.set` files via Inputs -> Load.
+5. Troubleshooting Close: Explain the top 3 fixes (Include headers first, MT4 vs MT5 `.tpl` non-interchangeability, Navigator Refresh).
+
+STRICT RULES: Follow only facts in the attached source docs; clean Limitless PH mentor tone; no profit claims.

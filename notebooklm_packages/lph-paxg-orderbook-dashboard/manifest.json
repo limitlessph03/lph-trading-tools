@@ -1,0 +1,33 @@
+{
+  "id": "lph-paxg-orderbook-dashboard",
+  "title": "LPH PAXG OrderBook & Price Walls Dashboard",
+  "platform": "MT4 / MT5",
+  "version": "v1.05 Cluster / Fixed Walls",
+  "places_orders_in_code": false,
+  "sources": [
+    {
+      "file": "01_source_lph-paxg-orderbook-dashboard.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "01_source_lph-paxg-orderbook-dashboard_illustrated.pdf",
+      "mime_type": "application/pdf"
+    },
+    {
+      "file": "install_quickstart.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "screenshots/paxg_binance_orderbook_xauusd_h1.png",
+      "caption": "PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE running on XAUUSDzero H1 displaying Bid/Ask volume delta, Liquidity Bias: BULLISH, and mapped Bid/Ask walls.",
+      "mime_type": "image/png"
+    },
+    {
+      "file": "screenshots/paxg_orderbook_price_walls.jpg",
+      "caption": "Detailed view of BINANCE PAXG ORDER BOOK panel highlighting Largest Ask wall (4223.66) against chart structure.",
+      "mime_type": "image/jpeg"
+    }
+  ],
+  "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+  "download_zip": "lph-paxg-orderbook-dashboard_notebooklm_package.zip"
+}

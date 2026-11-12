@@ -2,8 +2,9 @@
   :root{--bg:#020617;--panel:#071426;--line:rgba(255,255,255,.09);--text:#f8fafc;--muted:#94a3b8;--gold:#f5c542;--cyan:#22d3ee}
   *{box-sizing:border-box}.lph-tools{min-height:100vh;padding:34px 0 64px;background:radial-gradient(800px circle at 15% 10%,rgba(34,211,238,.09),transparent 40%),radial-gradient(800px circle at 85% 25%,rgba(245,197,66,.07),transparent 40%),var(--bg);color:var(--text);font:15px/1.5 Arial,sans-serif}.lph-wrap{width:min(1180px,calc(100% - 32px));margin:auto}.lph-note{border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.04);border-radius:12px;padding:15px 20px;margin-bottom:26px;color:var(--muted);font-size:14px;text-align:center}.lph-note strong{color:var(--cyan)}.lph-eyebrow{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.lph-tools h1{font-size:clamp(32px,4vw,50px);margin:10px 0 7px}.lph-sub{color:var(--muted);font-size:17px;line-height:1.55;margin:0 0 26px}.lph-controls{display:flex;gap:11px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}.lph-filters{display:flex;gap:7px;flex-wrap:wrap}.lph-filter{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);padding:10px 15px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer}.lph-filter.active{background:linear-gradient(135deg,var(--gold),#ffd86b);color:#0d0a04}.lph-search{min-width:240px;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);color:#fff;font-size:14px}.lph-section{margin:28px 0 12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.lph-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lph-card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(7,20,38,.9),rgba(5,13,26,.9));padding:23px;display:flex;justify-content:space-between;gap:20px;align-items:center}.lph-card.featured{border-color:rgba(245,197,66,.32);box-shadow:0 12px 35px rgba(0,0,0,.18)}.lph-info{min-width:0}.lph-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px}.lph-tag,.lph-pill{font-size:11px;font-weight:800;border-radius:999px;padding:5px 10px;text-transform:uppercase}.lph-tag{background:var(--gold);color:#121008}.lph-pill{border:1px solid var(--line);color:var(--muted)}.lph-name{font-size:20px;line-height:1.3;margin:0 0 7px}.lph-desc{font-size:15px;line-height:1.55;color:var(--muted);margin:0}.lph-action{flex:0 0 auto;text-align:right}.lph-download{display:inline-flex;padding:11px 19px;border-radius:999px;border:1px solid rgba(34,211,238,.35);color:var(--cyan);font-size:14px;font-weight:800;text-decoration:none}.lph-download:hover{background:var(--cyan);color:#02111a}.lph-coming{display:inline-flex;padding:10px 15px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:800}.lph-size{display:block;color:#64748b;font-size:12px;margin-top:6px}.lph-empty{grid-column:1/-1;padding:38px;text-align:center;color:var(--muted);font-size:15px}
   /* Keep the compact Trading Tools scale; larger typography belongs to Traders Hub. */
-  .lph-tools{padding:30px 0 60px;font:initial;font-family:Arial,sans-serif}.lph-note{padding:13px 18px;margin-bottom:24px;font-size:12px}.lph-eyebrow{font-size:11px}.lph-tools h1{font-size:clamp(28px,4vw,46px);margin:10px 0 6px}.lph-sub{font-size:14px;line-height:normal;margin:0 0 24px}.lph-controls{gap:10px;margin-bottom:20px}.lph-filters{gap:6px}.lph-filter{padding:8px 13px;font-size:initial}.lph-search{min-width:220px;padding:9px 14px;font-size:initial}.lph-section{margin:26px 0 10px;font-size:11px}.lph-list{gap:12px}.lph-card{padding:20px;gap:18px}.lph-meta{gap:7px;margin-bottom:7px}.lph-tag,.lph-pill{font-size:10px;padding:4px 9px}.lph-name{font-size:16px;line-height:normal;margin:0 0 5px}.lph-desc{font-size:12px;line-height:1.45}.lph-download{padding:10px 18px;font-size:12px}.lph-coming{padding:9px 14px;font-size:11px}.lph-size{font-size:10px;margin-top:5px}.lph-empty{padding:35px;font-size:initial}
-  @media(max-width:760px){.lph-list{grid-template-columns:1fr}.lph-card{align-items:flex-start;flex-direction:column}.lph-action{width:100%;text-align:left}.lph-controls{align-items:stretch;flex-direction:column}.lph-search{width:100%}}
+  .lph-tools{padding:30px 0 60px;font:initial;font-family:Arial,sans-serif}.lph-note{padding:13px 18px;margin-bottom:24px;font-size:12px}.lph-eyebrow{font-size:11px}.lph-tools h1{font-size:clamp(28px,4vw,46px);margin:10px 0 6px}.lph-sub{font-size:14px;line-height:normal;margin:0 0 24px}.lph-controls{gap:10px;margin-bottom:20px}.lph-filters{gap:6px}.lph-filter{padding:8px 13px;font-size:initial}.lph-search{min-width:220px;padding:9px 14px;font-size:initial}.lph-section{margin:26px 0 10px;font-size:11px}.lph-list{gap:16px}.lph-card{padding:20px;gap:14px;flex-direction:column;align-items:stretch;justify-content:space-between}.lph-thumb-wrap{width:100%;aspect-ratio:1/1;max-height:360px;border-radius:12px;overflow:hidden;background:#020617;border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center}.lph-thumb{width:100%;height:100%;object-fit:contain;display:block}.lph-meta{gap:7px;margin-bottom:7px}.lph-tag,.lph-pill{font-size:10px;padding:4px 9px}.lph-name{font-size:16px;line-height:normal;margin:0 0 5px}.lph-desc{font-size:12px;line-height:1.45}.lph-action{display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:4px}.lph-action-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lph-download{padding:10px 18px;font-size:12px}.lph-watch{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid rgba(245,197,66,.45);background:rgba(245,197,66,.1);color:var(--gold);font-size:11px;font-weight:800;cursor:pointer}.lph-watch:hover{background:var(--gold);color:#0d0a04}.lph-coming{padding:9px 14px;font-size:11px}.lph-size{font-size:11px;color:#64748b;margin-top:0}.lph-empty{padding:35px;font-size:initial}
+  .lph-vmodal{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.86);display:flex;align-items:center;justify-content:center;padding:18px}.lph-vmodal[hidden]{display:none}.lph-vbox{width:min(820px,100%);background:var(--panel);border:1px solid rgba(34,211,238,.35);border-radius:16px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}.lph-vhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.lph-vtitle{margin:0;font-size:15px;color:#fff}.lph-vmeta{font-size:11px;color:var(--muted)}.lph-vclose{border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:6px 13px;font-size:11px;font-weight:700;cursor:pointer}.lph-vframe{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}.lph-vframe video{width:100%;height:100%;display:block;object-fit:contain}
+  @media(max-width:760px){.lph-list{grid-template-columns:1fr}.lph-action{width:100%;align-items:flex-start;text-align:left}.lph-controls{align-items:stretch;flex-direction:column}.lph-search{width:100%}}
 </style>
 <div class="lph-tools"><div class="lph-wrap">
   <div class="lph-note"><strong>Decision-support tools only.</strong> Limitless PH does not provide an automated-trading product in this repository. Trading involves risk.</div>
@@ -20,31 +21,70 @@
       <button class="lph-filter" data-filter="utilities">Utilities</button>
     </div>
     <input id="lphSearch" class="lph-search" type="search" placeholder="Search tools…" aria-label="Search trading tools">
+    <button id="lphGuideVideoBtn" type="button" class="lph-watch" hidden>&#9654; Install Guide Video</button>
   </div>
   <div id="lphTools" class="lph-list"><div class="lph-empty">Loading latest tools…</div></div>
 </div></div>
+<div id="lphVideoModal" class="lph-vmodal" hidden role="dialog" aria-modal="true" aria-labelledby="lphModalTitle">
+  <div class="lph-vbox">
+    <div class="lph-vhead">
+      <div><h3 id="lphModalTitle" class="lph-vtitle">Tutorial</h3><div id="lphModalMeta" class="lph-vmeta"></div></div>
+      <button id="lphModalClose" type="button" class="lph-vclose">Close</button>
+    </div>
+    <div class="lph-vframe"><video id="lphModalVideo" controls playsinline preload="metadata"></video></div>
+  </div>
+</div>
 <script>
 (function(){
-  var registry='https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/tools.json';
+  var params=new URLSearchParams(window.location.search);
+  var isLocal=(location.hostname==='127.0.0.1'||location.hostname==='localhost');
+  var pm=params.get('preview');
+  var previewTool=pm==='staged'&&params.get('tool')&&/^[a-z0-9-]+$/.test(params.get('tool'))?params.get('tool'):null;
+  var registry=(isLocal&&pm==='batch')?'./staging/tools.batch.preview.json':((isLocal&&previewTool)?('./staging/'+previewTool+'/video/tools.preview.json'):'https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/tools.json');
   var tools=[],filter='all',query='';
   var container=document.getElementById('lphTools');
+  var modal=document.getElementById('lphVideoModal'),modalVid=document.getElementById('lphModalVideo'),modalTitle=document.getElementById('lphModalTitle'),modalMeta=document.getElementById('lphModalMeta');
   function esc(value){var d=document.createElement('div');d.textContent=value||'';return d.innerHTML}
+  function closeModal(){modalVid.pause();modalVid.removeAttribute('src');modalVid.load();modal.hidden=true}
+  function openModal(tool){
+    var v=tool&&tool.tutorialVideo;if(!v||!v.url)return;
+    modalTitle.textContent=v.title||(tool.name+' Tutorial');
+    modalMeta.textContent=[tool.version,v.resolution,v.durationFormatted].filter(Boolean).join(' • ');
+    modalVid.poster=v.posterUrl||'';modalVid.src=v.url;modal.hidden=false;
+  }
+  document.getElementById('lphModalClose').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeModal()});
   function matches(tool){
-    var f=filter==='all'||(filter==='featured'&&tool.featured)||tool.platform===filter||tool.category===filter;
-    var text=((tool.name||'')+' '+(tool.description||'')+' '+(tool.platform||'')).toLowerCase();
+    var plat=tool.platform||'';
+    var platMatch=plat===filter||((filter==='MT4'||filter==='MT5')&&plat.indexOf(filter)>-1);
+    var f=filter==='all'||(filter==='featured'&&tool.featured)||platMatch||tool.category===filter;
+    var text=((tool.name||'')+' '+(tool.description||'')+' '+plat).toLowerCase();
     return f&&text.indexOf(query)>-1;
   }
   function render(){
     var visible=tools.filter(matches);if(!visible.length){container.innerHTML='<div class="lph-empty">No matching tools found.</div>';return}
     container.innerHTML=visible.map(function(tool){
+      var thumb=tool.imageUrl
+        ? '<div class="lph-thumb-wrap"><img class="lph-thumb" src="'+esc(tool.imageUrl)+'" alt="'+esc(tool.name)+'" loading="lazy"></div>'
+        : '';
       var action=tool.availability==='coming-soon'
         ? '<span class="lph-coming">Coming soon</span>'
         : '<a class="lph-download" href="'+esc(tool.downloadUrl)+'" target="_top" rel="noopener noreferrer">View download</a>';
-      return '<article class="lph-card '+(tool.featured?'featured':'')+'"><div class="lph-info"><div class="lph-meta"><span class="lph-tag">'+esc(tool.categoryLabel)+'</span><span class="lph-pill">'+esc(tool.platform)+'</span><span class="lph-pill">'+esc(tool.version)+'</span></div><h3 class="lph-name">'+esc(tool.name)+'</h3><p class="lph-desc">'+esc(tool.description)+'</p></div><div class="lph-action">'+action+'<span class="lph-size">'+esc(tool.fileSize)+'</span></div></article>'
-    }).join('')
+      var watch=(tool.tutorialVideo&&tool.tutorialVideo.url)
+        ? '<button type="button" class="lph-watch" data-watch-id="'+esc(tool.id)+'">&#9654; Watch Tutorial'+(tool.tutorialVideo.durationFormatted?' ('+esc(tool.tutorialVideo.durationFormatted)+')':'')+'</button>'
+        : '';
+      return '<article class="lph-card '+(tool.featured?'featured':'')+'">'+thumb+'<div class="lph-info"><div class="lph-meta"><span class="lph-tag">'+esc(tool.categoryLabel)+'</span><span class="lph-pill">'+esc(tool.platform)+'</span><span class="lph-pill">'+esc(tool.version)+'</span></div><h3 class="lph-name">'+esc(tool.name)+'</h3><p class="lph-desc">'+esc(tool.description)+'</p></div><div class="lph-action"><div class="lph-action-btns">'+action+watch+'</div><span class="lph-size">'+esc(tool.fileSize)+'</span></div></article>'
+    }).join('');
+    container.querySelectorAll('.lph-watch').forEach(function(btn){btn.addEventListener('click',function(){var tid=btn.getAttribute('data-watch-id');var t=tools.find(function(x){return x.id===tid});if(t)openModal(t)})});
   }
   document.querySelectorAll('.lph-filter').forEach(function(button){button.addEventListener('click',function(){document.querySelectorAll('.lph-filter').forEach(function(b){b.classList.remove('active')});button.classList.add('active');filter=button.getAttribute('data-filter');render()})});
   document.getElementById('lphSearch').addEventListener('input',function(e){query=e.target.value.toLowerCase().trim();render()});
   fetch(registry+'?v='+Date.now()).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(data){tools=Array.isArray(data)?data:[];render()}).catch(function(){container.innerHTML='<div class="lph-empty">Tools registry is temporarily unavailable. Please refresh shortly.</div>'});
+  var guidesUrl=(isLocal&&(pm==='batch'||pm==='staged'))?'./staging/video_guides.preview.json':'https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/video_guides.json';
+  fetch(guidesUrl+'?v='+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(g){
+    var gv=g&&g['universal-mt4-mt5-installation'];var gb=document.getElementById('lphGuideVideoBtn');
+    if(gv&&gv.url&&gb){gb.hidden=false;gb.textContent='▶ Install Guide'+(gv.durationFormatted?' ('+gv.durationFormatted+')':'');gb.addEventListener('click',function(){openModal({name:'Universal MT4 & MT5 Install Guide',version:gv.toolVersion||'Guide',tutorialVideo:gv})})}
+  }).catch(function(){});
 })();
 </script>

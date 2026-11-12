@@ -1,0 +1,681 @@
+{
+  "tool_id": "lph-gold-retrace-probability",
+  "name": "LPH Gold Retrace Probability",
+  "version": "MT4 v2.40 / MT5 v2.50",
+  "platform": "MT4 / MT5",
+  "category": "featured",
+  "featured": true,
+  "install_folders": [
+    "MQL4/Experts/",
+    "MQL5/Experts/"
+  ],
+  "places_orders_in_code": false,
+  "requires_webrequest_urls": [],
+  "uses_file_common": false,
+  "custom_includes": [],
+  "all_includes": [],
+  "supported_timeframes": [
+    "D1",
+    "H4"
+  ],
+  "supported_markets": [
+    "XAUUSD"
+  ],
+  "platform_parity_notes": [
+    "Version difference: MT4 `LPH_GoldRetrace_Context_MT4_v2.40_FINAL.mq4` reports v2.40, whereas MT5 `LPH_GoldRetrace_Context_MT5.mq5` reports v2.50."
+  ],
+  "extra_verified_notes": [
+    "CRITICAL INSTALL NOTE: Even though this is non-trading analytics, MetaTrader compiles it as an Expert Advisor (.mq4/.mq5 in MQL4/Experts or MQL5/Experts).",
+    "Requires adequate historical bar depth on XAUUSD; freshly opened charts with few bars show lower sample counts.",
+    "Reference Gold conditional recovery chart shown alongside documentation illustrates W-POC / conditional scenario framing rather than an automated signal."
+  ],
+  "sources": [
+    {
+      "filename": "LPH_GoldRetrace_Context_MT4_v2.40_FINAL.mq4",
+      "platform": "MT4",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL4/Experts/",
+      "version": "2.40",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "| - Places NO orders. Analysis / comparison only.                  |"
+      ],
+      "supported_timeframes_mentioned": [
+        "H4",
+        "D1"
+      ],
+      "supported_markets_mentioned": [
+        "XAUUSD"
+      ],
+      "inputs": [
+        {
+          "section": "Inputs",
+          "type_name": "string",
+          "name": "InpSymbol",
+          "default": "\"\"",
+          "comment": "blank = chart symbol"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpATRPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPriorRunBars",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpMinRunUpPct",
+          "default": "5.0",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpMinBodyATR",
+          "default": "0.40",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpModerateMaxATR",
+          "default": "1.00",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpMediumMaxATR",
+          "default": "2.00",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpForward3Days",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpForward5Days",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpMaxHistoryBars",
+          "default": "20000",
+          "comment": "scan cap; 0 = all available"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpMinBucketEvents",
+          "default": "30",
+          "comment": "fallback to ALL below this N"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpRecoveryUsesClose",
+          "default": "true",
+          "comment": "closed reclaim, not intraday high"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpUseVolumeContext",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpVolMAPeriod",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpHighVolRatio",
+          "default": "1.25",
+          "comment": "initial estimate from canonical suite"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpMinVolumeEvents",
+          "default": "30",
+          "comment": "fallback to body bucket below this N"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpModernStartYear",
+          "default": "2020",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpRecentStartYear",
+          "default": "2022",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpRegimeEMAPeriod",
+          "default": "50",
+          "comment": "structural trend classifier"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpRegimeSlopeBars",
+          "default": "20",
+          "comment": "EMA slope lookback in D1 bars"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpRegimeHalfLifeYears",
+          "default": "4.0",
+          "comment": "event-level recency weighting"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpSameRegimeBoost",
+          "default": "1.50",
+          "comment": "extra weight for same structural regime"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpMinWeightedEffectiveN",
+          "default": "20.0",
+          "comment": "below this, action falls back to matched-context P5"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpUseRegimeWeightedAction",
+          "default": "true",
+          "comment": "use weighted P5 for action headline when reliable"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpUseDecay",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDecayStepATR",
+          "default": "0.25",
+          "comment": "P(next +0.25 ATR | already reached X)"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDecayMaxATR",
+          "default": "2.00",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDecayStrongPct",
+          "default": "60.0",
+          "comment": "display/action classification only"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDecayWeakPct",
+          "default": "45.0",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpActiveWindowDays",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDeepRunnerATR",
+          "default": "1.00",
+          "comment": "below trigger low"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpInvalidateOnH4Close",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpInvalidateOnD1Close",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpDrawLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpShowPanel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpExportCSV",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpAlerts",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPanelCorner",
+          "default": "CORNER_LEFT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "28",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpPanelStartMinimized",
+          "default": "false",
+          "comment": "start with compact panel"
+        }
+      ],
+      "line_count": 1471,
+      "size_bytes": 56121,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_GoldRetrace_Context_MT4_v2.40_FINAL.ex4"
+    },
+    {
+      "filename": "LPH_GoldRetrace_Context_MT5.mq5",
+      "platform": "MT5",
+      "component_role": "Expert Advisor (Read-Only)",
+      "classification": "Read-Only Expert Advisor Dashboard \u2014 Places NO Orders",
+      "install_folder": "MQL5/Experts/",
+      "version": "2.50",
+      "descriptions": [],
+      "includes": [],
+      "web_urls": [],
+      "uses_file_common": false,
+      "places_orders": false,
+      "trade_functions_found": [],
+      "readonly_notices": [
+        "| - Places NO orders. Analysis / comparison only.                  |"
+      ],
+      "supported_timeframes_mentioned": [
+        "H4",
+        "D1"
+      ],
+      "supported_markets_mentioned": [
+        "XAUUSD"
+      ],
+      "inputs": [
+        {
+          "section": "Inputs",
+          "type_name": "string",
+          "name": "InpSymbol",
+          "default": "\"\"",
+          "comment": "blank = chart symbol"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpATRPeriod",
+          "default": "14",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPriorRunBars",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpMinRunUpPct",
+          "default": "5.0",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpMinBodyATR",
+          "default": "0.40",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpModerateMaxATR",
+          "default": "1.00",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpMediumMaxATR",
+          "default": "2.00",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpForward3Days",
+          "default": "3",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpForward5Days",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpMaxHistoryBars",
+          "default": "20000",
+          "comment": "scan cap; 0 = all available"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpMinBucketEvents",
+          "default": "30",
+          "comment": "fallback to ALL below this N"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpModernStartYear",
+          "default": "2020",
+          "comment": "modern Gold era"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpRecentStartYear",
+          "default": "2022",
+          "comment": "recent Gold era"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpRegimeEMAPeriod",
+          "default": "50",
+          "comment": "D1 structural trend classifier"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpRegimeSlopeBars",
+          "default": "20",
+          "comment": "EMA slope lookback in D1 bars"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpRegimeHalfLifeYears",
+          "default": "4.0",
+          "comment": "recency half-life for event weighting"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpSameRegimeBoost",
+          "default": "1.50",
+          "comment": "extra weight for same structural regime"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpMinWeightedEffectiveN",
+          "default": "20.0",
+          "comment": "weighted historical read falls back below this N"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpUseRegimeWeightedAction",
+          "default": "true",
+          "comment": "retain legacy input; selects historical P5 display"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpRecoveryUsesClose",
+          "default": "true",
+          "comment": "closed reclaim, not intraday high"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpUseVolumeContext",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpVolMAPeriod",
+          "default": "20",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpHighVolRatio",
+          "default": "1.25",
+          "comment": "initial estimate from canonical suite"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpMinVolumeEvents",
+          "default": "30",
+          "comment": "fallback to body bucket below this N"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpUseDecay",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDecayStepATR",
+          "default": "0.25",
+          "comment": "P(next +0.25 ATR | already reached X)"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDecayMaxATR",
+          "default": "2.00",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDecayStrongPct",
+          "default": "60.0",
+          "comment": "legacy input retained; no action classification"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDecayWeakPct",
+          "default": "45.0",
+          "comment": "legacy input retained; no action classification"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpActiveWindowDays",
+          "default": "5",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "double",
+          "name": "InpDeepRunnerATR",
+          "default": "1.00",
+          "comment": "below trigger low"
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpInvalidateOnH4Close",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpInvalidateOnD1Close",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpDrawLevels",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpShowPanel",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpExportCSV",
+          "default": "true",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpAlerts",
+          "default": "false",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPanelCorner",
+          "default": "CORNER_LEFT_UPPER",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPanelX",
+          "default": "12",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "int",
+          "name": "InpPanelY",
+          "default": "28",
+          "comment": ""
+        },
+        {
+          "section": "Inputs",
+          "type_name": "bool",
+          "name": "InpPanelStartMinimized",
+          "default": "false",
+          "comment": "start with compact panel"
+        }
+      ],
+      "line_count": 1595,
+      "size_bytes": 59461,
+      "has_compiled_binary": true,
+      "compiled_binary_name": "LPH_GoldRetrace_Context_MT5.ex5"
+    }
+  ],
+  "presets": [],
+  "templates": [],
+  "archive_path": "files/LPH_Gold_Retrace_Probability_MT4_MT5.zip",
+  "fileUrl": "https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/files/LPH_Gold_Retrace_Probability_MT4_MT5.zip",
+  "fileSize": "ZIP \u2022 237 KB",
+  "updated": "Nov 2026",
+  "screenshots": [
+    {
+      "path": "assets/screenshots/lph-gold-retrace-probability/xauusd_h4_recovery_levels_reference.png",
+      "caption": "Reference XAUUSD H4 conditional probability & recovery map illustrating sample confidence intervals and structural invalidation levels.",
+      "kind": "chart_screenshot"
+    }
+  ]
+}

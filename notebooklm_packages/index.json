@@ -1,0 +1,533 @@
+[
+  {
+    "id": "universal-mt4-mt5-installation",
+    "title": "Universal MT4 & MT5 Installation & Troubleshooting Guide",
+    "sources": [
+      {
+        "file": "01_source_universal-mt4-mt5-installation.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_universal-mt4-mt5-installation_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "screenshots/all_scanners_radar_tradability.png",
+        "caption": "Custom Indicators (`Quant Radar`, `LPH4`, `MacroTechnical`, `Manual Tradability`) live in MQL4/Indicators or MQL5/Indicators.",
+        "mime_type": "image/png"
+      },
+      {
+        "file": "screenshots/paxg_binance_orderbook_xauusd_h1.png",
+        "caption": "Live API EAs (`PAXG OrderBook EA`, `MacroBridge_EA`) and OnTick dashboards (`GoldRetrace`, `Pain Risk`) go in Experts/.",
+        "mime_type": "image/png"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "universal-mt4-mt5-installation_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-extension-probability-map",
+    "title": "LPH Canonical Probability Suite (MT4 v4.31 / MT5 v4.31)",
+    "platform": "MT4 / MT5",
+    "version": "v4.31",
+    "places_orders_in_code": false,
+    "sources": [
+      {
+        "file": "01_source_lph-extension-probability-map.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-extension-probability-map_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/canonical_probability_suite_xauusd_d1.png",
+        "caption": "LPH Canonical Probability Suite on XAUUSD D1 showing EXT VERDICT, Volume Pace 1.06x, Pullback Map (Clean Revert vs Base Deep), and plotted EXT ATR target levels.",
+        "mime_type": "image/png"
+      },
+      {
+        "file": "screenshots/pullback_zone_xauusd_m30.jpg",
+        "caption": "XAUUSDzero M30 reaction inside Zone 1 (1.5x ATR) after Trigger (0.5x ATR), with historical Zone 2 Avg Deep and Stop Loss context.",
+        "mime_type": "image/jpeg"
+      },
+      {
+        "file": "screenshots/probability_suite_nas100_h4.png",
+        "caption": "NAS100 H4 Quant & Probability Suite overlay displaying DEEP PATH zone boundaries and risk-to-reward reference levels.",
+        "mime_type": "image/png"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-extension-probability-map_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-gold-retrace-probability",
+    "title": "LPH Gold Retrace Context (MT4 v2.40 / MT5 v2.50)",
+    "platform": "MT4 / MT5",
+    "version": "MT4 v2.40 / MT5 v2.50",
+    "places_orders_in_code": false,
+    "sources": [
+      {
+        "file": "01_source_lph-gold-retrace-probability.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-gold-retrace-probability_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/xauusd_h4_recovery_levels_reference.png",
+        "caption": "Reference XAUUSD H4 conditional probability & recovery map illustrating sample confidence intervals and structural invalidation levels.",
+        "mime_type": "image/png"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-gold-retrace-probability_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-trendfib-volume-confluence",
+    "title": "LPH Auto TrendFib + Volume Confluence",
+    "platform": "MT4 / MT5",
+    "version": "MT4 v1.00 (Fixed) / MT5",
+    "places_orders_in_code": false,
+    "sources": [
+      {
+        "file": "01_source_lph-trendfib-volume-confluence.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-trendfib-volume-confluence_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/trendfib_volume_confluence_chart.jpg",
+        "caption": "LPH Auto TrendFib Volume Confluence plotted on a chart showing automatic trendline, Fibonacci levels (23.6%\u201378.6%), and zone confluence.",
+        "mime_type": "image/jpeg"
+      },
+      {
+        "file": "screenshots/recommended_settings_matrix.png",
+        "caption": "Verified asset-class parameter tuning matrix across FX Majors, Metals (XAU/XAG), and Indices.",
+        "mime_type": "image/png"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-trendfib-volume-confluence_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-institutional-zones",
+    "title": "LPH Institutional Zones v1.20",
+    "platform": "MT4 / MT5",
+    "version": "v1.20 FINAL",
+    "places_orders_in_code": false,
+    "sources": [
+      {
+        "file": "01_source_lph-institutional-zones.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-institutional-zones_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/xauusd_d1_liquidity_flow_terminal.jpg",
+        "caption": "Authentic XAUUSD Daily chart showing LPH Institutional Zones Volume Profile histogram, PDH/PDL levels, and Daily VWAP.",
+        "mime_type": "image/jpeg"
+      },
+      {
+        "file": "screenshots/institutional_zones_nas100_h4_banner.png",
+        "caption": "NAS100 H4 chart view with Weekly POC (W POC), Daily POC (D POC), Daily VWAP, PDH/PDL, Pivot levels, and amber/blue zone bands.",
+        "mime_type": "image/png"
+      },
+      {
+        "file": "screenshots/institutional_zones_patch_overview.png",
+        "caption": "Institutional Zones v1.20 Volume Profile Engine overview highlighting POC/HVN/LVN zones and structure-map usage rule.",
+        "mime_type": "image/png"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-institutional-zones_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-macro-technical-multiscanner",
+    "title": "LPH Macro-Technical Multi-Scanner & Fade Context Suite",
+    "platform": "MT4 / MT5",
+    "version": "v1.20",
+    "places_orders_in_code": false,
+    "sources": [
+      {
+        "file": "01_source_lph-macro-technical-multiscanner.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-macro-technical-multiscanner_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/macro_technical_fade_context_nzdjpy_h4.png",
+        "caption": "LPH Macro-Technical + Fade Context panel on NZDJPYzero H4 showing Macro Base/Quote differentials, D1/H4/H1/M15 gates, NY Fade Context, and BUY READY - FAILED BREAKDOWN.",
+        "mime_type": "image/png"
+      },
+      {
+        "file": "screenshots/multiscanner_quant_radar_lph4.png",
+        "caption": "Multi-panel workspace combining Multi-Pair Quant Radar, LPH4 H4/D1 Multi-Scanner (BUY READY / SELL READY), and LPH MacroTechnical Multi-Scanner.",
+        "mime_type": "image/png"
+      },
+      {
+        "file": "screenshots/macro_technical_alerts_cadjpy.png",
+        "caption": "Live MT4 Alert popup log alongside Fade Context panel showing 'DO NOT CHASE - H4 EXTENDED (3.90 ATR)' and ALL GREEN / ALL RED multi-pair gate alerts.",
+        "mime_type": "image/png"
+      },
+      {
+        "file": "screenshots/lph4_scanner_sell_ready_eurjpy.jpg",
+        "caption": "Close-up of LPH4 H4/D1 Multi-Scanner highlighting an active SELL READY row on EURJPYzero with entry and TP1/TP2 projection levels.",
+        "mime_type": "image/jpeg"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-macro-technical-multiscanner_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-paxg-orderbook-dashboard",
+    "title": "LPH PAXG OrderBook & Price Walls Dashboard",
+    "platform": "MT4 / MT5",
+    "version": "v1.05 Cluster / Fixed Walls",
+    "places_orders_in_code": false,
+    "sources": [
+      {
+        "file": "01_source_lph-paxg-orderbook-dashboard.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-paxg-orderbook-dashboard_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/paxg_binance_orderbook_xauusd_h1.png",
+        "caption": "PAXG_Binance_OrderBook_Panel_EA_v105_CLUSTER_MODE running on XAUUSDzero H1 displaying Bid/Ask volume delta, Liquidity Bias: BULLISH, and mapped Bid/Ask walls.",
+        "mime_type": "image/png"
+      },
+      {
+        "file": "screenshots/paxg_orderbook_price_walls.jpg",
+        "caption": "Detailed view of BINANCE PAXG ORDER BOOK panel highlighting Largest Ask wall (4223.66) against chart structure.",
+        "mime_type": "image/jpeg"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-paxg-orderbook-dashboard_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-computational-hedge-guard",
+    "title": "LPH Computational Hedge Guard (v1.00.2 RC)",
+    "platform": "MT4 / MT5",
+    "version": "v1.00.2 RC",
+    "places_orders_in_code": true,
+    "sources": [
+      {
+        "file": "01_source_lph-computational-hedge-guard.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-computational-hedge-guard_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/hedge_guard_hero_banner.png",
+        "caption": "LPH Computational Hedge Guard architecture overview banner illustrating exposure monitoring, margin survival, and active safety gates.",
+        "mime_type": "image/png"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-computational-hedge-guard_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-analysis-risk-utilities",
+    "title": "LPH Analysis & Risk Utilities Suite (MT4)",
+    "platform": "MT4",
+    "version": "v2.0.0 (Clean MT4)",
+    "places_orders_in_code": true,
+    "sources": [
+      {
+        "file": "01_source_lph-analysis-risk-utilities.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-analysis-risk-utilities_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/pain_risk_dashboard_fullscreen.jpg",
+        "caption": "LPH Open Positions Pain Dashboard fullscreen triage view ranking worst tickets by Pain Score, symbol exposure summary, and action guide.",
+        "mime_type": "image/jpeg"
+      },
+      {
+        "file": "screenshots/pain_risk_dashboard_eurusd_h4.jpg",
+        "caption": "In-chart compact view of LPH Open Position Pain / Risk Dashboard overlaid cleanly in the upper right of EURUSDzero H4.",
+        "mime_type": "image/jpeg"
+      },
+      {
+        "file": "screenshots/manual_tradability_usdchf.png",
+        "caption": "LPH Manual Tradability Advisor showing ORDERLY regime (Score 90/100, ER20 0.37, Cross16 0, Spread/ATR 2.8%) on USDCHF.",
+        "mime_type": "image/png"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-analysis-risk-utilities_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-mt4-indicator-library",
+    "title": "LPH MT4 Indicator Library",
+    "platform": "MT4",
+    "version": "v2.0.0 (Clean MT4)",
+    "places_orders_in_code": false,
+    "sources": [
+      {
+        "file": "01_source_lph-mt4-indicator-library.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-mt4-indicator-library_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/all_scanners_radar_tradability.png",
+        "caption": "Full MT4 analytical workspace running Multi-Pair Quant Radar, LPH4 Multi-Scanner, MacroTechnical, and Multi-Asset Tradability together.",
+        "mime_type": "image/png"
+      },
+      {
+        "file": "screenshots/pain_risk_dashboard_eurusd_h4.jpg",
+        "caption": "Example chart overlay combining Institutional Zones, VWAP, and Open Position Pain Risk triage on EURUSDzero H4.",
+        "mime_type": "image/jpeg"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-mt4-indicator-library_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-mt4-complete-suite",
+    "title": "LPH MT4 Complete Suite (Indicators, EAs, Presets & Templates)",
+    "platform": "MT4",
+    "version": "v2.0.0 (Clean MT4)",
+    "places_orders_in_code": true,
+    "sources": [
+      {
+        "file": "01_source_lph-mt4-complete-suite.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-mt4-complete-suite_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/all_scanners_radar_tradability.png",
+        "caption": "Multi-panel MT4 institutional workspace running Quant Radar, LPH4 Scanner, MacroTechnical, and Multi-Asset Tradability.",
+        "mime_type": "image/png"
+      },
+      {
+        "file": "screenshots/xauusd_d1_liquidity_flow_terminal.jpg",
+        "caption": "XAUUSD Daily Liquidity Flow Terminal template combining Volume Profile, PDH/PDL, Daily VWAP, and Binance PAXG OrderBook.",
+        "mime_type": "image/jpeg"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-mt4-complete-suite_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-institutional-templates",
+    "title": "LPH Institutional Chart Templates Pack (MT4 `.tpl`)",
+    "platform": "MT4",
+    "version": "v2.0.0 (Clean MT4)",
+    "places_orders_in_code": false,
+    "sources": [
+      {
+        "file": "01_source_lph-institutional-templates.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-institutional-templates_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/xauusd_d1_liquidity_flow_terminal.jpg",
+        "caption": "Gold Daily Liquidity Flow template layout showing Volume Profile histogram, VWAP, PDH/PDL, and PAXG orderbook overlay.",
+        "mime_type": "image/jpeg"
+      },
+      {
+        "file": "screenshots/institutional_zones_nas100_h4_banner.png",
+        "caption": "Dark Institutional Zones + TDI subwindow layout matching `TGT. 1 A2 metals, index.tpl` structure.",
+        "mime_type": "image/png"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-institutional-templates_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-mt5-indicator-library",
+    "title": "LPH MT5 Indicator Library",
+    "platform": "MT5",
+    "version": "v2.0.0 (Header Fixed)",
+    "places_orders_in_code": false,
+    "sources": [
+      {
+        "file": "01_source_lph-mt5-indicator-library.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-mt5-indicator-library_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/all_scanners_radar_tradability.png",
+        "caption": "Multi-panel scanner, Quant Radar, MacroTechnical, and Multi-Asset Tradability workflow visualization.",
+        "mime_type": "image/png"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-mt5-indicator-library_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-mt5-tools",
+    "title": "LPH MT5 Analysis & Risk Utilities (EAs)",
+    "platform": "MT5",
+    "version": "v2.0.0 (Clean MT5)",
+    "places_orders_in_code": true,
+    "sources": [
+      {
+        "file": "01_source_lph-mt5-tools.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-mt5-tools_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/pain_risk_dashboard_fullscreen.jpg",
+        "caption": "LPH Open Positions Pain Risk Dashboard fullscreen layout showing per-ticket pain scores and symbol exposure triage.",
+        "mime_type": "image/jpeg"
+      },
+      {
+        "file": "screenshots/manual_tradability_usdchf.png",
+        "caption": "Tradability state filter companion output (`ORDERLY / CAUTION / CHAOTIC`) paired with MT5 account risk workflow.",
+        "mime_type": "image/png"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-mt5-tools_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-multi-pair-quant-radar",
+    "title": "Multi-Pair Quant Radar v3.81 (MT4 & MT5)",
+    "platform": "MT4 / MT5",
+    "version": "v3.81",
+    "places_orders_in_code": false,
+    "sources": [
+      {
+        "file": "01_source_lph-multi-pair-quant-radar.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-multi-pair-quant-radar_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/quant_radar_and_scanners.png",
+        "caption": "Multi-Pair Quant Radar top-left table showing MONITORING, DEEP PATH, IN VALUE ZONE, SHALLOW BOUNCE, P(CLEAN), P(DEEP), and Target Zones.",
+        "mime_type": "image/png"
+      },
+      {
+        "file": "screenshots/quant_radar_h4_table.png",
+        "caption": "Multi-Pair Quant Radar paired with LPH MacroTechnical Multi-Scanner and LPH4 H4/D1 Multi-Scanner.",
+        "mime_type": "image/png"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-multi-pair-quant-radar_notebooklm_package.zip"
+  },
+  {
+    "id": "lph-manual-tradability-advisor",
+    "title": "LPH Manual Tradability Advisor & Multi-Asset Filter (v0.10 / v0.20)",
+    "platform": "MT4 / MT5",
+    "version": "v0.10 / v0.20",
+    "places_orders_in_code": false,
+    "sources": [
+      {
+        "file": "01_source_lph-manual-tradability-advisor.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "01_source_lph-manual-tradability-advisor_illustrated.pdf",
+        "mime_type": "application/pdf"
+      },
+      {
+        "file": "install_quickstart.md",
+        "mime_type": "text/markdown"
+      },
+      {
+        "file": "screenshots/manual_tradability_usdchf.png",
+        "caption": "LPH Manual Tradability single-chart panel showing ORDERLY Score 90/100, ER20 0.37, Cross16 0, ATR ratio 1.44x, Spread/ATR 2.8%.",
+        "mime_type": "image/png"
+      },
+      {
+        "file": "screenshots/multi_asset_tradability_table.png",
+        "caption": "Bottom-right Multi-Asset Tradability table ranking 20 pairs (ORDERLY 7, CAUTION 13, CHAOTIC 0) alongside LPH scanners.",
+        "mime_type": "image/png"
+      }
+    ],
+    "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+    "download_zip": "lph-manual-tradability-advisor_notebooklm_package.zip"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "universal-mt4-mt5-installation": {
+    "url": "https://firebasestorage.googleapis.com/v0/b/lph-quant-engine-staging.firebasestorage.app/o/tool_tutorials%2Funiversal-mt4-mt5-installation%2Funiversal-guide-v1-0-v1%2Fe202bb2e9599_MT4___MT5_Install_Guide.mp4?alt=media&token=87633b36-4738-57a6-be5e-af171e4e50b6",
+    "posterUrl": "https://firebasestorage.googleapis.com/v0/b/lph-quant-engine-staging.firebasestorage.app/o/tool_tutorials%2Funiversal-mt4-mt5-installation%2Funiversal-guide-v1-0-v1%2Fe202bb2e9599_MT4___MT5_Install_Guide_poster.jpg?alt=media&token=4908c8f6-8b0f-569d-ae2a-81a6d485d8fc",
+    "title": "Universal MT4 & MT5 Installation Guide Walkthrough",
+    "durationSeconds": 425.96,
+    "durationFormatted": "7:06",
+    "resolution": "1280x720",
+    "fileSizeLabel": "106.2 MB",
+    "fileSizeBytes": 111402232,
+    "versionTag": "v1",
+    "toolVersion": "Universal Guide v1.0",
+    "sha256": "e202bb2e9599f44d5fa89c31a41ae76db7b82c1ac1ca35b6be5d10c79c06ab66",
+    "storagePath": "gs://lph-quant-engine-staging.firebasestorage.app/tool_tutorials/universal-mt4-mt5-installation/universal-guide-v1-0-v1/e202bb2e9599_MT4___MT5_Install_Guide.mp4",
+    "updated": "2026-11-12"
+  }
+}

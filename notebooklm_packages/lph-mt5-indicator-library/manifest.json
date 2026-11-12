@@ -1,0 +1,28 @@
+{
+  "id": "lph-mt5-indicator-library",
+  "title": "LPH MT5 Indicator Library",
+  "platform": "MT5",
+  "version": "v2.0.0 (Header Fixed)",
+  "places_orders_in_code": false,
+  "sources": [
+    {
+      "file": "01_source_lph-mt5-indicator-library.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "01_source_lph-mt5-indicator-library_illustrated.pdf",
+      "mime_type": "application/pdf"
+    },
+    {
+      "file": "install_quickstart.md",
+      "mime_type": "text/markdown"
+    },
+    {
+      "file": "screenshots/all_scanners_radar_tradability.png",
+      "caption": "Multi-panel scanner, Quant Radar, MacroTechnical, and Multi-Asset Tradability workflow visualization.",
+      "mime_type": "image/png"
+    }
+  ],
+  "steering_prompt_file": "02_video_overview_steering_prompt.txt",
+  "download_zip": "lph-mt5-indicator-library_notebooklm_package.zip"
+}
