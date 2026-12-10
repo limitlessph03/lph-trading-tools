@@ -1,0 +1,264 @@
+<!-- LIMITLESS PH | PUBLIC TRADING TOOLS
+     GoDaddy Custom HTML: replace the existing public video library block.
+     Free download links are added individually. The premium catalog displays previews and tutorials.
+-->
+<style>
+.lph-public-tutorials{
+  --lphv-bg:#040a16;--lphv-panel:#091729;--lphv-border:rgba(176,204,240,.13);
+  --lphv-text:#f4f7fc;--lphv-muted:#a7b6cc;--lphv-gold:#f5c542;--lphv-cyan:#54d5eb;
+  isolation:isolate;position:relative;width:100%;min-width:0;box-sizing:border-box;
+  padding:clamp(30px,5vw,64px) 0 72px;
+  color:var(--lphv-text);font:15px/1.52 Arial,Helvetica,sans-serif;
+  background:radial-gradient(790px 470px at 8% 3%,rgba(35,152,197,.13),transparent 65%),
+             radial-gradient(790px 470px at 95% 11%,rgba(245,197,66,.065),transparent 70%),var(--lphv-bg);
+}
+.lph-public-tutorials *, .lph-public-tutorials *:before, .lph-public-tutorials *:after{box-sizing:border-box}
+.lph-public-tutorials .lphv-wrap{width:min(1160px,calc(100% - 34px));margin:0 auto}
+.lph-public-tutorials h2,.lph-public-tutorials h3,.lph-public-tutorials p{margin:0}
+.lph-public-tutorials .lphv-page-title{font-size:clamp(29px,4.1vw,52px);font-weight:800;line-height:1.12;letter-spacing:-.025em;margin:12px 0 14px}
+.lph-public-tutorials .lphv-intro{color:var(--lphv-muted);max-width:750px;font-size:clamp(14px,1.5vw,16px);line-height:1.7;margin:0 0 30px}
+.lph-public-tutorials button{font-family:inherit;cursor:pointer}
+.lph-public-tutorials button:focus-visible,.lph-public-tutorials input:focus-visible,.lph-public-tutorials a:focus-visible{outline:3px solid var(--lphv-cyan);outline-offset:3px}
+.lph-public-tutorials .lphv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.lph-public-tutorials .lphv-tab{border:1px solid var(--lphv-border);border-radius:9px;background:transparent;color:var(--lphv-muted);padding:11px 16px;font-size:14px;font-weight:800}
+.lph-public-tutorials .lphv-tab[aria-selected="true"]{border-color:var(--lphv-cyan);background:rgba(84,213,235,.12);color:var(--lphv-text)}
+.lph-public-tutorials .lphv-free-card{max-width:580px}
+.lph-public-tutorials .lphv-link{text-decoration:none}
+.lph-public-tutorials .lphv-signin{margin-bottom:16px}
+.lph-public-tutorials .lphv-library-heading{scroll-margin-top:18px}
+.lph-public-tutorials [role="tabpanel"][hidden]{display:none}
+/* Centered in-page theater: avoids GoDaddy iframe/transform/modal alignment problems. */
+.lph-public-tutorials .lphv-theater{max-width:960px;margin:26px auto 10px;padding:clamp(12px,2.3vw,22px);background:#08182a;border:1px solid rgba(84,213,235,.34);border-radius:18px;box-shadow:0 15px 50px rgba(0,0,0,.3)}
+.lph-public-tutorials .lphv-theater[hidden]{display:none}
+.lph-public-tutorials .lphv-theater-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
+.lph-public-tutorials .lphv-theater-head h3{font-size:clamp(15px,2vw,19px);line-height:1.35}
+.lph-public-tutorials .lphv-theater-sub{color:var(--lphv-muted);font-size:12px;margin-top:4px}
+.lph-public-tutorials .lphv-close{flex:0 0 auto;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);border-radius:100px;padding:9px 14px;color:var(--lphv-text);font-size:12px;font-weight:700}
+.lph-public-tutorials .lphv-player{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lph-public-tutorials .lphv-player video{display:block;width:100%;height:100%;object-fit:contain}
+.lph-public-tutorials .lphv-player-note{font-size:12px;color:var(--lphv-muted);margin-top:10px;text-align:center}
+.lph-public-tutorials .lphv-library-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:40px 0 16px}
+.lph-public-tutorials .lphv-library-heading h3{font-size:23px;line-height:1.2}
+.lph-public-tutorials .lphv-count{font-size:12px;color:var(--lphv-muted)}
+.lph-public-tutorials .lphv-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.lph-public-tutorials .lphv-filters{display:flex;flex-wrap:wrap;gap:7px}
+.lph-public-tutorials .lphv-filter{border-radius:100px;border:1px solid rgba(255,255,255,.19);background:rgba(255,255,255,.04);padding:9px 15px;font-size:12px;font-weight:800;color:#b5c5d9}
+.lph-public-tutorials .lphv-filter[aria-pressed="true"]{background:var(--lphv-gold);border-color:var(--lphv-gold);color:#080e19}
+.lph-public-tutorials .lphv-search{min-width:215px;flex:0 1 280px;border:1px solid rgba(255,255,255,.18);border-radius:100px;color:#fff;padding:10px 16px;background:rgba(255,255,255,.045);font-size:16px;outline:none}
+.lph-public-tutorials .lphv-search::placeholder{color:#93a3bc;opacity:1}
+.lph-public-tutorials .lphv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+.lph-public-tutorials .lphv-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(140deg,rgba(12,28,48,.98),rgba(6,16,31,.98));border:1px solid var(--lphv-border);border-radius:16px;transition:border-color .15s}
+.lph-public-tutorials .lphv-card:hover{border-color:rgba(245,197,66,.42)}
+.lph-public-tutorials .lphv-cover{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/10;border:0;border-bottom:1px solid var(--lphv-border);background:#030c19;overflow:hidden;padding:0}
+.lph-public-tutorials .lphv-cover img{width:100%;height:100%;display:block;object-fit:contain;transition:transform .2s}
+.lph-public-tutorials button.lphv-cover:hover img{transform:scale(1.02)}
+.lph-public-tutorials .lphv-cover--static{cursor:default}
+.lph-public-tutorials .lphv-cover--static img{transition:none}
+.lph-public-tutorials .lphv-play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(245,197,66,.96);border:2px solid rgba(255,255,255,.55);color:#071320;display:grid;place-items:center;font-size:23px;box-shadow:0 8px 26px rgba(0,0,0,.48);text-indent:3px}
+.lph-public-tutorials .lphv-duration{position:absolute;right:12px;bottom:12px;background:rgba(2,8,18,.9);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:7px;font-size:11px;font-weight:800;padding:5px 8px}
+.lph-public-tutorials .lphv-card-body{padding:19px 21px 21px;display:flex;flex-direction:column;flex:1}
+.lph-public-tutorials .lphv-card-meta{font-size:10px;color:var(--lphv-cyan);font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px}
+.lph-public-tutorials .lphv-card-title{font-size:19px;line-height:1.28;margin:0 0 9px}
+.lph-public-tutorials .lphv-card-desc{font-size:13px;line-height:1.58;color:var(--lphv-muted);margin:0 0 19px;flex:1}
+.lph-public-tutorials .lphv-watch{display:inline-flex;align-items:center;justify-content:center;gap:9px;align-self:flex-start;border-radius:100px;border:1px solid rgba(84,213,235,.44);background:rgba(84,213,235,.08);color:var(--lphv-cyan);font-size:12px;font-weight:900;padding:11px 17px}
+.lph-public-tutorials .lphv-watch:hover{color:#071320;background:var(--lphv-cyan)}
+.lph-public-tutorials .lphv-no-video{display:inline-flex;align-self:flex-start;color:var(--lphv-muted);border:1px solid var(--lphv-border);border-radius:100px;font-size:11px;font-weight:700;padding:9px 13px}
+.lph-public-tutorials .lphv-status{padding:24px;text-align:center;color:var(--lphv-muted);border:1px dashed rgba(255,255,255,.18);border-radius:14px;grid-column:1/-1}
+@media(max-width:730px){
+   .lph-public-tutorials .lphv-grid{grid-template-columns:1fr}
+ .lph-public-tutorials .lphv-controls{align-items:stretch}
+ .lph-public-tutorials .lphv-search{width:100%;flex:1 0 100%}
+  .lph-public-tutorials .lphv-theater-head{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.lph-public-tutorials *{scroll-behavior:auto!important;transition:none!important}}
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+@media(max-width:640px){.lph-public-tutorials .lphv-search{font-size:16px;min-height:44px}.lph-public-tutorials .lphv-filter{min-height:40px}}
+</style>
+<section id="lphPublicTutorials" class="lph-public-tutorials" aria-labelledby="lphvPageTitle">
+ <div class="lphv-wrap">
+  <h2 id="lphvPageTitle" class="lphv-page-title">Trading Tools</h2>
+  <div class="lphv-tabs" role="tablist" aria-label="Trading tool access">
+   <button id="lphvFreeTab" class="lphv-tab" role="tab" aria-selected="true" aria-controls="lphvFreePanel" type="button">Free Downloads</button>
+   <button id="lphvProTab" class="lphv-tab" role="tab" aria-selected="false" aria-controls="lphvProPanel" tabindex="-1" type="button">Premium Tools</button>
+  </div>
+  <div id="lphvFreePanel" role="tabpanel" aria-labelledby="lphvFreeTab">
+   <p class="lphv-intro">Download free MetaTrader indicators without an account.</p>
+   <article class="lphv-card lphv-free-card">
+    <div class="lphv-card-body">
+     <p class="lphv-card-meta">MT5 desktop · Indicator</p>
+     <h3 class="lphv-card-title">LPH Trade Shade &amp; Pips</h3>
+     <p class="lphv-card-desc">See which open positions are in profit or loss. The indicator shades each trade on the chart and shows the live pip count.</p>
+     <a class="lphv-watch lphv-link" target="_top" href="https://limitlessph03.github.io/lph-trading-tools/free-downloads.html#trade-shade-pips">Get the MT5 download</a>
+    </div>
+   </article>
+   <article class="lphv-card lphv-free-card">
+    <div class="lphv-card-body">
+     <p class="lphv-card-meta">MT5 desktop · Gold (XAUUSD)</p>
+     <h3 class="lphv-card-title">Clustered Stop-Loss Zones</h3>
+     <p class="lphv-card-desc">Highlight areas where stops may be concentrated, based on gold price structure. The zones are estimates from market data.</p>
+     <a class="lphv-watch lphv-link" target="_top" href="https://limitlessph03.github.io/lph-trading-tools/free-downloads.html#clustered-stop-loss">Get the MT5 download</a>
+    </div>
+   </article>
+   <article class="lphv-card lphv-free-card">
+    <div class="lphv-card-body">
+     <p class="lphv-card-meta">Traders Hub Terminal</p>
+     <h3 class="lphv-card-title">Market Radar</h3>
+     <p class="lphv-card-desc">Compare conditions across multiple markets. Free for 30 days with a verified account.</p>
+     <a class="lphv-watch lphv-link" target="_top" href="https://dashboard.limitlessphtraining.com/?tool=market-radar">Open Market Radar</a>
+    </div>
+   </article>
+  </div>
+  <div id="lphvProPanel" role="tabpanel" aria-labelledby="lphvProTab" hidden>
+   <p class="lphv-intro">Browse the MT4 and MT5 catalog and watch available tutorials. Members can sign in to access their tools.</p>
+   <a class="lphv-watch lphv-link lphv-signin" target="_top" href="https://limitlessphtraining.com/trading-tools-pro">Member sign in</a>
+   <div id="lphvTheater" class="lphv-theater" hidden>
+    <div class="lphv-theater-head">
+     <div><h3 id="lphvTheaterTitle">Tutorial</h3><p id="lphvTheaterSub" class="lphv-theater-sub"></p></div>
+     <button id="lphvClose" class="lphv-close" type="button" aria-label="Close video">Close ✕</button>
+    </div>
+    <div class="lphv-player"><video id="lphvVideo" controls playsinline preload="metadata"></video></div>
+    <p class="lphv-player-note">Select Play to start. Fullscreen playback is also available.</p>
+   </div>
+   <div class="lphv-library-heading"><h3>Explore Our Trading Tools</h3><div id="lphvCount" class="lphv-count">Loading tools...</div></div>
+   <div class="lphv-controls">
+    <div class="lphv-filters" aria-label="Filter tutorials by platform">
+     <button type="button" class="lphv-filter" data-platform="all" aria-pressed="true">All tools</button>
+     <button type="button" class="lphv-filter" data-platform="MT4" aria-pressed="false">MT4</button>
+     <button type="button" class="lphv-filter" data-platform="MT5" aria-pressed="false">MT5</button>
+    </div>
+    <input class="lphv-search" id="lphvSearch" type="search" placeholder="Search tools..." aria-label="Search tools">
+   </div>
+   <div id="lphvGrid" class="lphv-grid"><div class="lphv-status">Loading tool library...</div></div>
+  </div>
+ </div>
+</section>
+<script>
+(function(){
+ 'use strict';
+ var root=document.getElementById('lphPublicTutorials');if(!root)return;
+ var repo='https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/';
+ var grid=root.querySelector('#lphvGrid'),count=root.querySelector('#lphvCount');
+ var theater=root.querySelector('#lphvTheater'),video=root.querySelector('#lphvVideo');
+ var title=root.querySelector('#lphvTheaterTitle'),sub=root.querySelector('#lphvTheaterSub');
+ var all=[],platform='all',query='';
+ var summaries={
+  'lph-institutional-zones':'Identify key volume-profile areas, VWAP levels and chart structure for market context.',
+  'lph-extension-probability-map':'Understand probability and projection panels, their inputs and how to interpret the displayed levels.',
+  'lph-gold-retrace-probability':'Explore post-extension retracement context on Gold and how the dashboard presents its levels.',
+  'lph-macro-technical-multiscanner':'See how multi-market scans combine macro context and technical conditions into a practical workflow.',
+  'lph-computational-hedge-guard':'An overview of hedge planning, margin controls and configuration concepts used in the Hedge Guard research tool.',
+  'universal-mt4-mt5-installation':'Step-by-step guide to installing tools, activating indicators, loading presets and customizing charts in MetaTrader.'
+ };
+ function httpLink(s){try{var u=new URL(s);return u.protocol==='https:'?u.href:'';}catch(e){return '';}}
+ function imageLink(s){var u=httpLink(s);return u&&/^(https:\/\/)(raw\.githubusercontent\.com|img1\.wsimg\.com|firebasestorage\.googleapis\.com)\//.test(u)?u:'';}
+ function videoLink(s){var u=httpLink(s);return u&&u.indexOf('https://firebasestorage.googleapis.com/')===0?u:'';}
+ function node(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(typeof txt==='string')n.textContent=txt;return n;}
+ function closeVideo(){video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();theater.hidden=true;}
+ function openVideo(item){
+  if(!item||!videoLink(item.url))return;
+  video.pause();video.src=videoLink(item.url);
+  var poster=imageLink(item.imageUrl)||imageLink(item.posterUrl);if(poster)video.poster=poster;else video.removeAttribute('poster');
+  video.load();title.textContent=item.title||'Video tutorial';
+  sub.textContent=[item.platform,item.durationFormatted].filter(Boolean).join(' • ');
+  theater.hidden=false;
+  theater.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ }
+ root.querySelector('#lphvClose').addEventListener('click',closeVideo);
+
+ var tabs=Array.from(root.querySelectorAll('[role="tab"]'));
+ function selectTab(selected){
+  tabs.forEach(function(tab){
+   var active=tab===selected;
+   tab.setAttribute('aria-selected',String(active));
+   tab.tabIndex=active?0:-1;
+   document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;
+  });
+  if(selected.id==='lphvFreeTab'&&!theater.hidden)closeVideo();
+ }
+ tabs.forEach(function(tab){
+  tab.addEventListener('click',function(){selectTab(tab);});
+  tab.addEventListener('keydown',function(event){
+   var index=tabs.indexOf(tab);
+   var next;
+   if(event.key==='ArrowRight')next=tabs[(index+1)%tabs.length];
+   else if(event.key==='ArrowLeft')next=tabs[(index+tabs.length-1)%tabs.length];
+   else if(event.key==='Home')next=tabs[0];
+   else if(event.key==='End')next=tabs[tabs.length-1];
+   else return;
+   event.preventDefault();
+   selectTab(next);
+   next.focus();
+  });
+ });
+
+ function card(item){
+  var hasVideo=Boolean(videoLink(item.url));
+  var article=node('article','lphv-card');
+  var cover=node(hasVideo?'button':'div','lphv-cover'+(hasVideo?'':' lphv-cover--static'));
+  if(hasVideo){cover.type='button';cover.setAttribute('aria-label','Watch '+item.name+' tutorial');}
+  var imgSrc=imageLink(item.imageUrl)||imageLink(item.posterUrl);
+  if(imgSrc){var img=node('img');img.src=imgSrc;img.alt=item.name+' tool preview';img.loading='lazy';cover.appendChild(img);}
+  if(hasVideo){
+   cover.appendChild(node('span','lphv-play-icon','▶'));
+   if(item.durationFormatted)cover.appendChild(node('span','lphv-duration',item.durationFormatted));
+   cover.addEventListener('click',function(){openVideo(item);});
+  }
+  article.appendChild(cover);
+  var body=node('div','lphv-card-body');
+  body.appendChild(node('div','lphv-card-meta',item.platform+(hasVideo?' · Video available':' · Tool overview')));
+  body.appendChild(node('h3','lphv-card-title',item.name));
+  body.appendChild(node('p','lphv-card-desc',summaries[item.id]||item.description||'Explore this Limitless PH tool and its features.'));
+  if(hasVideo){
+   var watch=node('button','lphv-watch','▶ Watch Tutorial');watch.type='button';watch.addEventListener('click',function(){openVideo(item);});body.appendChild(watch);
+  }else{
+   body.appendChild(node('span','lphv-no-video','Video not yet available'));
+  }
+  article.appendChild(body);return article;
+ }
+ function render(){
+  grid.replaceChildren();
+  var filtered=all.filter(function(x){return (platform==='all'||x.platform.indexOf(platform)>-1)&&(!query||(x.name+' '+(summaries[x.id]||x.description||'')).toLowerCase().indexOf(query)>-1);});
+  var withVideo=filtered.filter(function(x){return Boolean(videoLink(x.url));}).length;
+  count.textContent=filtered.length+' tool'+(filtered.length===1?'':'s')+' · '+withVideo+' video walkthrough'+(withVideo===1?'':'s');
+  if(!filtered.length){grid.appendChild(node('div','lphv-status',all.length?'No tools match your search.':'Tool library temporarily unavailable.'));return;}
+  filtered.forEach(function(x){grid.appendChild(card(x));});
+ }
+ root.querySelectorAll('.lphv-filter').forEach(function(b){b.addEventListener('click',function(){platform=b.dataset.platform;root.querySelectorAll('.lphv-filter').forEach(function(c){c.setAttribute('aria-pressed',String(c===b));});render();});});
+ root.querySelector('#lphvSearch').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();render();});
+ var cacheBuster='?t='+Math.floor(Date.now()/600000);
+ Promise.allSettled([
+  fetch(repo+'tools.json'+cacheBuster).then(function(r){if(!r.ok)throw Error('Tool catalog unavailable');return r.json();}),
+  fetch(repo+'video_guides.json'+cacheBuster).then(function(r){if(!r.ok)throw Error('Video guide unavailable');return r.json();})
+ ]).then(function(result){
+  if(result[0].status!=='fulfilled'||!Array.isArray(result[0].value)){
+   grid.replaceChildren(node('div','lphv-status','Tool catalog temporarily unavailable. Please refresh the page.'));
+   count.textContent='Catalog unavailable';return;
+  }
+  /* Build premium preview cards from display fields only. */
+  all=result[0].value.filter(function(t){return t&&t.id&&t.name;}).map(function(t){
+   var v=t.tutorialVideo||{},validVideo=videoLink(v.url);
+   return {
+    id:t.id,name:t.name,platform:t.platform||'MT4 / MT5',
+    description:t.description||'',imageUrl:t.imageUrl||'',posterUrl:validVideo?(v.posterUrl||''):'',
+    url:validVideo,title:validVideo?(v.title||t.name+' Tutorial'):'',
+    durationFormatted:validVideo?(v.durationFormatted||''):'',hasVideo:Boolean(validVideo)
+   };
+  });
+  /* Keep the general MT4/MT5 guide available as a normal video card, not a featured banner. */
+  if(result[1].status==='fulfilled'){
+   var g=result[1].value&&result[1].value['universal-mt4-mt5-installation'];
+   if(g&&videoLink(g.url)){
+    all.push({id:'universal-mt4-mt5-installation',name:'MT4 & MT5 Installation Guide',
+      platform:'MT4 / MT5',imageUrl:g.posterUrl||'',posterUrl:g.posterUrl||'',
+      description:summaries['universal-mt4-mt5-installation'],url:g.url,
+      title:g.title||'Universal MT4 & MT5 Installation Guide',
+      durationFormatted:g.durationFormatted||'',hasVideo:true});
+   }
+  }
+  /* Published tutorials first, remaining tool thumbnails/descriptions afterward. */
+  all.sort(function(a,b){return Number(b.hasVideo)-Number(a.hasVideo);});
+  render();
+ }).catch(function(){grid.replaceChildren(node('div','lphv-status','Tool library temporarily unavailable. Please refresh the page.'));});
+
+})();
+</script>
