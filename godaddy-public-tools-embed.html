@@ -1,6 +1,7 @@
 <!-- LIMITLESS PH | PUBLIC TRADING TOOLS
-     GoDaddy Custom HTML: replace the existing public video library block.
-     Free download links are added individually. The premium catalog displays previews and tutorials.
+     GoDaddy Custom HTML: replace only the public video library block.
+     Keep the separate featured-video block, catalog PDF and PRO sections.
+     Publish downloads only after release and link checks.
 -->
 <style>
 .lph-public-tutorials{
@@ -22,8 +23,23 @@
 .lph-public-tutorials .lphv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
 .lph-public-tutorials .lphv-tab{border:1px solid var(--lphv-border);border-radius:9px;background:transparent;color:var(--lphv-muted);padding:11px 16px;font-size:14px;font-weight:800}
 .lph-public-tutorials .lphv-tab[aria-selected="true"]{border-color:var(--lphv-cyan);background:rgba(84,213,235,.12);color:var(--lphv-text)}
-.lph-public-tutorials .lphv-free-card{max-width:580px}
+.lph-public-tutorials .lphv-free-card{width:100%}
+.lph-public-tutorials .lphv-free-grid .lphv-card-desc{margin-bottom:12px}
+.lph-public-tutorials .lphv-free-grid .lphv-download{margin-top:auto}
+.lph-public-tutorials p.lphv-version-note{margin:0 0 12px;font-size:12px;line-height:1.5;color:var(--lphv-muted)}
 .lph-public-tutorials .lphv-link{text-decoration:none}
+.lph-public-tutorials .lphv-tab{min-height:44px}
+.lph-public-tutorials .lphv-download{min-height:44px;background:var(--lphv-cyan);color:#071320}
+.lph-public-tutorials .lphv-download:hover{background:#a2e7f1}
+.lph-public-tutorials .lphv-help{max-width:650px;margin:18px 0 0;padding:16px 20px;background:rgba(255,255,255,.035);border:1px solid var(--lphv-border);border-radius:12px;color:var(--lphv-muted);overflow-wrap:anywhere}
+.lph-public-tutorials .lphv-help summary{min-height:44px;display:list-item;padding:10px 0;font-weight:750;color:var(--lphv-text);cursor:pointer}
+.lph-public-tutorials .lphv-help summary:focus-visible{outline:3px solid var(--lphv-cyan);outline-offset:3px}
+.lph-public-tutorials .lphv-help ol{margin:6px 0 12px;padding-left:1.45em}
+.lph-public-tutorials .lphv-help li+li{margin-top:6px}
+.lph-public-tutorials .lphv-help a,.lph-public-tutorials .lphv-status a{color:var(--lphv-cyan);text-underline-offset:3px}
+.lph-public-tutorials .lphv-note{margin-top:14px;color:var(--lphv-muted);font-size:13px}
+.lph-public-tutorials .lphv-note a{color:var(--lphv-cyan);text-underline-offset:3px}
+.lph-public-tutorials .lphv-help code{font-size:1em}
 .lph-public-tutorials .lphv-signin{margin-bottom:16px}
 .lph-public-tutorials .lphv-library-heading{scroll-margin-top:18px}
 .lph-public-tutorials [role="tabpanel"][hidden]{display:none}
@@ -71,7 +87,6 @@
   .lph-public-tutorials .lphv-theater-head{align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.lph-public-tutorials *{scroll-behavior:auto!important;transition:none!important}}
-html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 @media(max-width:640px){.lph-public-tutorials .lphv-search{font-size:16px;min-height:44px}.lph-public-tutorials .lphv-filter{min-height:40px}}
 </style>
 <section id="lphPublicTutorials" class="lph-public-tutorials" aria-labelledby="lphvPageTitle">
@@ -82,35 +97,99 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
    <button id="lphvProTab" class="lphv-tab" role="tab" aria-selected="false" aria-controls="lphvProPanel" tabindex="-1" type="button">Premium Tools</button>
   </div>
   <div id="lphvFreePanel" role="tabpanel" aria-labelledby="lphvFreeTab">
-   <p class="lphv-intro">Download free MetaTrader indicators without an account.</p>
-   <article class="lphv-card lphv-free-card">
-    <div class="lphv-card-body">
-     <p class="lphv-card-meta">MT5 desktop · Indicator</p>
-     <h3 class="lphv-card-title">LPH Trade Shade &amp; Pips</h3>
-     <p class="lphv-card-desc">See which open positions are in profit or loss. The indicator shades each trade on the chart and shows the live pip count.</p>
-     <a class="lphv-watch lphv-link" target="_top" href="https://limitlessph03.github.io/lph-trading-tools/free-downloads.html#trade-shade-pips">Get the MT5 download</a>
-    </div>
-   </article>
-   <article class="lphv-card lphv-free-card">
-    <div class="lphv-card-body">
-     <p class="lphv-card-meta">MT5 desktop · Gold (XAUUSD)</p>
-     <h3 class="lphv-card-title">Clustered Stop-Loss Zones</h3>
-     <p class="lphv-card-desc">Highlight areas where stops may be concentrated, based on gold price structure. The zones are estimates from market data.</p>
-     <a class="lphv-watch lphv-link" target="_top" href="https://limitlessph03.github.io/lph-trading-tools/free-downloads.html#clustered-stop-loss">Get the MT5 download</a>
-    </div>
-   </article>
-   <article class="lphv-card lphv-free-card">
-    <div class="lphv-card-body">
-     <p class="lphv-card-meta">Traders Hub Terminal</p>
-     <h3 class="lphv-card-title">Market Radar</h3>
-     <p class="lphv-card-desc">Compare conditions across multiple markets. Free for 30 days with a verified account.</p>
-     <a class="lphv-watch lphv-link" target="_top" href="https://dashboard.limitlessphtraining.com/?tool=market-radar">Open Market Radar</a>
-    </div>
-   </article>
+   <p class="lphv-intro">Free MetaTrader 4 and MetaTrader 5 desktop indicators and read-only EA utilities. Download without an account. These tools do not run in MetaTrader mobile or web.</p>
+   <div class="lphv-grid lphv-free-grid">
+    <article class="lphv-card lphv-free-card">
+     <div class="lphv-card-body">
+      <p class="lphv-card-meta">MT5 desktop &middot; Indicator &middot; v1.01</p>
+      <h3 class="lphv-card-title">Trade Shade &amp; Pips</h3>
+      <p class="lphv-card-desc">See at a glance which open positions are in profit or loss and read the live pip count on your chart.</p>
+
+      <a class="lphv-watch lphv-link lphv-download" target="_blank" rel="noopener" href="https://limitlessph03.github.io/lph-trading-tools/free/LPH_Trade_Shade_Pips_MT5_v1.01.zip" aria-label="Download Trade Shade and Pips ZIP">Download ZIP</a>
+     </div>
+    </article>
+    <article class="lphv-card lphv-free-card">
+     <div class="lphv-card-body">
+      <p class="lphv-card-meta">MT5 desktop &middot; Indicator &middot; v1.01</p>
+      <h3 class="lphv-card-title">LPH BB Liquidity Sweep</h3>
+      <p class="lphv-card-desc">Uses Bollinger Bands and prior price ranges to flag possible liquidity sweeps. This alerts-only build does not place orders.</p>
+
+      <a class="lphv-watch lphv-link lphv-download" target="_blank" rel="noopener" href="https://limitlessph03.github.io/lph-trading-tools/free/LPH_BB_Liquidity_Sweep_MT5_v1.01.zip" aria-label="Download BB Liquidity Sweep ZIP">Download ZIP</a>
+     </div>
+    </article>
+    <article class="lphv-card lphv-free-card">
+     <div class="lphv-card-body">
+      <p class="lphv-card-meta">MT4 / MT5 desktop &middot; Indicator &middot; v1.00</p>
+      <h3 class="lphv-card-title">LPH Fade Regime Gate</h3>
+      <p class="lphv-card-desc">Displays daily trend context and flags stale fade positions or multiple positions stacked in the same direction.</p>
+
+      <a class="lphv-watch lphv-link lphv-download" target="_blank" rel="noopener" href="https://limitlessph03.github.io/lph-trading-tools/free/LPH_Fade_Regime_Gate_MT4_MT5_v1.00.zip" aria-label="Download Fade Regime Gate ZIP">Download ZIP</a>
+     </div>
+    </article>
+    <article class="lphv-card lphv-free-card">
+     <div class="lphv-card-body">
+      <p class="lphv-card-meta">MT4 / MT5 desktop &middot; Indicator &middot; v1.00</p>
+      <h3 class="lphv-card-title">LPH Real Trend Regime</h3>
+      <p class="lphv-card-desc">Displays bullish, bearish or flat regimes using trend direction, strength, efficiency and choppiness.</p>
+
+      <a class="lphv-watch lphv-link lphv-download" target="_blank" rel="noopener" href="https://limitlessph03.github.io/lph-trading-tools/free/LPH_Real_Trend_Regime_MT4_MT5_v1.00.zip" aria-label="Download Real Trend Regime ZIP">Download ZIP</a>
+     </div>
+    </article>
+    <article class="lphv-card lphv-free-card">
+     <div class="lphv-card-body">
+      <p class="lphv-card-meta">MT4 / MT5 desktop &middot; Indicator &middot; v1.00</p>
+      <h3 class="lphv-card-title">LPH Auto TrendFib + Volume Confluence</h3>
+      <p class="lphv-card-desc">Automatically maps swing trendlines and Fibonacci retracements, then highlights overlaps supported by tick-volume expansion.</p>
+      <p class="lphv-version-note">MT4 has the fuller feature set. MT5 is a lightweight visual port with reduced multi-pivot functionality. Compiled binaries only; source is not included.</p>
+      <a class="lphv-watch lphv-link lphv-download" target="_blank" rel="noopener" href="https://limitlessph03.github.io/lph-trading-tools/free/LPH_Auto_TrendFib_Volume_Confluence_MT4_MT5_v1.00.zip" aria-label="Download TrendFib ZIP">Download ZIP</a>
+     </div>
+    </article>
+    <article class="lphv-card lphv-free-card">
+     <div class="lphv-card-body">
+      <p class="lphv-card-meta">MT4 / MT5 desktop &middot; Read-only EA utility &middot; v4.4</p>
+      <h3 class="lphv-card-title">LPH Open Position Pain &amp; Risk Dashboard</h3>
+      <p class="lphv-card-desc">Monitors open positions across the account, ranks tickets by risk/pain and highlights the main contributors to floating drawdown.</p>
+      <p class="lphv-version-note">Read-only dashboard. It does not place, modify or close trades.</p>
+      <a class="lphv-watch lphv-link lphv-download" target="_blank" rel="noopener" href="https://limitlessph03.github.io/lph-trading-tools/free/LPH_Open_Position_Pain_Risk_Dashboard_v4.4_MT4_MT5.zip" aria-label="Download Open Position Pain Dashboard ZIP">Download ZIP</a>
+     </div>
+    </article>
+    <article class="lphv-card lphv-free-card">
+     <div class="lphv-card-body">
+      <p class="lphv-card-meta">MT4 / MT5 desktop &middot; Indicator &middot; package v1.00</p>
+      <h3 class="lphv-card-title">LPH Strict ATR Stop</h3>
+      <p class="lphv-card-desc">Plots long and short ATR-based stop-reference levels from recent highs and lows, with an adjustable ATR period and multiplier.</p>
+      <p class="lphv-version-note">Visual reference only. It does not set or move broker stop-loss orders.</p>
+      <a class="lphv-watch lphv-link lphv-download" target="_blank" rel="noopener" href="https://limitlessph03.github.io/lph-trading-tools/free/LPH_Strict_ATR_Stop_MT4_MT5_v1.00.zip" aria-label="Download Strict ATR Stop ZIP">Download ZIP</a>
+     </div>
+    </article>
+    <article class="lphv-card lphv-free-card">
+     <div class="lphv-card-body">
+      <p class="lphv-card-meta">MT4 / MT5 desktop &middot; Read-only EA utility &middot; v1.05</p>
+      <h3 class="lphv-card-title">LPH PAXG OrderBook EA</h3>
+      <p class="lphv-card-desc">Displays Binance PAXG/USDT order-book imbalance and larger bid/ask liquidity walls on a MetaTrader chart.</p>
+      <p class="lphv-version-note">Requires WebRequest access to https://api.binance.com. PAXG spot depth is a gold proxy, not your broker&#39;s XAUUSD CFD order book.</p>
+      <a class="lphv-watch lphv-link lphv-download" target="_blank" rel="noopener" href="https://limitlessph03.github.io/lph-trading-tools/free/LPH_PAXG_OrderBook_EA_MT4_MT5_v1.05.zip" aria-label="Download PAXG OrderBook EA ZIP">Download ZIP</a>
+     </div>
+    </article>
+   </div>
+   <details class="lphv-help">
+    <summary>How to install on MetaTrader desktop</summary>
+    <ol>
+     <li>Extract the ZIP. In MetaTrader, choose <strong>File &rarr; Open Data Folder</strong>.</li>
+     <li>For indicators, copy the MT4 <code>.ex4</code> file into <strong>MQL4 &rarr; Indicators</strong>, or the MT5 <code>.ex5</code> file into <strong>MQL5 &rarr; Indicators</strong>.</li>
+     <li>For read-only EA utilities, copy the MT4 <code>.ex4</code> file into <strong>MQL4 &rarr; Experts</strong>, or the MT5 <code>.ex5</code> file into <strong>MQL5 &rarr; Experts</strong>.</li>
+     <li>Refresh the relevant Navigator section, then attach the indicator or EA to a chart.</li>
+     <li>For PAXG OrderBook EA, allow WebRequest for <code>https://api.binance.com</code> under <strong>Tools &rarr; Options &rarr; Expert Advisors</strong>.</li>
+    </ol>
+    <p>The Pain Dashboard and PAXG OrderBook EA are read-only utilities, not automated trading systems. Test tools on a demo terminal before relying on their output.</p>
+   </details>
+   <p class="lphv-note">Clustered Stop-Loss Zones is temporarily withheld while the patched build is verified.</p>
+   <p class="lphv-note">Need a hand installing a tool? <a target="_top" href="https://limitlessphtraining.com/ask-limiq-support">Ask LIMIQ Support</a>.</p>
+   <p class="lphv-note">Looking for the scanner instead? <a target="_top" href="https://dashboard.limitlessphtraining.com/?tool=market-radar">Open Market Radar in Traders Hub Terminal</a>.</p>
   </div>
   <div id="lphvProPanel" role="tabpanel" aria-labelledby="lphvProTab" hidden>
-   <p class="lphv-intro">Browse the MT4 and MT5 catalog and watch available tutorials. Members can sign in to access their tools.</p>
-   <a class="lphv-watch lphv-link lphv-signin" target="_top" href="https://limitlessphtraining.com/trading-tools-pro">Member sign in</a>
+   <p class="lphv-intro">Preview our MT4 and MT5 tools and watch the tutorials. Premium tools are available through the member area.</p>
+   <a class="lphv-watch lphv-link lphv-signin" target="_top" href="https://limitlessphtraining.com/trading-tools-pro">Open member tools</a>
    <div id="lphvTheater" class="lphv-theater" hidden>
     <div class="lphv-theater-head">
      <div><h3 id="lphvTheaterTitle">Tutorial</h3><p id="lphvTheaterSub" class="lphv-theater-sub"></p></div>
@@ -119,7 +198,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
     <div class="lphv-player"><video id="lphvVideo" controls playsinline preload="metadata"></video></div>
     <p class="lphv-player-note">Select Play to start. Fullscreen playback is also available.</p>
    </div>
-   <div class="lphv-library-heading"><h3>Explore Our Trading Tools</h3><div id="lphvCount" class="lphv-count">Loading tools...</div></div>
+   <div class="lphv-library-heading"><h3>Explore Our Trading Tools</h3><div id="lphvCount" class="lphv-count" aria-live="polite">Loading tools...</div></div>
    <div class="lphv-controls">
     <div class="lphv-filters" aria-label="Filter tutorials by platform">
      <button type="button" class="lphv-filter" data-platform="all" aria-pressed="true">All tools</button>
@@ -140,7 +219,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
  var grid=root.querySelector('#lphvGrid'),count=root.querySelector('#lphvCount');
  var theater=root.querySelector('#lphvTheater'),video=root.querySelector('#lphvVideo');
  var title=root.querySelector('#lphvTheaterTitle'),sub=root.querySelector('#lphvTheaterSub');
- var all=[],platform='all',query='';
+ var all=[],platform='all',query='',videoTrigger=null;
  var summaries={
   'lph-institutional-zones':'Identify key volume-profile areas, VWAP levels and chart structure for market context.',
   'lph-extension-probability-map':'Understand probability and projection panels, their inputs and how to interpret the displayed levels.',
@@ -153,17 +232,19 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
  function imageLink(s){var u=httpLink(s);return u&&/^(https:\/\/)(raw\.githubusercontent\.com|img1\.wsimg\.com|firebasestorage\.googleapis\.com)\//.test(u)?u:'';}
  function videoLink(s){var u=httpLink(s);return u&&u.indexOf('https://firebasestorage.googleapis.com/')===0?u:'';}
  function node(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(typeof txt==='string')n.textContent=txt;return n;}
- function closeVideo(){video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();theater.hidden=true;}
- function openVideo(item){
+ function closeVideo(restoreFocus){video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();theater.hidden=true;if(restoreFocus&&videoTrigger&&videoTrigger.isConnected)videoTrigger.focus();videoTrigger=null;}
+ function openVideo(item,trigger){
   if(!item||!videoLink(item.url))return;
   video.pause();video.src=videoLink(item.url);
   var poster=imageLink(item.imageUrl)||imageLink(item.posterUrl);if(poster)video.poster=poster;else video.removeAttribute('poster');
   video.load();title.textContent=item.title||'Video tutorial';
   sub.textContent=[item.platform,item.durationFormatted].filter(Boolean).join(' • ');
-  theater.hidden=false;
+  videoTrigger=trigger;theater.hidden=false;
+  root.querySelector('#lphvClose').focus({preventScroll:true});
   theater.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
  }
- root.querySelector('#lphvClose').addEventListener('click',closeVideo);
+ root.querySelector('#lphvClose').addEventListener('click',function(){closeVideo(true);});
+ theater.addEventListener('keydown',function(e){if(e.key==='Escape'&&!theater.hidden){e.preventDefault();closeVideo(true);}});
 
  var tabs=Array.from(root.querySelectorAll('[role="tab"]'));
  function selectTab(selected){
@@ -201,15 +282,15 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
   if(hasVideo){
    cover.appendChild(node('span','lphv-play-icon','▶'));
    if(item.durationFormatted)cover.appendChild(node('span','lphv-duration',item.durationFormatted));
-   cover.addEventListener('click',function(){openVideo(item);});
+   cover.addEventListener('click',function(){openVideo(item,cover);});
   }
-  article.appendChild(cover);
+  if(imgSrc||hasVideo)article.appendChild(cover);
   var body=node('div','lphv-card-body');
   body.appendChild(node('div','lphv-card-meta',item.platform+(hasVideo?' · Video available':' · Tool overview')));
   body.appendChild(node('h3','lphv-card-title',item.name));
   body.appendChild(node('p','lphv-card-desc',summaries[item.id]||item.description||'Explore this Limitless PH tool and its features.'));
   if(hasVideo){
-   var watch=node('button','lphv-watch','▶ Watch Tutorial');watch.type='button';watch.addEventListener('click',function(){openVideo(item);});body.appendChild(watch);
+   var watch=node('button','lphv-watch','▶ Watch Tutorial');watch.type='button';watch.addEventListener('click',function(){openVideo(item,watch);});body.appendChild(watch);
   }else{
    body.appendChild(node('span','lphv-no-video','Video not yet available'));
   }
@@ -231,14 +312,14 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
   fetch(repo+'video_guides.json'+cacheBuster).then(function(r){if(!r.ok)throw Error('Video guide unavailable');return r.json();})
  ]).then(function(result){
   if(result[0].status!=='fulfilled'||!Array.isArray(result[0].value)){
-   grid.replaceChildren(node('div','lphv-status','Tool catalog temporarily unavailable. Please refresh the page.'));
+   showUnavailable();
    count.textContent='Catalog unavailable';return;
   }
   /* Build premium preview cards from display fields only. */
   all=result[0].value.filter(function(t){return t&&t.id&&t.name;}).map(function(t){
    var v=t.tutorialVideo||{},validVideo=videoLink(v.url);
    return {
-    id:t.id,name:t.name,platform:t.platform||'MT4 / MT5',
+    id:t.id,name:t.name,platform:(typeof t.platform==='string'&&t.platform)||'MT4 / MT5',
     description:t.description||'',imageUrl:t.imageUrl||'',posterUrl:validVideo?(v.posterUrl||''):'',
     url:validVideo,title:validVideo?(v.title||t.name+' Tutorial'):'',
     durationFormatted:validVideo?(v.durationFormatted||''):'',hasVideo:Boolean(validVideo)
@@ -258,7 +339,14 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
   /* Published tutorials first, remaining tool thumbnails/descriptions afterward. */
   all.sort(function(a,b){return Number(b.hasVideo)-Number(a.hasVideo);});
   render();
- }).catch(function(){grid.replaceChildren(node('div','lphv-status','Tool library temporarily unavailable. Please refresh the page.'));});
+ }).catch(showUnavailable);
+ function showUnavailable(){
+  var status=node('div','lphv-status','The tutorial catalog couldn’t load. ');
+  var link=node('a','', 'Open member tools');link.href='https://limitlessphtraining.com/trading-tools-pro';link.target='_top';
+  status.appendChild(link);grid.replaceChildren(status);count.textContent='Catalog unavailable';
+ }
+ var proPanel=root.querySelector('#lphvProPanel');
+ proPanel.tabIndex=0;
 
 })();
 </script>
