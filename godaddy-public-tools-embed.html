@@ -4,6 +4,10 @@
      Publish downloads only after release and link checks.
 -->
 <style>
+/* The embed grows to its full content height. Hide only its internal scrollbar so
+   visitors use the normal website scrollbar for one continuous page. */
+html,body{overflow:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 .lph-public-tutorials{
   --lphv-bg:#040a16;--lphv-panel:#091729;--lphv-border:rgba(176,204,240,.13);
   --lphv-text:#f4f7fc;--lphv-muted:#a7b6cc;--lphv-gold:#f5c542;--lphv-cyan:#54d5eb;
@@ -234,6 +238,7 @@
    var pageOffset=window.pageYOffset||document.documentElement.scrollTop||0;
    var height=Math.max(320,Math.ceil(rect.bottom+pageOffset+8));
    var current=parseFloat(frame.style.height)||0;
+   frame.setAttribute('scrolling','no');
    frame.style.display='block';
    frame.style.overflow='hidden';
    frame.style.transition=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'none':'height 180ms ease';
