@@ -219,6 +219,45 @@
 (function(){
  'use strict';
  var root=document.getElementById('lphPublicTutorials');if(!root)return;
+
+ /* GoDaddy renders this Custom HTML block inside a same-origin srcdoc iframe.
+    Resize that outer iframe to the active tab's real content height. This keeps
+    Premium and Free Downloads independently sized instead of leaving a 4,700px
+    blank area when visitors switch to the shorter Free panel. */
+ var frameResizePending=false;
+ function updateEmbedFrameHeight(){
+  frameResizePending=false;
+  try{
+   var frame=window.frameElement;
+   if(!frame)return;
+   var rect=root.getBoundingClientRect();
+   var pageOffset=window.pageYOffset||document.documentElement.scrollTop||0;
+   var height=Math.max(320,Math.ceil(rect.bottom+pageOffset+8));
+   var current=parseFloat(frame.style.height)||0;
+   frame.style.display='block';
+   frame.style.overflow='hidden';
+   frame.style.transition=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?'none':'height 180ms ease';
+   if(Math.abs(current-height)>2)frame.style.height=height+'px';
+  }catch(e){/* Leave the editor's configured height unchanged if frame access is blocked. */}
+ }
+ function scheduleEmbedFrameResize(){
+  if(frameResizePending)return;
+  frameResizePending=true;
+  var raf=window.requestAnimationFrame||function(callback){return window.setTimeout(callback,16);};
+  raf(updateEmbedFrameHeight);
+ }
+ scheduleEmbedFrameResize();
+ if(window.ResizeObserver){
+  var embedFrameResizeObserver=new ResizeObserver(scheduleEmbedFrameResize);
+  embedFrameResizeObserver.observe(root);
+ }else if(window.MutationObserver){
+  var embedFrameMutationObserver=new MutationObserver(scheduleEmbedFrameResize);
+  embedFrameMutationObserver.observe(root,{childList:true,subtree:true,attributes:true,characterData:true});
+ }
+ window.addEventListener('resize',scheduleEmbedFrameResize);
+ window.addEventListener('load',scheduleEmbedFrameResize);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(scheduleEmbedFrameResize);
+
  var repo='https://raw.githubusercontent.com/limitlessph03/lph-trading-tools/main/';
  var grid=root.querySelector('#lphvGrid'),count=root.querySelector('#lphvCount');
  var theater=root.querySelector('#lphvTheater'),video=root.querySelector('#lphvVideo');
@@ -236,7 +275,7 @@
  function imageLink(s){var u=httpLink(s);return u&&/^(https:\/\/)(raw\.githubusercontent\.com|img1\.wsimg\.com|firebasestorage\.googleapis\.com)\//.test(u)?u:'';}
  function videoLink(s){var u=httpLink(s);return u&&u.indexOf('https://firebasestorage.googleapis.com/')===0?u:'';}
  function node(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(typeof txt==='string')n.textContent=txt;return n;}
- function closeVideo(restoreFocus){video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();theater.hidden=true;if(restoreFocus&&videoTrigger&&videoTrigger.isConnected)videoTrigger.focus();videoTrigger=null;}
+ function closeVideo(restoreFocus){video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();theater.hidden=true;if(restoreFocus&&videoTrigger&&videoTrigger.isConnected)videoTrigger.focus();videoTrigger=null;scheduleEmbedFrameResize();}
  function openVideo(item,trigger){
   if(!item||!videoLink(item.url))return;
   video.pause();video.src=videoLink(item.url);
@@ -244,6 +283,7 @@
   video.load();title.textContent=item.title||'Video tutorial';
   sub.textContent=[item.platform,item.durationFormatted].filter(Boolean).join(' • ');
   videoTrigger=trigger;theater.hidden=false;
+  scheduleEmbedFrameResize();
   root.querySelector('#lphvClose').focus({preventScroll:true});
   theater.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
  }
@@ -259,6 +299,7 @@
    document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;
   });
   if(selected.id==='lphvFreeTab'&&!theater.hidden)closeVideo();
+  scheduleEmbedFrameResize();
  }
  tabs.forEach(function(tab){
   tab.addEventListener('click',function(){selectTab(tab);});
@@ -307,8 +348,9 @@
   var filtered=all.filter(function(x){return (platform==='all'||x.platform.indexOf(platform)>-1)&&(!query||(x.name+' '+(summaries[x.id]||x.description||'')).toLowerCase().indexOf(query)>-1);});
   var withVideo=filtered.filter(function(x){return Boolean(videoLink(x.url));}).length;
   count.textContent=filtered.length+' tool'+(filtered.length===1?'':'s')+' · '+withVideo+' video walkthrough'+(withVideo===1?'':'s');
-  if(!filtered.length){grid.appendChild(node('div','lphv-status',all.length?'No tools match your search.':'Tool library temporarily unavailable.'));return;}
+  if(!filtered.length){grid.appendChild(node('div','lphv-status',all.length?'No tools match your search.':'Tool library temporarily unavailable.'));scheduleEmbedFrameResize();return;}
   filtered.forEach(function(x){grid.appendChild(card(x));});
+  scheduleEmbedFrameResize();
  }
  root.querySelectorAll('.lphv-filter').forEach(function(b){b.addEventListener('click',function(){platform=b.dataset.platform;root.querySelectorAll('.lphv-filter').forEach(function(c){c.setAttribute('aria-pressed',String(c===b));});render();});});
  root.querySelector('#lphvSearch').addEventListener('input',function(e){query=e.target.value.trim().toLowerCase();render();});
@@ -349,7 +391,7 @@
  function showUnavailable(){
   var status=node('div','lphv-status','The tutorial catalog couldn’t load. ');
   var link=node('a','', 'Open member tools');link.href='https://limitlessphtraining.com/trading-tools-pro';link.target='_top';
-  status.appendChild(link);grid.replaceChildren(status);count.textContent='Catalog unavailable';
+  status.appendChild(link);grid.replaceChildren(status);count.textContent='Catalog unavailable';scheduleEmbedFrameResize();
  }
  var proPanel=root.querySelector('#lphvProPanel');
  proPanel.tabIndex=0;
