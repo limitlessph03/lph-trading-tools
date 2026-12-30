@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import shutil
@@ -33,6 +34,7 @@ from pipeline.release_workflow import (
     stage_incoming_releases,
 )
 from pipeline.video_workflow import (
+    VideoMetadata,
     approve_video_release,
     discover_video_incoming,
     find_ffmpeg_binary,
@@ -505,18 +507,26 @@ class TestVideoPublishingWorkflow(unittest.TestCase):
             self.assertEqual(found, {})
             self.assertTrue(any("lph-trendfib-volume-confluence" in n and "no `.mp4`" in n for n in notes))
 
-            # Copy staged institutional zones manifest + mock tiny poster/mp4 to test approval gate & rollback safety
-            stage_v = ws / "staging" / "lph-institutional-zones" / "video"
-            stage_v.mkdir(parents=True)
+            # Build the manifest inside the test workspace. Staging files are local-only.
             mp4_dir = ws / "video_incoming" / "lph-institutional-zones"
             mp4_dir.mkdir(parents=True)
-            (mp4_dir / "LPH_Institutional_Zones_v1.mp4").write_bytes(b"\x00\x00\x00\x18ftypmp42dummy")
-            (stage_v / "LPH_Institutional_Zones_v1_poster.jpg").write_bytes(b"JPG_POSTER")
-            manifest = json.loads(
-                (REPO_ROOT / "staging" / "lph-institutional-zones" / "video" / "video_manifest.json").read_text(encoding="utf-8")
+            mp4 = mp4_dir / "LPH_Institutional_Zones_v1.mp4"
+            mp4.write_bytes(b"\x00\x00\x00\x18ftypmp42dummy")
+            meta = VideoMetadata(
+                filename=mp4.name, file_size_bytes=mp4.stat().st_size, file_size_label=f"{mp4.stat().st_size} B",
+                sha256=hashlib.sha256(mp4.read_bytes()).hexdigest(), md5_hex="0" * 32,
+                duration_seconds=120.0, duration_formatted="2:00", width=1280, height=720,
+                video_codec="h264", audio_codec="aac", fps=30.0, bitrate_kbps=2000, data_incomplete=False,
             )
-            manifest["incoming_video_rel"] = "video_incoming/lph-institutional-zones/LPH_Institutional_Zones_v1.mp4"
-            (stage_v / "video_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+            def mock_poster(_video, poster, **_kwargs):
+                poster.write_bytes(b"JPG_POSTER")
+
+            with mock.patch("pipeline.video_workflow.probe_mp4_metadata", return_value=meta), \
+                 mock.patch("pipeline.video_workflow.extract_best_thumbnail", side_effect=mock_poster):
+                staged = stage_video_releases(ws, check_remote_dedup=False)
+            self.assertEqual(len(staged["manifests"]), 1)
+            self.assertFalse(staged["manifests"][0]["blockers"])
 
             orig_tools_bytes = (ws / "tools.json").read_bytes()
 
