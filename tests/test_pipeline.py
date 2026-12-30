@@ -133,7 +133,18 @@ class TestPackagesAndToolsJson(unittest.TestCase):
 
     def test_tools_json_matches_local_clean_compiled_zips(self) -> None:
         tools = json.loads((REPO_ROOT / "tools.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(tools), 13)
+        self.assertEqual(len(tools), 14)
+        self.assertEqual(len({tool["id"] for tool in tools}), len(tools))
+        trend = next(tool for tool in tools if tool["id"] == "lph-trend-context")
+        self.assertEqual(trend["platform"], "MT5")
+        self.assertTrue(trend["downloadUrl"].endswith("/download.html?tool=" + trend["id"]))
+        hero = REPO_ROOT / "files" / trend["imageUrl"].rsplit("/", 1)[-1]
+        self.assertEqual(hero.read_bytes()[8:12], b"WEBP")
+        with zipfile.ZipFile(REPO_ROOT / "files" / trend["fileUrl"].rsplit("/", 1)[-1]) as archive:
+            self.assertIsNone(archive.testzip())
+            names = {Path(name).name for name in archive.namelist()}
+            stem = "LPH_TrendContext_" + trend["version"].replace(".", "_")
+            self.assertTrue({stem + ".ex5", stem + ".mq5", "TrendContext_Visual_Guide.html"} <= names)
         for tool in tools:
             zip_name = tool["fileUrl"].rsplit("/", 1)[-1].replace("%20", " ")
             zp = REPO_ROOT / "files" / zip_name
